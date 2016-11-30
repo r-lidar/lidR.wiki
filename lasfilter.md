@@ -23,10 +23,10 @@ first0 = lidar %>% lasfilter(ReturnNumber == 1, ScanAngle == 0)
 Some extract functions are already defined in the package with aliased names.
 
 ```r
-lidar %>% getFirst
-lidar %>% getLast
-lidar %>% getFirstLast
-lidar %>% getFirstOfMany
-lidar %>% getSingle
-lidar %>% getGround
+lidar %>% lasfilterfirst
+lidar %>% lasfilterlast
+lidar %>% lasfilterfirstlast
+lidar %>% lasfilterfirstofmany
+lidar %>% lasfiltersingle
+lidar %>% lasfilterground
 ```
