@@ -20,7 +20,7 @@ first0 = lidar %>% lasfilter(ReturnNumber == 1, ScanAngle == 0)
     
 # Alias
 
-Some extract functions are already defined in the package with aliased names.
+Some lasfilter functions are already defined in the package with aliased names.
 
 ```r
 lidar %>% lasfilterfirst
