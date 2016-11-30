@@ -8,4 +8,4 @@ lasclipPolygon(lidar, x, y)
     
 The option parameter `inside` allows for retention of data inside or outside the shape. The default behavior is `inside = TRUE`.
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/clipCircle.png) ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/clipRectangle.png) ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/clipPoly.png)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/clipPoly.png)
