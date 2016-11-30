@@ -10,7 +10,7 @@ hmean = lidar %>% grid_metrics(20, mean(Z))
 plot(hmean)
 ```
     
- ![](images/gridMetrics-mean.jpg)
+ ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-mean.jpg)
  
 Several functions provided by the package correspond to a `grid_metrics` alias.
 
@@ -21,7 +21,7 @@ canopy = lidar %>% grid_metrics(2, max(Z))
 plot(canopy)
 ```
     
-![](images/gridMetrics-canopy.jpg)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-canopy.jpg)
 
 `grid_density` is an alias for:
 
@@ -30,7 +30,7 @@ density = lidar %>% grid_metrics(4, length(unique(pulseID))/16)
 plot(density)
 ```
     
-![](images/pulse.png)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/pulse.png)
 
 
 Some functions are already available in the package, for example `entropy` or `vci`
