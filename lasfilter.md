@@ -1,4 +1,4 @@
-The function `lasfilter` allows for filtering of the cloud of points based on a set of conditions. This function is inspired by `dplyr::filter` and works in the same way.
+The function `lasfilter` allows for filtering of the cloud of points based on a set of conditions. This function is inspired by `dplyr::filter` and works in the same way. In addition the header of the LAS object is recomputed to remain in accordance with the data.
 
 ## Get only the first returns
 
