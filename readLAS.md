@@ -47,11 +47,11 @@ summary(lidar)
 
 > Memory : 86 Mb 
 >
-> area : 350306.8 m^2
-> points : 805322 points
-> pulses : 561704 pulses
-> point density : 2.3 points/m^2 
-> pulse density : 1.6 pulses/m^2
+> area : 350306.8 m^2<br/>
+> points : 805322 points<br/>
+> pulses : 561704 pulses<br/>
+> point density : 2.3 points/m^2<br/>
+> pulse density : 1.6 pulses/m^2<br/>
 
 - `area`: is computed with a convex hull. It is only an approximation if the shape of the data is not convex.
 - `points` and `pulse density` are computed with the computed area. Therefore it suffers from the same approximation issue as `area`.
