@@ -18,6 +18,7 @@ Based on the metadata contained in the las file. The plot function draw the rect
 ````r
 plot(catalog)
 ````
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog.png)
 
 # Select tiles from a Catalog interactively
 
