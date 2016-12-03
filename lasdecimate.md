@@ -1,4 +1,4 @@
-`lasthin` is designed to reduce the pulse density of a dataset. Thin can produce output data sets that have uniform pulse densities throughout the coverage area. It can also reduce the pulse density to reach a given pulse density for the whole dataset area.
+`lasdecimate` is designed to reduce the pulse density of a dataset. Thin can produce output data sets that have uniform pulse densities throughout the coverage area. It can also reduce the pulse density to reach a given pulse density for the whole dataset area.
 
 ## Pulse density map
 
@@ -12,10 +12,10 @@ lidar %>% grid_density %>% plot
 
 ## Thin homogeneously
 
-The `lasthin` function by default rasterize the space. For each cell (raster), the proportion of pulses that will be retained is computed using the calculated pulse density and the desired pulse density. Then, pulses are randomly removed in each cells. The input cell size must be large enough to compute a coherent local pulse density. 
+The `lasdecimate` function by default rasterize the space. For each cell (raster), the proportion of pulses that will be retained is computed using the calculated pulse density and the desired pulse density. Then, pulses are randomly removed in each cells. The input cell size must be large enough to compute a coherent local pulse density. 
 
 ```r
-thinned = lidar %>% lasthin(density = 1, resolution = 5)
+thinned = lidar %>% lasdecimate(density = 1, resolution = 5)
 thinned %>% grid_density %>% plot
 ```
     
@@ -27,7 +27,7 @@ In this figure we can observe that the new thinned lidar dataset has now an homo
 
 If the optional parameter `homogenize` is set to `FALSE`, the algorithm used to thin the data will randomly remove pulses to reach a given pulse density on the whole dataset. In this case the pattern of pulse density variations is conserved.
 
-    thinned = lidar %>% lasthin(1, homogenize = FALSE)
+    thinned = lidar %>% lasdecimate(1, homogenize = FALSE)
     thinned %>% grid_density %>% plot
     
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/pulse-homogeneise-false.png)
