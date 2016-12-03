@@ -19,4 +19,19 @@ Based on the metadata contained in the las file. The plot function draw the rect
 plot(catalog)
 ````
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog.png)
+# Select tiles from a Catalog interactively
+
+The function `catalog_select`enable the user to select a set of las file from a Catalog clicking on the map of the file with the mouse. The selected files turn red on the plot at the end of the selection to ensure accuracy of selection.
+
+````r
+selected_tiles = catalog_select(catalog)
+````
+
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog-selected.png)
+
+The object `selected_tiles` is a `Catalog`. It can be use to read the .las files
+
+
+````r
+lidar = readLAS(selected_tiles)
+````
