@@ -3,15 +3,29 @@
 [[Catalog functions]]
 
 * [[lascatalog]]
+* [[catalog_select]]
+* [[catalog_queries]]
+* [[catalog_index]]
+* [[catalog_apply]]
 
 [[las functions]]
 
-* [[lasclip]]
-* [[lasfilter]]
+* [[lasarea]]
 * [[lasclassify]]
+* [[lasclip]]
+* [[lasdecimate]]
+* [[lasfilter]]
+* [[lasflightline]]
+* [[lasnormalize]]
+* [[laspulse]]
+* [[lasroi]]
+* [[lasscanlin]]
 * [[readLAS]]
+* [[writeLAS]]
 
 [[grid functions]]
 
 * [[grid_metrics]]
 * [[grid_canopy]]
+* [[grid_density]]
+* [[grid_terrain]]
