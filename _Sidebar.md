@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Catalog functions]]
+Catalog functions
 
 * [[lascatalog]]
 * [[catalog_select]]
@@ -8,7 +8,7 @@
 * [[catalog_index]]
 * [[catalog_apply]]
 
-[[las functions]]
+las functions
 
 * [[lasarea]]
 * [[lasclassify]]
@@ -23,7 +23,7 @@
 * [[readLAS]]
 * [[writeLAS]]
 
-[[grid functions]]
+grid functions
 
 * [[grid_metrics]]
 * [[grid_canopy]]
