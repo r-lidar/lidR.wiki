@@ -1,4 +1,4 @@
-The function `lasclassifye` enable the classification of each point from geographic data contained in a shapefile. So many applications can derive from this function. The following example shows how to remove lakes from the data using this tool.
+The function `lasclassify` enable the classification of each point from geographic data contained in a shapefile. So many applications can derive from this function. The following example shows how to remove lakes from the data using this tool.
 
 ## Load the data and read a shapefile
 
