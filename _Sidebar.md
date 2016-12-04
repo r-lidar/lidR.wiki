@@ -26,6 +26,7 @@ las functions
 grid functions
 
 * [[grid_metrics]]
+* [[grid_metrics3d]]
 * [[grid_canopy]]
 * [[grid_density]]
 * [[grid_terrain]]
