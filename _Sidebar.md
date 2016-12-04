@@ -2,7 +2,7 @@
 
 Catalog functions
 
-* [[lascatalog]]
+* [[catalog]]
 * [[catalog_select]]
 * [[catalog_queries]]
 * [[catalog_index]]
