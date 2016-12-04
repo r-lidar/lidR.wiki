@@ -93,7 +93,7 @@ Y = runif(30, 5010000, 5020000) # Y coordinates
 R = 25                          # Radius of the plots
 
 # Return a List of 30 circular LAS objects of 25 m radius
-#' catalog %>% catalog_queries(X, Y, R)
+ground_inventory = catalog %>% catalog_queries(X, Y, R)
 ```
 
 An internal algorithm will determine wich files must be loaded. For those ROI falling between two or more tiles the algotithm is able to detect that and will load the appropriate files to extract automatically every plot.
