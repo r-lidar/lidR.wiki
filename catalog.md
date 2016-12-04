@@ -5,8 +5,8 @@ A catalog is the representation of a set of las files. **A computer cannot load 
 # Create a Catalog
 
 ````r
-catalog = lascatalog("<Path to a folder containing a set of las or laz files>")
-head(catalog)
+ctg = catalog("<Path to a folder containing a set of las or laz files>")
+head(ctg)
 ````
 
 A `Catalog` object is a `data.frame` with the data read from the headers of all user's las/laz files. A column  `filename` is also dedicated to the reference of the files path.
@@ -14,7 +14,7 @@ A `Catalog` object is a `data.frame` with the data read from the headers of all 
 Based on the metadata contained in the las file. The plot function draw the rectangular hull of each files.
 
 ````r
-plot(catalog)
+plot(ctg)
 ````
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog.png)
 
@@ -23,7 +23,7 @@ plot(catalog)
 The function `catalog_select`enable the user to select a set of las file from a Catalog clicking on the map of the file with the mouse. The selected files turn red on the plot at the end of the selection to ensure accuracy of selection.
 
 ````r
-selected_tiles = catalog_select(catalog)
+selected_tiles = catalog_select(ctg)
 ````
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog-selected.png)
