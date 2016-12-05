@@ -81,5 +81,5 @@ metrics = grid_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), 
 
 The previous sections showed how to efficiently process a dataset. It returns a list of plots with the associated metrics. But some plots fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a flightline, or in this edge of a void area (providers removed some data), or for other good reasons. The algorithm makes cells but it does not control what was in the cells. You can control the quality of cells in two ways:
 
-- [Using quality metrics](gridmetrics-control)
+- [Using quality metrics](grid_metrics control)
 - [Filtering data based on shapefiles](lasclassify)
