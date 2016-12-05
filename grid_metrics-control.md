@@ -33,7 +33,7 @@ You can see that some plots have an area which is not 100 m^2 (10 x 10). That me
 plot(metrics, "A")
 ```
     
-![](images/gridMetrics-A.jpg)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-A.jpg)
 
 So the metrics must be cleaned:
 
@@ -91,7 +91,7 @@ metrics = grid_metrics(lidar, myMetrics(X, Y, Z, Intensity, ScanAngle, pulseID, 
 plot(metrics, "nlake")
 ```
     
-![](images/gridMetrics-nlake.jpg)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-nlake.jpg)
 
 And filter the resulting raster which has no points into a lake and which has a defined area.
 
@@ -100,4 +100,4 @@ metricsCleaned = dplyr::filter(metrics, A > 380, nlake == 0)
 plot(metricsCleaned, "hmean")
 ```
     
-![](images/gridMetrics-hmeanclean.jpg)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-hmeanclean.jpg)
