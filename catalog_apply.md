@@ -13,14 +13,14 @@ analyse_tile = function(LASFile)
   lidar = readLAS(LASFile)
     
   # compute my metrics
-  metrics = grid_metrics(lidar, 20, myMetrics(X,Y,Z,Intensity,ScanAngle,pulseID))
+  metrics = grid_metrics(lidar, myMetrics(X,Y,Z,Intensity,ScanAngle,pulseID))
     
   return(metrics)
 }
 ````
     
 Obviously the function can be more complicated. For example it can filter lakes from shapefile (see also [[lasclassify]]).
-The function `myMetrics` must be written by the user too (see also [grid_metrics](grid_metrics.html)).
+The function `myMetrics` must be written by the user too (see also [[grid_metrics]]).
 
 ## Apply this function on the catalog
 
