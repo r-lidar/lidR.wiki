@@ -1,10 +1,10 @@
 # Process all the file of a Catalog
 
-The function `catalog_apply` enable to analyse all the tiles of a catalog in a parallelized loop. When parallelized, the behaviours of the function is different on Unix (GNU/Linux and Mac) and Windows platform. Read the documentation for technical details.
+The function `catalog_apply` enable to analyze all the tiles of a [[catalog]] in a parallelized loop. When parallelized, the behaviors of the function is different on Unix (GNU/Linux and Mac) and Windows platform. Read the documentation for technical details.
 
 ## Create your own process function
 
-The input of the `catalog_apply` function is a function. This function must be defined by the user and must have a single parameter which is the name of a las or laz file. Then, the user can do whatever he want in this function. Typically, open the las files and process it. The following example is very basic (see also [grid_metrics](grid_metrics.html)).
+The input of the `catalog_apply` function is a function. This function must be defined by the user and must have a single parameter which is the name of a las or laz file. Then, the user can do whatever he want in this function. Typically, open the las files and process it. The following example is very basic (see also [[grid_metrics]]).
 
 ````r
 analyse_tile = function(LASFile)
@@ -19,7 +19,7 @@ analyse_tile = function(LASFile)
 }
 ````
     
-Obviously the function can be more complicated. For example it can filter lakes from shapefile (see also [lasclassify](lasclassify)).
+Obviously the function can be more complicated. For example it can filter lakes from shapefile (see also [[lasclassify]]).
 The function `myMetrics` must be written by the user too (see also [grid_metrics](grid_metrics.html)).
 
 ## Apply this function on the catalog
