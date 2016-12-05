@@ -20,7 +20,7 @@ las functions
 * [[lasroi]]
 * [[lasscanline]]
 * [[readLAS]]
-* [writeLAS](readLAS)
+* [writeLAS](readLAS#WriteLAS)
 
 grid functions
 
