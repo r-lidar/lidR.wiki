@@ -6,7 +6,7 @@ The size of the cells is given by the parameter `res` (for resolution). The cell
 The following code enable to compute the mean height of the returns in each automatically computed 400 square meters cells.
 
 ```r
-hmean = lidar %>% grid_metrics(20, mean(Z))
+hmean = lidar %>% grid_metrics(mean(Z))
 plot(hmean)
 ```
     
@@ -17,7 +17,7 @@ Several functions provided by the package correspond to a `grid_metrics` alias.
 [`grid_canopy`](grid_canopy) is an alias for:
 
 ```r
-canopy = lidar %>% grid_metrics(2, max(Z))
+canopy = lidar %>% grid_metrics(max(Z), res = 2)
 plot(canopy)
 ```
     
@@ -26,7 +26,7 @@ plot(canopy)
 `grid_density` is an alias for:
 
 ```r
-density = lidar %>% grid_metrics(4, length(unique(pulseID))/16)
+density = lidar %>% grid_metrics(length(unique(pulseID))/16, 4)
 plot(density)
 ```
     
@@ -67,19 +67,19 @@ The about page [common miss usage of grid_metrics](gridmetrics-error.html) provi
 
 ### Use your own function in grid_metrics
 
-    metrics = grid_metrics(lidar, 20, myMetrics(Z, Intensity, ScanAngle, pulseID, 400))
+    metrics = grid_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), 20)
 
 ## split_flightline option
 
-`grid_metrics` allows for an optional parameter named `option`. You can set this parameter to `"split_flighline"`. In this case, the algorithm will compute the metrics on each flighline individually. In this case in the overlaps, for example, you will have the same raster twice.
+`grid_metrics` allows for an optional parameter named `option`. You can set this parameter to `"split_flightline"`. In this case, the algorithm will compute the metrics on each flightline individually. In this case in the overlaps, for example, you will have the same raster twice.
 
 ```r
-metrics = grid_metrics(lidar, 20, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), option = "split_flightline")
+metrics = grid_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), option = "split_flightline", 20)
 ```
 
 ## Quality control for grid_metrics and geographic data
 
 The previous sections showed how to efficiently process a dataset. It returns a list of plots with the associated metrics. But some plots fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a flightline, or in this edge of a void area (providers removed some data), or for other good reasons. The algorithm makes cells but it does not control what was in the cells. You can control the quality of cells in two ways:
 
-- [Using quality metrics](gridmetrics-control.html)
-- [Filtering data based on shapefiles](classify_from_shapefile.html)
+- [Using quality metrics](gridmetrics-control)
+- [Filtering data based on shapefiles](lasclassify)
