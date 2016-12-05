@@ -26,8 +26,6 @@ lasclassify(lidar, lake, field="lake")
 forest = lidar %>% lasfilter(lake == FALSE)
 ```
     
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/plot3d_1.jpg)
-
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/plot3d_-lake.jpg)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/plot-lake.jpg)
 
 ## Use `lasclassify` with rasters
