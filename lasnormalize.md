@@ -4,5 +4,4 @@
 dtm = grid_terrain(lidar)
 lnorm = lidar - dtm
 ```
-
-![]![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/lasnormalize.png)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/lasnormalize.png)
