@@ -59,3 +59,7 @@ summary(lidar)
 ## Header
 
 A `LAS` object also contains a slot `@header` containing the header of the las file. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information.
+
+## WriteLAS
+
+The function `writeLAS` enable to write las or laz file from LAS objects.
