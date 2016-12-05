@@ -33,3 +33,4 @@ grid functions
 other
 
 * [[cloud_metrics]]
+* [plot](lasplot)
