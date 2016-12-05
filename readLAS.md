@@ -1,4 +1,4 @@
-Read a `.las` or `.laz` file to build a `LAS`  object with the `readLAS` function.
+Read a `.las` or `.laz` file to build a `LAS` object.
 
 ```r
 library(lidR)
