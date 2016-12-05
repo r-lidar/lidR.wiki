@@ -1,4 +1,4 @@
-# Extract a ground inventory
+Extract a ground inventory
 
 Ground inventory are usually done on circular areas. To make the link between lidar data an ground inventory data users need to extract the lidar data associated with the ground inventory. The function `catalog_queries` enable to extract regions of interest (ROI) from a lidar dataset splitted into several files.
 
@@ -16,8 +16,8 @@ R = 25                          # Radius of the plots
 ground_inventory = catalog %>% catalog_queries(X, Y, R)
 ```
 
-An internal algorithm will determine wich files must be loaded. For those ROI falling between two or more tiles the algotithm is able to detect that and will load the appropriate files to extract automatically every plot.
+An internal algorithm will determine which files must be loaded. For those ROI falling between two or more tiles the algorithm is able to detect that and will load the appropriate files to extract automatically every plot.
 
-The circular ROI is not the only avaible shape. Rectangular ROIs are also possible. Check out the doc.
+The circular ROI is not the only available shape. Rectangular ROIs are also possible. Check out the doc.
 
 The function return a list of `LAS` objects.
