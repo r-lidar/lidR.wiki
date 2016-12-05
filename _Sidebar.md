@@ -19,7 +19,7 @@ las functions
 * [[lasnormalize]]
 * [[laspulse]]
 * [[lasroi]]
-* [[lasscanlin]]
+* [[lasscanline]]
 * [[readLAS]]
 * [[writeLAS]]
 
