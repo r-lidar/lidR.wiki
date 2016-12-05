@@ -11,4 +11,4 @@ Nothing yet
 3. [Filter a point cloud](lasfilter)
 4. [Compute a set of metrics using an area based approach](grid_metrics)
 5. [Classify and clip data from shapefiles](lasclassify)
-6. [Manage a catalog of `.las` tiles](catalog)
+6. [Manage a catalog of .las tiles](catalog)
