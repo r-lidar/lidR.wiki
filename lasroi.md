@@ -1,0 +1,1 @@
+Select a rectangular region of interest interactively using the mouse
