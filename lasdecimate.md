@@ -4,10 +4,6 @@
 
 The function [[grid_density]] enable to map the pulse density. In the example dataset we can observe that the pulse density is not homogeneous due to overlaps and aircraft pitch.
 
-```r
-lidar %>% grid_density %>% plot
-```
-
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/pulse.png)
 
 ## Thin homogeneously
