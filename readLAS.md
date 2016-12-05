@@ -28,8 +28,8 @@ When a `LAS`  object is built, other information is automatically computed:
 
 If the file contains a field `gpstime`
 
-- `pulseID`: a number which identifies each pulse allowing the source beam for each point to be known
-- `flightlineID`: a number which identifies the flightline allowing the flightline for each point to be known
+- `pulseID`: a number which identifies each pulse allowing the source beam for each point to be known (see [[laspulse]])
+- `flightlineID`: a number which identifies the flightline allowing the flightline for each point to be known (see [[lasflightline]])
 
 These fields can be disable in `readLAS` options.
 
