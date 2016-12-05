@@ -1,5 +1,11 @@
 ![Version](http://img.shields.io/Version/1.0.0%20.png)  ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) ![CRAN](https://img.shields.io/badge/CRAN-not%20yet-lightgray.svg)
 
+## Changelog
+
+Nothing yet
+
+## Some features
+
 - [Read write .las and .laz files](https://github.com/Jean-Romain/lidR/wiki/readLAS)
 - [Retrieve indiviual pulses and flightlines](https://github.com/Jean-Romain/lidR/wiki/readLAS#dynamically-computed-fields)
 - [Compute any set of metrics on a cloud of points](https://github.com/Jean-Romain/lidR/wiki/cloud_metrics)
