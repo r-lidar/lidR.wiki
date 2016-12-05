@@ -77,14 +77,6 @@ The about page [common miss usage of grid_metrics](gridmetrics-error.html) provi
 metrics = grid_metrics(lidar, 20, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), option = "split_flightline")
 ```
 
-## cloudMetrics
-
-The function `cloudMetrics` works exactly like `grid_metrics` but it does not have a `resolution` parameter and it does not make cells. It only computes one or several metrics on a cloud of points based on the function given in the parameter. It is useful for computing metrics on a single plot inventory.
-
-```r
-metrics = cloud_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), option = "split_flightline")
-```
-
 ## Quality control for grid_metrics and geographic data
 
 The previous sections showed how to efficiently process a dataset. It returns a list of plots with the associated metrics. But some plots fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a flightline, or in this edge of a void area (providers removed some data), or for other good reasons. The algorithm makes cells but it does not control what was in the cells. You can control the quality of cells in two ways:
