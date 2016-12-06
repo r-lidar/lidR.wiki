@@ -24,6 +24,9 @@ lasclassify(lidar, lake, field="lake")
 
 ```r
 forest = lidar %>% lasfilter(lake == FALSE)
+
+plot(lidar)
+plot(forest)
 ```
     
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/plot-lake.jpg)
