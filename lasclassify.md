@@ -1,6 +1,6 @@
-The function `lasclassify` enable the classification of each point from geographic data contained in a shapefile. So many applications can derive from this function. The following example shows how to remove lakes from the data using this tool.
+The function `lasclassify` enable the classification of each point from geographic data contained in a shapefile or a raster file. So many applications can derive from this function. The following examples show how to remove lakes from the data using this tool and how to colorize the point cloud from RGB image.
 
-## Use `lasclassify` with shapefiles
+## Use `lasclassify` with shapefiles to filter lakes
 
 ### Load the data and read a shapefile
 
@@ -28,4 +28,4 @@ forest = lidar %>% lasfilter(lake == FALSE)
     
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/plot-lake.jpg)
 
-## Use `lasclassify` with rasters
+## Use `lasclassify` with rasters to colorize the point cloud
