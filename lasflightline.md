@@ -10,5 +10,7 @@ lasflightline(lidar)
 plot(lidar, color = "flightlineID")
 ```
 
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/flightlines.png)
+
 
 
