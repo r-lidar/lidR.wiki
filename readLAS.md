@@ -24,12 +24,13 @@ To save memory only useful data are loaded. `readLAS` can take optional paramete
 
 ## Dynamically computed fields
 
-When a `LAS`  object is built, other information is automatically computed:
+When a `LAS`  object is built, other information can be computed:
 
 If the file contains a field `gpstime`
 
 - `pulseID`: a number which identifies each pulse allowing the source beam for each point to be known (see [[laspulse]])
 - `flightlineID`: a number which identifies the flightline allowing the flightline for each point to be known (see [[lasflightline]])
+- `color`: the hexadecimal name of the color of each point (if R G and B fields exist). Usefull to plot a point cloud containing RGB data. (see [[lascolor]])
 
 These fields can be disable in `readLAS` options.
 
