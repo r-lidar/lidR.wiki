@@ -30,12 +30,17 @@ forest = lidar %>% lasfilter(lake == FALSE)
 
 ## Use `lasclassify` with rasters to colorize the point cloud
 
+### Load the data and read a geoTIFF image
+
 ```r
 library(raster)
 
 lidar = readLAS(LASfile, XYZonly = T)
-RGB   = stack("~/Bureau/color.tif") # create RasterStack object
+RGB   = stack("<color.tif>") # create RasterStack object
+```
+### Classify the points
 
+```r
 # Get each channel in a RasterLayer
 R = RGB@layers[[1]]
 G = RGB@layers[[2]]
@@ -45,7 +50,10 @@ B = RGB@layers[[3]]
 lasclassify(lidar, R, "R")
 lasclassify(lidar, G, "G")
 lasclassify(lidar, B, "B")
+```
+### Compute the color and plot
 
+```r
 # Compute the color from each channel
 lascolor(lidar, nbits = 8)
 
