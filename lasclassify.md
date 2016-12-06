@@ -63,5 +63,5 @@ plot(lidar, color = "color")
 ```
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/colorize.png)
 
-I used a google map screenshoot to make this figure. Not the best at all.
+I used a google map screenshoot not accurately georeferenced to make this figure. Not the best at all. It's a proof of concept.
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gmap.png)
