@@ -33,10 +33,8 @@ forest = lidar %>% lasfilter(lake == FALSE)
 ### Load the data and read a geoTIFF image
 
 ```r
-library(raster)
-
 lidar = readLAS(LASfile, XYZonly = T)
-RGB   = stack("<color.tif>") # create RasterStack object
+RGB   = raster::stack("<color.tif>") # create RasterStack object
 ```
 ### Classify the points
 
