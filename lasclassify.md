@@ -62,4 +62,6 @@ plot(lidar)
 plot(lidar, color = "color")
 ```
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/colorize.png)
+
+I used a google map screenshoot to make this figure. Not the best at all.
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gmap.png)
