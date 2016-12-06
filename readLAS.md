@@ -30,17 +30,16 @@ If the file contains a field `gpstime`
 
 - `pulseID`: a number which identifies each pulse allowing the source beam for each point to be known (see [[laspulse]])
 - `flightlineID`: a number which identifies the flightline allowing the flightline for each point to be known (see [[lasflightline]])
-- `color`: the hexadecimal name of the color of each point (if R G and B fields exist). Usefull to plot a point cloud containing RGB data. (see [[lascolor]])
-
-These fields can be disable in `readLAS` options.
 
 If the file contains the fields `R` `G` and `B`
 
-- `color`: a string containing the hexadecimal names of the RGB colors.
+- `color`:  a string containing the hexadecimal names of the RGB colors of each point. Useful to plot a point cloud containing RGB data. (see [[lascolor]])
 
-## Other data contained in a Lidar object
+## Header
 
-A `LAS`  object contains other information in the slots `@area`, `@pointDensity`, `@pulseDensity`:
+A `LAS` object also contains a slot `@header` containing the header of the las file. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information.
+
+## summary function
 
 ```r
 summary(lidar)
@@ -56,10 +55,6 @@ summary(lidar)
 
 - `area`: is computed with a convex hull. It is only an approximation if the shape of the data is not convex.
 - `points` and `pulse density` are computed with the computed area. Therefore it suffers from the same approximation issue as `area`.
-
-## Header
-
-A `LAS` object also contains a slot `@header` containing the header of the las file. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information.
 
 ## WriteLAS
 
