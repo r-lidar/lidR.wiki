@@ -1,4 +1,4 @@
-![Version](http://img.shields.io/Version/1.0.0%20.png)  ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) ![CRAN](https://img.shields.io/badge/CRAN-not%20yet-lightgray.svg)
+![Version](http://img.shields.io/Version/1.0.0%20.png)  ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) ![CRAN](https://img.shields.io/badge/CRAN-not%20yet-lightgray.svg) [![Travis-CI Build Status](https://travis-ci.org/Jean-Romain/lidR.svg?branch=master)](https://travis-ci.org/Jean-Romain/lidR)
 
 ## Changelog
 
