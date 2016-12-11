@@ -7,7 +7,7 @@ K-nearest neighbor (KNN) inverse distance weighning (IDW). For each raster the f
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/knnidw.png)
 
 ```r
-dtm = grid_terrain(lidar, res = 1, method = "knnidw", k = 3)
+dtm = grid_terrain(lidar, res = 1, method = "knnidw", k = 6L)
 ```
 
 # Akima
