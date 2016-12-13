@@ -1,7 +1,10 @@
 Standard metrics list
 
 * `n`: number of points
-* `area`: approximative actual area of a raster ![equation](http://www.sciweavers.org/tex2img.php?eq=%28X_%7Bmax%7D-X_%7Bmin%7D%29%5Ctimes%20%28Y_%7Bmax%7D-Y_%7Bmin%7D%29&bc=White&fc=Black&im=jpg&fs=10&ff=modern&edit=0)
+* `area`: approximative actual area of a raster 
+
+![equation](http://mathurl.com/jxuy3yh.png)
+
 * `angle`: average absolute scan angle
 * `zmax`: maximum height
 * `zmean`: mean height
@@ -12,7 +15,7 @@ Standard metrics list
 * `zqx`: x th percentile of height distribution
 * `zpcumx`: cumulative percentage of return in the xth layer according to [Wood et al. 2008](http://pubs.cif-ifc.org/doi/abs/10.5558/tfc84827-60) (see metrics named d1,d2, ...) 
 
-![equation](http://mathurl.com/h5yyuhw.png) 
+![equation](http://mathurl.com/h2dq7jj.png) 
 
 with ![equation](http://mathurl.com/4dnm2yr.png) the probability distribution of elevations
 
