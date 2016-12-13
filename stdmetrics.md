@@ -1,7 +1,7 @@
 Standard metrics list
 
 * `n`: number of points
-* `area`: approximative actual area of a raster ![equation](http://www.sciweavers.org/tex2img.php?eq=%28X_%7Bmax%7D-X_%7Bmin%7D%29%5Ctimes%20%28Y_%7Bmax%7D-Y_%7Bmin%7D%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
+* `area`: approximative actual area of a raster ![equation](http://www.sciweavers.org/tex2img.php?eq=%28X_%7Bmax%7D-X_%7Bmin%7D%29%5Ctimes%20%28Y_%7Bmax%7D-Y_%7Bmin%7D%29&bc=White&fc=Black&im=jpg&fs=10&ff=modern&edit=0)
 * `angle`: average absolute scan angle
 * `zmax`: maximum height
 * `zmean`: mean height
