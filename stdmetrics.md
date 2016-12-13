@@ -1,4 +1,4 @@
-`stdmetrics` and associated function provide an easy way to compute many common metrics. This page provide a quick description of each predefined metric if their name associated with the documentation are not enough explicit.
+`stdmetrics` and associated functions provide an easy way to compute many common metrics. This page provide a quick description of each predefined metric if their name associated with the documentation are not enough explicit.
 
 ```r
 LASfile <- system.file("extdata", "Megaplot.laz", package="lidR")
