@@ -12,7 +12,9 @@ Standard metrics list
 * `zqx`: x th percentile of height distribution
 * `zpcumx`: cumulative percentage of return in the xth layer according to [Wood et al. 2008](http://pubs.cif-ifc.org/doi/abs/10.5558/tfc84827-60) (see metrics named d1,d2, ...) 
 
-![equation](http://mathurl.com/h5yyuhw.png) with ![equation](http://mathurl.com/4dnm2yr.png) the probability distribution of elevations
+![equation](http://mathurl.com/h5yyuhw.png) 
+
+with ![equation](http://mathurl.com/4dnm2yr.png) the probability distribution of elevations
 
 * `itot`: sum of intensities for each return
 * `imax`: maximum intensity
