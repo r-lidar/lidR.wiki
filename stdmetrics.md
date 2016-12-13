@@ -23,7 +23,7 @@ Standard metrics list
 * `ipground`: percentage of intensity returned by points classified as "ground"
 * `ipcumzqx`: percentage of intensity returned below the xth percentile of height
 
-![equation](http://www.sciweavers.org/tex2img.php?eq=i_x%20%3D%20%5Cfrac%7B1%7D%7Bi_%7Btot%7D%7D%20%5Cint_0%5E%7Bx%7D%20i%28z%29dz&bc=White&fc=Black&im=jpg&fs=12&ff=modern&edit=0)
+![equation](http://bit.ly/2hipmt7)
 
 * `ip1st`: percentage of intensity returned by 1st returns
 * `ip2nd`: percentage of intensity returned by 2nd returns
