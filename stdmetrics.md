@@ -1,4 +1,17 @@
-Standard metrics list
+`stdmetrics` and associated function provide an easy way to compute many common metrics. This page provide a quick description of each predefined metric if their name associated with the documentation are not enough explicit.
+
+```r
+LASfile <- system.file("extdata", "Megaplot.laz", package="lidR")
+lidar = readLAS(LASfile, all = TRUE)
+
+# Compute all the predefined functions
+lidar %>% grid_metrics(stdmetrics(X,Y,Z,Intensity, ScanAngle, ReturnNumber, Classification, pulseID, dz = 1))
+
+# Super convenient shortcut
+lidar %>% grid_metrics(.stdmetrics)
+```
+
+## Standard metrics list
 
 * `n`: number of points
 * `area`: approximative actual area of a raster 
