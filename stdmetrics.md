@@ -7,7 +7,7 @@ lidar = readLAS(LASfile, all = TRUE)
 # Compute all the predefined functions
 lidar %>% grid_metrics(stdmetrics(X,Y,Z,Intensity, ScanAngle, ReturnNumber, Classification, pulseID, dz = 1))
 
-# Super convenient shortcut
+# Convenient shortcut
 lidar %>% grid_metrics(.stdmetrics)
 ```
 
