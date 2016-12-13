@@ -1,7 +1,7 @@
 Standard metrics list
 
 * `n`: number of points
-* `area`: approximative actual area of a raster 
+* `area`: approximative actual area of a raster ![equation](http://www.sciweavers.org/tex2img.php?eq=%28X_%7Bmax%7D-X_%7Bmin%7D%29%5Ctimes%20%28Y_%7Bmax%7D-Y_%7Bmin%7D%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
 * `angle`: average absolute scan angle
 * `zmax`: maximum height
 * `zmean`: mean height
@@ -10,7 +10,7 @@ Standard metrics list
 * `zkurt`: kurtosis of height distribution
 * `zentropy`: entropy of height distribution (see function entropy)
 * `zqx`: x th percentile of height distribution
-* `zpcumx`: cumulative percentage of return in the xth layer according to [Wood et al. 2008](http`://pubs.cif-ifc.org/doi/abs/10.5558/tfc84827-60) (see metrics named d1,d2, ...)
+* `zpcumx`: cumulative percentage of return in the xth layer according to [Wood et al. 2008](http`://pubs.cif-ifc.org/doi/abs/10.5558/tfc84827-60) (see metrics named d1,d2, ...) 
 * `itot`: sum of intensities for each return
 * `imax`: maximum intensity
 * `imean`: mean intensity
