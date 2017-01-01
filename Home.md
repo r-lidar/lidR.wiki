@@ -9,10 +9,6 @@
 * New: `roi_queries()` relies on `rlas (>= 1.1.0)` enabling to use streaming filters. This way it saves a lot of memory and it is much more faster.
 * Change: `roi_queries()` lost the parameter `...` all the field are loaded by default.
 
-###v1.0.1
-
-* Change: split the package in two parts. 'lidR' rely on 'rlas' to read binary files.
-
 ## How to quickly learn lidR
 
 1. [LAS object structure](readLAS)
