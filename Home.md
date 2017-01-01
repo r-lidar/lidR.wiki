@@ -1,6 +1,5 @@
 ![CRAN](https://img.shields.io/badge/CRAN-1.0.2-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.0.2-green.svg) ![Devel](https://img.shields.io/badge/devel-1.1.0.dev-yellowgreen.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg)
 
-
 ## Changelog
 
 ### v1.1.0 (on github)
@@ -12,9 +11,9 @@
 
 ###v1.0.1
 
-* Changes: split the package in two parts. 'lidR' rely on 'rlas' to read binary files.
+* Change: split the package in two parts. 'lidR' rely on 'rlas' to read binary files.
 
-## How to quicky learn lidR
+## How to quickly learn lidR
 
 1. [LAS object structure](readLAS)
 2. [plot a LAS object](lasplot)
