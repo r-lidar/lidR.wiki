@@ -6,8 +6,8 @@
 
 * New: `lastree()` for individual tree segmentation (work in progress)
 * New: `readLAS()` gains a parameter `filter` from `rlas (>= 1.1.0)`
-* New: `roi_queries()` relies on `rlas (>= 1.1.0)` enabling to use streaming filters. This way it saves a lot of memory and it is twice faster.
-* Change: `roi_queries()` lost the parameter `...` all the fields are loaded by default.
+* New: `catalog_queries()` relies on `rlas (>= 1.1.0)` enabling to use streaming filters. This way it saves a lot of memory and it is twice faster.
+* Change: `catalog_queries()` lost the parameter `...` all the fields are loaded by default.
 
 ## How to quickly learn lidR
 
