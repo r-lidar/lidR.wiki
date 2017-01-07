@@ -20,7 +20,7 @@ A `LAS` object contains a `data.table` in the slot `@data` with the data read fr
 - `PointSourceID`
 - `R` `G` and `B`
 
-To save memory only useful data are loaded. `readLAS` can take optional parameters which allows selection of fields to be loaded. Removing useless fields for your purposes saves memory.  Default loads all the fields minus `UserData`, `EdgeofFlighline` and `PointSourceID`.
+To save memory only useful data are loaded. `readLAS` can take optional parameters which allows selection of fields to be loaded. Removing useless fields for your purposes saves memory.  Default loads all the fields minus `UserData`, `EdgeOfFlighline` and `PointSourceID`.
 
 ## Dynamically computed fields
 
