@@ -13,7 +13,7 @@ A `LAS` object contains a `data.table` in the slot `@data` with the data read fr
 - `ReturnNumber`
 - `NumberOfReturns`
 - `ScanDirectionFlag`
-- `EdgeofFlightline`
+- `EdgeOfFlightline`
 - `Classification`
 - `ScanAngle`
 - `UserData`
