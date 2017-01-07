@@ -7,7 +7,7 @@ lidar = readLAS("myfile.las")
 
 ##  Basic structure
 
-A `LAS` object contains a `data.table` in the slot `@data` with the data read from the `.las` or `.laz` file. The following names enable access to the data and correspond to the LAS specification version 1.4.
+A `LAS` object contains a `data.table` in the slot `@data` with the data read from the `.las` or `.laz` file. The following names enable access to the data and correspond to the [LAS specification](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) version 1.4.
 
 - `X` `Y` `Z` `Intensity` and `gpstime`
 - `ReturnNumber`
