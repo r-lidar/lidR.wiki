@@ -43,15 +43,18 @@ A `LAS` object also contains a slot `@header` containing the header of the las f
 
 ```r
 summary(lidar)
-```
 
-> Memory : 86 Mb 
->
-> area : 350306.8 m^2<br/>
-> points : 805322 points<br/>
-> pulses : 561704 pulses<br/>
-> point density : 2.3 points/m^2<br/>
-> pulse density : 1.6 pulses/m^2<br/>
+class        : LAS
+memory       : 4.4 Mb 
+extent       : 684766.4 , 684993.3 , 5017773 , 5018007 (xmin, xmax, ymin, ymax)
+area         : 53112.7 m^2
+points       : 81590 points
+pulses       : 56979 pulses
+point density: 1.54 points/m^2
+pulse density: 1.07 pulses/m^2
+fields       : 10 
+field names  : X Y Z gpstime Intensity ReturnNumber NumberOfReturns Classification ScanAngle pulseID
+```
 
 - `area`: is computed with a convex hull. It is only an approximation if the shape of the data is not convex.
 - `points` and `pulse density` are computed with the computed area. Therefore it suffers from the same approximation issue as `area`.
