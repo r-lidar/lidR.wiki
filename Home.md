@@ -7,6 +7,7 @@
 * New: `lastree()` for individual tree segmentation (work in progress)
 * New: `readLAS()` gains a parameter `filter` from `rlas (>= 1.1.0)`
 * New: `catalog_queries()` relies on `rlas (>= 1.1.0)` enabling to use streaming filters. This way it saves a lot of memory and it is twice faster.
+* New: `grid_metrics()` and `grid_metrics3d()` gain a parameter `debug`
 * Change: `catalog_queries()` lost the parameter `...` all the fields are loaded by default.
 * Change: `colorPalette` parameter in `plot.LAS()` expect now a list of colors instead of a function. Use `height.colors(50)` instead of `height.colors`
 * Change the header of a LAS object is now an S4 class called `LASheader`
