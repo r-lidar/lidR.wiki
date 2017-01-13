@@ -15,14 +15,14 @@ dtm = grid_terrain(lidar, res = 1, method = "knnidw", k = 6L)
 This method created by Hiroshi Akima is implemented in the package akima. It is a bivariate interpolation onto a grid for irregularly spaced input data. Bilinear or bicubic spline interpolation is applied to predict each pixel elevation. The method is fast and less basic.
 
 ```r
-dtm = grid_terrain(lidar, res = 1, method = "akima", linear = F)
+dtm = grid_terrain(lidar, res = 1, method = "akima")
 ```
-
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/dtm.jpg)
 
 # Kriging
 
 This method use universal kriging. This algorithm is complex and slow but provide the best terrain model if each parameters are properly chosen.
+
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/dtm.jpg)
 
 # Comparisons
 
