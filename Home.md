@@ -13,7 +13,7 @@
 * Change the header of a LAS object is now an S4 class called `LASheader`
 * Change: in `lasterrain()` the method called `akima` is now called `delaunay` because it corresponds to what is actually computed. Function loosed its parameter `linear`.
 * Change: in `lasterrain()` the method called `kriging` perform now a KNN kriging.
-* Fix: the header of LAS objects automatically updates Number of point records and Number of nth return.
+* Fix: the header of LAS objects automatically updates `Number of point records` and `Number of nth return`.
 
 ## How to quickly learn lidR
 
