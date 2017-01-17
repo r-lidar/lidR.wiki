@@ -14,8 +14,8 @@
 #### Changes
 * Change: `colorPalette` parameter in `plot.LAS()` expect now a list of colors instead of a function. Use `height.colors(50)` instead of `height.colors`
 * Change the header of a LAS object is now an S4 class called `LASheader`
-* Change: in `lasterrain()` the method called `akima` is now called `delaunay` because it corresponds to what is actually computed. Function loosed its parameter `linear`.
-* Change: in `lasterrain()` the method called `kriging` perform now a KNN kriging.
+* Change: the spatial interpolation method called `akima` is now called `delaunay` because it corresponds to what is actually computed. Function loosed its parameter `linear`.
+* Change: the spatial interpolation method called `kriging` perform now a KNN kriging.
 
 #### Fixes
 * Fix: the header of LAS objects automatically updates `Number of point records` and `Number of nth return`.
