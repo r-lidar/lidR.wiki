@@ -15,6 +15,7 @@
 * Change: the spatial interpolation method called `akima` is now called `delaunay` because it corresponds to what is actually computed. Function loosed its parameter `linear`.
 * Change: the spatial interpolation method called `kriging` perform now a KNN kriging.
 * Change: `catalog_queries()` lost the parameter `...` all the fields are loaded by default.
+* Change: removed `lasterrain()` which was not consistent with other functions and not useful
 
 #### Fixes
 * Fix: the header of LAS objects automatically updates `Number of point records` and `Number of nth return`.
