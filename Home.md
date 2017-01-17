@@ -4,16 +4,22 @@
 
 ### v1.1.0 (on github)
 
+#### News
 * New: `lastree()` for individual tree segmentation (work in progress)
 * New: `readLAS()` gains a parameter `filter` from `rlas (>= 1.1.0)`
 * New: `catalog_queries()` relies on `rlas (>= 1.1.0)` enabling to use streaming filters. This way it saves a lot of memory and it is twice faster.
 * New: `grid_metrics()` and `grid_metrics3d()` gain a parameter `debug`
 * Change: `catalog_queries()` lost the parameter `...` all the fields are loaded by default.
+
+#### Changes
 * Change: `colorPalette` parameter in `plot.LAS()` expect now a list of colors instead of a function. Use `height.colors(50)` instead of `height.colors`
 * Change the header of a LAS object is now an S4 class called `LASheader`
 * Change: in `lasterrain()` the method called `akima` is now called `delaunay` because it corresponds to what is actually computed. Function loosed its parameter `linear`.
 * Change: in `lasterrain()` the method called `kriging` perform now a KNN kriging.
+
+#### Fixes
 * Fix: the header of LAS objects automatically updates `Number of point records` and `Number of nth return`.
+* Fix: `lasnormalize()` updates the header and return warnings for some behaviors
 
 ## How to quickly learn lidR
 
