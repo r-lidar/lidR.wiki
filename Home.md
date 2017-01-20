@@ -20,7 +20,7 @@
 #### Fixes
 * Fix: the header of LAS objects automatically updates `Number of point records` and `Number of nth return`.
 * Fix: `lasnormalize()` updates the header and return warnings for some behaviors
-* fix: [https://github.com/Jean-Romain/lidR/issues/39](#39) - interpolation with duplicated ground points
+* fix: [#39](https://github.com/Jean-Romain/lidR/issues/39) - interpolation with duplicated ground points
 
 ## How to quickly learn lidR
 
