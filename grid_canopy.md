@@ -27,3 +27,7 @@ lidar %>% grid_canopy(res = 1, subcircle = 0.2) %>% plot
 ```
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/canopy-pit.png)
+
+# Interpolation
+
+Another way to fill "pits" is to interpolate empty pixels. Such task can be achieved with the `na.fill` parameter. The available interpolation methods are the same than in [[grid_terrain]] because it relies internally on the same code.
