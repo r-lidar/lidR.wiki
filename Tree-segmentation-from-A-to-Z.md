@@ -93,14 +93,13 @@ raster::plot(crown, col= pastel.colors(100))
 
 ```r
 library(lidR)
-library(lidRExtra)
 
 # read file
 las = readLAS("Example.las")
 
 # ground classification (requiere lidRExtra)
-lasground(las)
-lascleanground(las)
+lidRExtra::lasground(las)
+lidRExtra::lascleanground(las)
 
 ## normalization
 dtm = grid_terrain(las, method = "kriging", k = 8)
