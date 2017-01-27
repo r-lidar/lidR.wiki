@@ -46,7 +46,7 @@ plot(lasnorm)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-normalized.png)
 
-# Compute a canopy image
+## Compute a canopy image
 
 In the next steps we will used an algorithm that requires an image of the canopy. This step can be skipped if you choose an algorithm that performed the segmentation at the point cloud level. So let compute a digital surface model with `grid_canopy`.
 
