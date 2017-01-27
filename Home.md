@@ -30,3 +30,4 @@
 4. [Compute a set of metrics using an area based approach](grid_metrics)
 5. [Classify and clip data from shapefiles](lasclassify)
 6. [Manage a catalog of .las tiles](catalog)
+7. [Tree segmentation from A to Z](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
