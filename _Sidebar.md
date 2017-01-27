@@ -19,6 +19,7 @@ las functions
 * [[laspulse]]
 * [[lasroi]]
 * [[lasscanline]]
+* [lastrees](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
 * [[readLAS]]
 * [writeLAS](readLAS#writelas)
 
