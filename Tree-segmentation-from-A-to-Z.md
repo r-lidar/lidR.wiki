@@ -97,22 +97,22 @@ library(lidR)
 # read file
 las = readLAS("Example.las")
 
-# ground classification (requiere lidRExtra)
+# ground classification (require lidRExtra)
 lidRExtra::lasground(las)
 lidRExtra::lascleanground(las)
 
-## normalization
+# normalization
 dtm = grid_terrain(las, method = "kriging", k = 8)
 lasnorm = lasnormalize(las, dtm)
 
-## compute a canopy image
+# compute a canopy image
 chm = grid_canopy(lasnorm, res = 0.5, subcircle = 0.2, na.fill = "knnidw", k = 4)
 chm = as.raster(chm)
 kernel = matrix(1,3,3)
 chm = raster::focal(chm, w = kernel, fun = mean)
 chm = raster::focal(chm, w = kernel, fun = mean)
 
-## tree segmentation
+# tree segmentation
 lastrees(las, "watershed", chm, th = 4)
 
 # display
