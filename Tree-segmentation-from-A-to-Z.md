@@ -81,7 +81,7 @@ plot(tree, color = "treeID", colorPalette = pastel.colors(100))
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-trees.png)
 
-# Optionnaly
+# Optionally
 
 ```r
 raster::plot(crown, col= pastel.colors(100))
