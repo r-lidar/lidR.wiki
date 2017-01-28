@@ -20,8 +20,7 @@ This is the tricky part of the workflow. `lidR` does not provide functions to cl
 ```r
 library(lidRExtra)
 
-lasground(las)
-lascleanground(las)
+lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 8)
 ```
 
 ## Compute a digital terrain model
@@ -98,8 +97,7 @@ library(lidR)
 las = readLAS("Example.las")
 
 # ground classification (require lidRExtra)
-lidRExtra::lasground(las)
-lidRExtra::lascleanground(las)
+lidRExtra::lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 8)
 
 # normalization
 dtm = grid_terrain(las, method = "kriging", k = 8)
