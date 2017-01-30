@@ -1,11 +1,11 @@
-![CRAN](https://img.shields.io/badge/CRAN-1.0.2-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.0.2-green.svg) ![Devel](https://img.shields.io/badge/devel-1.1.0.dev-yellowgreen.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg)
+![CRAN](https://img.shields.io/badge/CRAN-1.0.2-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.1.0-green.svg) ![Devel](https://img.shields.io/badge/devel-1.1.0-yellowgreen.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg)
 
 ## Changelog
 
 ### v1.1.0 (on github)
 
 #### News
-* New: `lastree()` for individual tree segmentation (work in progress)
+* New: `lastree()` for individual tree segmentation
 * New: `readLAS()` gains a parameter `filter` from `rlas (>= 1.1.0)`
 * New: `catalog_queries()` relies on `rlas (>= 1.1.0)` enabling to use streaming filters. This way it saves a lot of memory and it is twice faster.
 
