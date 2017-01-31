@@ -36,8 +36,8 @@ plot(density)
 Some functions are already available in the package, for example `entropy` or `vci`
 
 ```r
-entropy = lidar %>% grid_metrics(20, entropy(Z))
-vci     = lidar %>% grid_metrics(20, vci(Z, zmax = 40))
+entropy = lidar %>% grid_metrics(entropy(Z))
+vci     = lidar %>% grid_metrics(vci(Z, zmax = 40))
  ```
  
 The user can use its own functions
