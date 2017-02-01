@@ -14,9 +14,10 @@ plot(hmean)
  
 Several functions provided by the package correspond to a `grid_metrics` alias.
 
-[`grid_canopy`](grid_canopy) is an alias for:
+[`grid_canopy`](grid_canopy) in its basic form is an alias for:
 
 ```r
+canopy = lidar %>% grid_canopy
 canopy = lidar %>% grid_metrics(max(Z), res = 2)
 plot(canopy)
 ```
@@ -26,6 +27,7 @@ plot(canopy)
 `grid_density` is an alias for:
 
 ```r
+density = lidar %>% grid_density
 density = lidar %>% grid_metrics(length(unique(pulseID))/16, 4)
 plot(density)
 ```
