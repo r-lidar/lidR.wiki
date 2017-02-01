@@ -1,5 +1,5 @@
 The `grid_metrics` function makes rasters (cells) and enables computation of one or more metrics for each cell.
-The size of the cells is given by the parameter `res` (for resolution). The cell area is the square of the resolution. The desired metric is given by an expression in the parameter `func`. The `grid_metrics` function returns a `grid_metrics` object.
+The size of the cells is given by the parameter `res` (for resolution). The cell area is the square of the resolution. The desired metric is given by an expression in the parameter `func`. The `grid_metrics` function returns a `lasmetrics` object.
 
 ## Grid one metric
 
