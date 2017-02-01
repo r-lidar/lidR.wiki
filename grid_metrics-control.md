@@ -34,7 +34,7 @@ plot(metrics, "A")
 So the metrics must be cleaned:
 
 ```r    
-metricsCleaned = dplyr::filter(metrics, A > 100*0.90)
+metricsCleaned = metrics[A > 100*0.90]
 ```
     
 The real area cannot be exactly 100 m^2 because the returns are discrete. Here we chose 90% of 100 m^2.
@@ -90,7 +90,7 @@ plot(metrics, "nlake")
 And filter the resulting pixels which have no points into a lake and which have a large enough area.
 
 ```r
-metricsCleaned = dplyr::filter(metrics, A > 380, nlake == 0)
+metricsCleaned = metrics[A > 380 & nlake == 0]
 plot(metricsCleaned, "hmean")
 ```
     
