@@ -1,13 +1,11 @@
-`grid_metrics` returns a list of plots with the associated metrics. But some plots fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a flightline, or at the edge of a void area (providers remove some data), or for other reasons. The algorithm makes cells but it does not control what is in the cells. You can control the quality of cells in two ways.
-
-The user must be able to filter the bad cells. Several possibilities are available.
+`grid_metrics` returns a list of plots with the associated metrics. But some plots fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a flightline, or at the edge of a void area (providers remove some data), or for other reasons. The algorithm makes cells but it does not control what is in the cells. The user must be able to filter the bad cells. Several possibilities are available.
 
 ## Using a basic controller: area
 
 We can add control metrics in the metric function. For example, compute the real spatial extent area of the plot
 
 ```r
-myMetrics = function(x, y, z, i, angle, pulseID)
+myMetrics = function(x, y, z, i)
 {
   xmax = max(x)
   ymax = max(y)
@@ -16,15 +14,13 @@ myMetrics = function(x, y, z, i, angle, pulseID)
   
   ret = list(
       A       = (xmax - xmin)*(ymax - ymin),
-      density = length(unique(pulseID))/400,
       hmean   = mean(z),
       hmax    = max(z),
-      imean   = mean(i),
-      angle   = mean(abs(angle))
+      imean   = mean(i)
       )
 }
 
-metrics = gridmetrics(lidar, myMetrics(X, Y, Z, Intensity, ScanAngle, pulseID), 10)
+metrics = gridmetrics(lidar, myMetrics(X, Y, Z, Intensity), 10)
 ```
 
 You can see that some plots have an area which is not 100 m^2 (10 x 10). That means that these plots are probably on the edge of the file or on the edge of the lake. Verification:
@@ -68,7 +64,7 @@ forest %>% plot
 You can also compute the number of points classified as lake in the `grid_metrics` function:
 
 ```r
-myMetrics = function(x, y, z, i, angle, pulseID, lake)
+myMetrics = function(x, y, z, i, lake)
 {
   xmax = max(x)
   ymax = max(y)
@@ -78,15 +74,13 @@ myMetrics = function(x, y, z, i, angle, pulseID, lake)
   ret = list(
       A	      = (xmax - xmin)*(ymax - ymin),
       nlake   = sum(lake),
-      density = length(unique(pulseID))/400,
       hmean   = mean(z),
       hmax    = max(z),
-      imean   = mean(i),
-      angle   = mean(abs(angle))
+      imean   = mean(i)
       )
 }
 
-metrics = grid_metrics(lidar, myMetrics(X, Y, Z, Intensity, ScanAngle, pulseID, lake), 10)
+metrics = grid_metrics(lidar, myMetrics(X, Y, Z, Intensity, lake), 20)
 
 plot(metrics, "nlake")
 ```
