@@ -2,10 +2,12 @@ Read a `.las` or `.laz` file to build a `LAS` object.
 
 ```r
 library(lidR)
-lidar = readLAS("myfile.las")
+las = readLAS("myfile.las")
 ```
 
 ##  Basic structure
+
+### data
 
 A `LAS` object contains a `data.table` in the slot `@data` with the data read from the `.las` or `.laz` file. The following names enable access to the data and correspond to the [LAS specification](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) version 1.4.
 
@@ -22,6 +24,15 @@ A `LAS` object contains a `data.table` in the slot `@data` with the data read fr
 
 To save memory only useful data are loaded. `readLAS` can take optional parameters which allows selection of fields to be loaded. Removing useless fields for your purposes saves memory.  Default loads all the fields minus `UserData`, `EdgeOfFlighline` and `PointSourceID`.
 
+### header
+
+A `LAS` object also contains a slot `@header` containing a the header of the las file in a `LASheader` object. The `LASheader` contains a`list` in the slot `@data`. The list is labeled according to the las file format specification. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information.
+
+```r
+data   = las@data            # a data.table
+header = las@LASheader@data  # a list
+```
+
 ## Dynamically computed fields
 
 When a `LAS`  object is built, other information can be computed:
@@ -35,9 +46,6 @@ If the file contains the fields `R` `G` and `B`
 
 - `color`:  a string containing the hexadecimal names of the RGB colors of each point. Useful to plot a point cloud containing RGB data. (see [[lascolor]])
 
-## Header
-
-A `LAS` object also contains a slot `@header` containing the header of the las file. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information.
 
 ## summary function
 
@@ -61,4 +69,4 @@ field names  : X Y Z gpstime Intensity ReturnNumber NumberOfReturns Classificati
 
 ## WriteLAS
 
-The function `writeLAS` enable to write las or laz file from LAS objects.
+The function `writeLAS` enable to write las or laz file from `LAS` objects.
