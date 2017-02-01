@@ -87,7 +87,7 @@ plot(metrics, "nlake")
     
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-nlake.jpg)
 
-And filter the resulting raster which has no points into a lake and which has a defined area.
+And filter the resulting pixels which have no points into a lake and which have a large enought area.
 
 ```r
 metricsCleaned = dplyr::filter(metrics, A > 380, nlake == 0)
