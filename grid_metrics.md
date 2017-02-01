@@ -12,37 +12,17 @@ plot(hmean)
     
  ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-mean.jpg)
  
-Several functions provided by the package correspond to a `grid_metrics` alias.
+Several functions provided by the package correspond to a `grid_metrics` alias such as [[grid_canopy]] in its basic form or [[grid_density]].
 
-[`grid_canopy`](grid_canopy) in its basic form is an alias for:
-
-```r
-canopy = lidar %>% grid_canopy
-canopy = lidar %>% grid_metrics(max(Z), res = 2)
-plot(canopy)
-```
-    
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-canopy.jpg)
-
-`grid_density` is an alias for:
-
-```r
-density = lidar %>% grid_density
-density = lidar %>% grid_metrics(length(unique(pulseID))/16, 4)
-plot(density)
-```
-    
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/pulse.png)
-
-
-Some functions are already available in the package, for example `entropy` or `vci`
+Some functions are already available in the package, for example `entropy` or `vci` or [[stdmetrics]]
 
 ```r
 entropy = lidar %>% grid_metrics(entropy(Z))
 vci     = lidar %>% grid_metrics(vci(Z, zmax = 40))
+metrics = lidar %>% grid_metrics(.stdmetrics)
  ```
  
-The user can use its own functions
+The user can/must use its own functions to ma its own metrics
 
 ## Grid multiple metrics
 
@@ -69,19 +49,22 @@ The about page [common miss usage of grid_metrics](gridmetrics-error.html) provi
 
 ### Use your own function in grid_metrics
 
-    metrics = grid_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), 20)
+```r
+metrics = grid_metrics(lidar, myMetrics(Z, Intensity), 20)
+plot(metrics, "zwimean")
+```
 
-## split_flightline option
+## split flightline option
 
-`grid_metrics` allows for an optional parameter named `option`. You can set this parameter to `"split_flightline"`. In this case, the algorithm will compute the metrics on each flightline individually. In this case in the overlaps, for example, you will have the same raster twice.
+`grid_metrics` allows for an optional parameter named `splitlines`. You can set this parameter to `TRUE`. In this case, the algorithm will compute the metrics on each flightline individually. In this case in the overlaps, for example, you will have the same raster twice.
 
 ```r
-metrics = grid_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID, 400), option = "split_flightline", 20)
+metrics = grid_metrics(lidar, myMetrics(Z, Intensity), res = 20, splitlines = TRUE)
 ```
 
 ## Quality control for grid_metrics and geographic data
 
-The previous sections showed how to efficiently process a dataset. It returns a list of plots with the associated metrics. But some plots fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a flightline, or in this edge of a void area (providers removed some data), or for other good reasons. The algorithm makes cells but it does not control what was in the cells. You can control the quality of cells in two ways:
+The previous sections showed how to efficiently process a dataset. It returns a list of pixels with the associated metrics. But some pixels can be dummy pixels. Indeed a pixels can be partly or entirely in a lake for example or partly in a missing data area (edge of a file for example) and the algorithm cannot guess that. The algorithm makes cells but it does not control what was in the cells. You can control the quality of cells in two ways:
 
 - [Using quality metrics](grid_metrics control)
 - [Filtering data based on shapefiles](lasclassify)
