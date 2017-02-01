@@ -51,17 +51,17 @@ When we want to compute several metrics we would like to compute each metric at 
 ### Define your own metric function
 
 ```r
-myMetrics = function(z, i, angle, pulseID, area)
+myMetrics = function(z, i)
 {
-  ret = list(
-  density = length(unique(pulseID))/area,
-  hmean   = mean(z),
-  hmax    = max(z),
-  imean   = mean(i),
-  angle   = mean(abs(angle))
-  )
+  metrics = list(
+     zmean   = mean(z),
+     imean   = mean(i),
+     zwimean = sum(z*i)/sum(i), # Mean elevation weighted by intensities
+     zimean  = mean(z*i),       # Mean products of z by intensity
+     zsqmean = sqrt(mean(z^2))  # Quadratic mean
+   )
 
-  return(ret)
+   return(metrics)
 }
 ```
     
