@@ -1,4 +1,4 @@
-![CRAN](https://img.shields.io/badge/CRAN-1.0.2-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.1.0-green.svg) ![Devel](https://img.shields.io/badge/devel-1.1.0-yellowgreen.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
+![CRAN](https://img.shields.io/badge/CRAN-1.1.0-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.1.0-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
 
 ## How to quickly learn lidR
 
