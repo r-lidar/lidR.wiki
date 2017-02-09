@@ -30,6 +30,7 @@ grid functions
 * [[grid_canopy]]
 * [[grid_density]]
 * [[grid_terrain]]
+* [[grid_hexametrics]]
 
 other
 
