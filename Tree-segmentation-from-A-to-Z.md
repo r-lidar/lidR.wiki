@@ -83,10 +83,17 @@ plot(tree, color = "treeID", colorPalette = pastel.colors(100))
 # Optionally
 
 ```r
-raster::plot(crown, col= pastel.colors(100))
+library(raster)
+
+# get contours as a SpatialPolygonsDataFrame
+# (take a while to run)
+contour = rasterToPolygons(crowns, dissolve = TRUE)
+
+plot(chm, col = height.colors(50))
+plot(contour, add = T)
 ```
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-treesraster.png)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treesegcontour.png)
 
 # Code
 
@@ -117,4 +124,10 @@ lastrees(las, "watershed", chm, th = 4)
 tree = lasfilter(las, !is.na(treeID))
 plot(tree, color = "treeID", colorPalette = pastel.colors(100), size = 1)
 
+# More stuff
+library(raster)
+contour = rasterToPolygons(crowns, dissolve = TRUE)
+
+plot(chm, col = height.colors(50))
+plot(contour, add = T)
 ```
