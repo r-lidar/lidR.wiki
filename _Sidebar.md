@@ -28,6 +28,7 @@ grid functions
 * [[grid_metrics]]
 * [[grid_metrics3d]]
 * [[grid_canopy]]
+* [[grid_tincanopy]]
 * [[grid_density]]
 * [[grid_terrain]]
 * [[grid_hexametrics]]
