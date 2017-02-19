@@ -6,7 +6,7 @@ lnorm = lasnormalize(lidar, dtm)
 ```
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/lasnormalize.png)
 
-`lasnormalize` can also be use without a RasterLaer object as DTM. In this case each point is interpolated an there is no more 'steps' due to discretized terrain.
+`lasnormalize` can also be used without a RasterLayer object as DTM. In this case each point is interpolated an there is no more 'steps' due to discretized terrain.
 
 ```r
 lnorm = lasnormalize(lidar,  method = "kriging", k = 10L)
