@@ -15,11 +15,9 @@ plot(las)
 
 ## Classify ground points
 
-This is the tricky part of the workflow. `lidR` does not provide functions to classify ground points yet (but work in progress). `lidRExtra` does but this package is very hard to install on Windows (because everything is so hard on Windows). I didn't succeed myself so I cannot submit this package to the CRAN. For GNU/Linux user it's easy to install it [see the github page](https://github.com/Jean-Romain/lidRExtra). If you are able to install this package then you can classify ground points. Otherwise you must use another external software to perform this task.
+`lasground` provides a progressive morphological filter to classify ground points.
 
 ```r
-library(lidRExtra)
-
 lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 7)
 ```
 
