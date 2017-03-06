@@ -101,8 +101,8 @@ library(lidR)
 # read file
 las = readLAS("Example.las")
 
-# ground classification (require lidRExtra)
-lidRExtra::lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 7)
+# ground classification
+lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 7)
 
 # normalization
 dtm = grid_terrain(las, method = "kriging", k = 8)
