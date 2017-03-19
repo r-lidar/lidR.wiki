@@ -23,7 +23,7 @@ lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 7)
 
 ## Compute a digital terrain model
 
-The points are now classified as ground and not ground. We can compute a digital terrain model by interpolating ground points with `grid_terrain`. Here I chose the kriging algorithm with 8-nearest neighbors.
+The points are now classified as ground and non-ground. We can compute a digital terrain model by interpolating ground points with `grid_terrain`. Here I chose the kriging algorithm with 8-nearest neighbors.
 
 ```r
 dtm = grid_terrain(las, method = "kriging", k = 8)
@@ -45,7 +45,7 @@ plot(lasnorm)
 
 ## Compute a canopy image
 
-In the next steps we will use an algorithm that requires an image of the canopy. This step can be skipped if you chose an algorithm that performed the segmentation at the point cloud level. So let's compute a digital surface model with `grid_canopy`.
+In the next steps we will use an algorithm that requires an image of the canopy. This step can be skipped if you chose an algorithm that performed the segmentation at the point cloud level. So, let's compute a digital surface model with `grid_canopy`.
 
 Here I use all the features provided by the function (subcircle + interpolation), then smooth the image for better performance.
 
@@ -65,12 +65,12 @@ raster::plot(chm, col = height.colors(50)) # check the image
 
 ## Tree segmentation
 
-The segmentation can be achieved with `lastrees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. I also chose to return an extra raster image of the segmentation (`extra = TRUE`). The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that are not a tree have an ID equal to `NA`.
+The segmentation can be achieved with `lastrees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. I also chose to return an extra raster image of the segmentation (`extra = TRUE`). The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that not trees are assigned the id value `NA`.
 
 ```r
 crowns = lastrees(lasnorm, "watershed", chm, th = 4, extra = TRUE)
 
-# remove points that are not from a tree
+# remove points that are not assigned to a tree
 tree = lasfilter(lasnorm, !is.na(treeID))
 
 plot(tree, color = "treeID", colorPalette = pastel.colors(100))
