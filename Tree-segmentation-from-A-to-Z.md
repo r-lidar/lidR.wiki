@@ -1,8 +1,8 @@
-The following example shows how to process your file 100% in the R environment using the `lidR` package. The file used in this work can be downloaded [here](http://quantitativeecology.org/wp-content/uploads/2015/07/Example.las). This work is the "lidR version" of the blog article published on [quantitative ecology.org](http://quantitativeecology.org/using-rlidar-and-fusion-to-delineate-individual-trees-through-canopy-height-model-segmentation/). We will use the same file to do (almost) the same things but with less code.
+The following example shows how to process your file 100% in the R environment using the `lidR` package. The file used in this work can be downloaded [here](http://quantitativeecology.org/wp-content/uploads/2015/07/Example.las). This work is the "lidR version" of the blog article published on [quantitative ecology.org](http://quantitativeecology.org/using-rlidar-and-fusion-to-delineate-individual-trees-through-canopy-height-model-segmentation/). We will use the same file to do (almost) the same things but using fewer lines of code.
 
 ## Read the file
 
-First we need to read the file. For this we only need the spatial coordinates. `ScanAngle`, `Intensity`and so on are not useful. The `Classification` of the points is important for computing the digital terrain model but the points will not be classified - must perform that task ourselves.
+First we need to read the file. For this we only need the spatial coordinates. `ScanAngle`, `Intensity`and so on are not useful. The `Classification` of the points is important for computing the digital terrain model, but the points will not be classified - we must perform that task ourselves.
 
 ```r
 library(lidR)
