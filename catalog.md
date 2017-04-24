@@ -9,9 +9,9 @@ ctg = catalog("<Path to a folder containing a set of las or laz files>")
 head(ctg)
 ````
 
-A `Catalog` object is a `data.frame` with the data read from the headers of all user's las/laz files. A column  `filename` is also dedicated to the reference of the files paths.
-https://www.amazon.ca/s/ref=nb_sb_ss_c_1_6?__mk_fr_CA=%C3%85M%C3%85%C5%BD%C3%95%C3%91&url=search-alias%3Daps&field-keywords=nintendo+switch&sprefix=ninten%2Caps%2C177&crid=30V7HUWTMG533
-Based on the metadata contained in the las files. The plot function draw the rectangular hull of each file.
+A `Catalog` object is a `data.frame` with the data read from the headers of all user's las/laz files. A column  `filename` is also dedicated to the reference of the files paths. 
+
+Based on the metadata contained in the las files, the plot function draw the rectangular hull of each file.
 
 ````r
 plot(ctg)
