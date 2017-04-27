@@ -14,7 +14,7 @@ plot(las)
 
 ## Normalization
 
-First we height-normalize the LiDAR using [[lasnormalize]]. Point were already classified as ground/vegetation.
+First we height-normalize the LiDAR using [[lasnormalize]]. Points were already classified as ground/vegetation.
 
 ```r
 las = lasnormalize(las, method = "kriging")
