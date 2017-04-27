@@ -1,4 +1,4 @@
-`grid_canopy` creates a canopy surface model (CSM) using a LiDAR cloud of points. 
+`grid_canopy` creates a canopy surface model (CSM) using a LiDAR cloud of points. (see also [[grid_tincanopy]] and [[Rasterizing perfect canopy height models]])
 
 # Default usage
 
