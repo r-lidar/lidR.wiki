@@ -70,3 +70,22 @@ plot(chm5)
 ``` 
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-pitfree0.25.png)
+
+## The last but not the least
+
+In his article Martin Isenburg ended his demonstration with the pitfree algorithm combined with the subcircling tweak. Let do the same with `lidR` and we get a really nice CHM without empty pixels or pits!
+
+```r
+chm6 = grid_tincanopy(las, thresholds = c(0,2,5,10,15), max_edge = 1, subcircle = 0.2)
+plot(chm6)
+```
+
+![](https://github.com/Jean-Romain/lidR/blob/gh-pages/images/drawno-chm-pitfree0.25-subcirc0.2.png?raw=true)
+
+## Warning
+
+`lidR` **is not** lastools. It is not as powerful, fast and efficient as lastools. I implemented some algorithms according to the publications found and some key pieces of code are written in C++ to ensure the package to be efficient but `lidR` remains relatively slow and use a lot of memory (RAM). 
+
+Indeed the ability to manipulate LiDAR data with ease into R has a cost because of R itself. This cost is computation times and RAM memory usage. Solving this problem at the C++ level is not so hard but doing so, we would loose all the interest of working with R. 
+
+Therefore if you plan to triangulate first returns + subcircled them (8 times more points) on large area with a hight point density your are likely to kill your computer! `lidR` is designed for research purposes mainly. Try, explore, create this is how this package is designed!
