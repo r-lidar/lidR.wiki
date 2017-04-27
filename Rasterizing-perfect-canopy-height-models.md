@@ -6,7 +6,7 @@ As Martin said in his article, in the literature, authors often compute canopy h
 
 ```r
 library(lidR)
-las = readLAS("drono.laz")
+las = readLAS("drawno.laz")
 plot(las)
 ```
 
