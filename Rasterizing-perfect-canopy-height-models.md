@@ -2,6 +2,8 @@ The following page shows how to compute a canopy height model in the R environme
 
 As Martin said in his article, in the literature, authors often compute canopy height model (CHM) without describing the process that was used to create the CHM. There are many ways of achieve such task and we will discribe here what `lidR` propose.
 
+## Open the file
+
 ```
 library(lidR)
 las = readLAS("drono.laz")
