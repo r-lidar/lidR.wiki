@@ -4,7 +4,7 @@ As Martin said in his article, in the literature, authors often compute canopy h
 
 ## Open the file
 
-```
+```r
 library(lidR)
 las = readLAS("drono.laz")
 plot(las)
