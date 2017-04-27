@@ -19,7 +19,7 @@ canopy = grid_canopy(lidar, res = 2)
 
 # Subcircle
 
-Asking for a high resolution CSM using the local maximum algorithm with and a low pulse density cannot work. The resulting CSM is full of empty pixels and so called "pits". A simple improvement proposed by [Martin Isenburg](https://rapidlasso.com/2014/11/04/rasterizing-perfect-canopy-height-models-from-lidar/) can be obtained by replacing each LiDAR return with a small disk. It make sense because the laser beam has a diameter. `grid_canopy` implement Martin Isenburg' algorithm. The option `subcircle = 0.1` replaces each return by a 8 points around the initial one with a radius of 10 centimeter.
+Asking for a high resolution CSM using the local maximum algorithm with and a low pulse density cannot work. The resulting CSM is full of empty pixels. A simple improvement proposed by [Martin Isenburg](https://rapidlasso.com/2014/11/04/rasterizing-perfect-canopy-height-models-from-lidar/) can be obtained by replacing each LiDAR return with a small disk. It make sense because the laser beam has a diameter. `grid_canopy` implement Martin Isenburg' algorithm. The option `subcircle = 0.1` replaces each return by a 8 points around the initial one with a radius of 10 centimeter.
 
 ```r
 lidar %>% grid_canopy(res = 1) %>% plot
@@ -30,4 +30,4 @@ lidar %>% grid_canopy(res = 1, subcircle = 0.2) %>% plot
 
 # Interpolation
 
-Another way to fill "pits" is to interpolate empty pixels. Such task can be achieved with the `na.fill` parameter. The available interpolation methods are the same than in [[grid_terrain]] because it relies internally on the same code.
+Another way to fill empty pixels is to interpolate empty pixels. Such task can be achieved with the `na.fill` parameter. The available interpolation methods are the same than in [[grid_terrain]] because it relies internally on the same code.
