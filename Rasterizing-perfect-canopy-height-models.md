@@ -20,7 +20,7 @@ First we height-normalize the LiDAR using [[lasnormalize]]. Points were already 
 las = lasnormalize(las, method = "kriging")
 ```
 
-## Gridding the highest points
+## Griding the highest points
 
 The first method and the simplest one consists in returning the highest z coordinates among all LiDAR returns falling into the corresponding n by n meter area (e.g. 0.5 by 0.5 meter).
 
@@ -31,7 +31,7 @@ plot(chm1)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-localmax0.5.png)
 
-At this resolution, the resulting CHM is full of empty pixels and so called "pits". Theses empty pixel and pits are harmful for subsequent analysis consitency. A simple improvement proposed in lastools can be obtained by replacing each LiDAR return with a small disk. `lidR` package enable for such feature too.
+At this resolution, the resulting CHM is full of empty pixels and so called "pits". Theses empty pixels and pits are harmful for subsequent analysis consistency. A simple improvement proposed in by Martin Isenburg in lastools can be obtained by replacing each LiDAR return with a small disk. `lidR` package enable for such feature too.
 
 ```r
 chm2 = grid_canopy(las, 0.5, subcircle = 0.2)
@@ -49,7 +49,7 @@ plot(chm3)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-localmax0.25-subcirc0.2.png)
 
-Here a trade-off between the subcircle parameter and the resolution can be found to avoid the few occuring empty pixels. An interpolation of empty pixel can be done too. However, gridding the highest returns will often leave empty pixels in the CHM at high resolution even by "subcircling" the points. Moreover the CHM still have pits.
+Here a trade-off between the subcircle parameter and the resolution can be found to avoid the few occurring empty pixels. An interpolation of empty pixel can also be done too (look at parameter `na.fill`). However, griding the highest returns will often leave empty pixels in the CHM at high resolution even by "subcircling" the points. Moreover the CHM still have pits.
 
 ## Triangular irregular network
 
@@ -62,7 +62,7 @@ plot(chm4)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-tin0.25.png)
 
-As explain by Martin Isenburg the result has no more empty pixels but is full of pits because *many laser pulses manage to deeply penetrate the canopy before producing the first return*. In this context Khosravipour et al. developped a "pit-free" algorithm for lastools. This algorithm is implemented in `lidR`. It consits basically in several layers of triangulation at different elevations. In the folowing example at z = 0 (classical triangulation) and at 2, 5, 10 and 15 meters.
+As explain by Martin Isenburg the result has no more empty pixels but is full of pits because *many laser pulses manage to deeply penetrate the canopy before producing the first return*. In this context Khosravipour et al. developed a "pit-free" algorithm for lastools. This algorithm is implemented in `lidR` too. It consist basically in several layers of triangulation at different elevations. In the following example at z = 0 (classical triangulation, this is why there was a 0 in previous example) and at 2, 5, 10 and 15 meters.
 
 ```r
 chm5 = grid_tincanopy(las, thresholds = c(0,2,5,10,15), max_edge = 1)
@@ -70,6 +70,8 @@ plot(chm5)
 ``` 
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-pitfree0.25.png)
+
+This CHM look nice. No empty pixels and all the pits are gone. However it is still not perfect. Some shallow pits still remain. This can maybe be solve by playing with the `max_edge` parameter but let try another thing.
 
 ## The last but not the least
 
