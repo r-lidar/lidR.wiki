@@ -76,7 +76,7 @@ plot(chm5)
 In his article Martin Isenburg ended his demonstration with the pitfree algorithm combined with the subcircling tweak. Let do the same with `lidR` and we get a really nice CHM without empty pixels or pits!
 
 ```r
-chm6 = grid_tincanopy(las, thresholds = c(0,2,5,10,15), max_edge = 1, subcircle = 0.2)
+chm6 = grid_tincanopy(las, c(0,2,5,10,15), 1, subcircle = 0.2)
 plot(chm6)
 ```
 
