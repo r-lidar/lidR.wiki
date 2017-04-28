@@ -31,7 +31,7 @@ plot(chm1)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-localmax0.5.png)
 
-At this resolution, the resulting CHM is full of empty pixels and so called "pits". Theses empty pixels and pits are harmful for subsequent analysis consistency. A simple improvement proposed in by Martin Isenburg in lastools can be obtained by replacing each LiDAR return with a small disk. `lidR` package enable for such feature too.
+At this resolution, the resulting CHM is full of empty pixels and so called "pits". Theses empty pixels and pits are harmful for subsequent analysis consistency. A simple improvement proposed by Martin Isenburg in lastools can be obtained by replacing each LiDAR return with a small disk. `lidR` package enable for such feature too.
 
 ```r
 chm2 = grid_canopy(las, 0.5, subcircle = 0.2)
@@ -62,7 +62,7 @@ plot(chm4)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-tin0.25.png)
 
-As explain by Martin Isenburg the result has no more empty pixels but is full of pits because *many laser pulses manage to deeply penetrate the canopy before producing the first return*. In this context Khosravipour et al. developed a "pit-free" algorithm for lastools. This algorithm is implemented in `lidR` too. It consist basically in several layers of triangulation at different elevations. In the following example at z = 0 (classical triangulation, this is why there was a 0 in previous example) and at 2, 5, 10 and 15 meters.
+As explain by Martin Isenburg the result has no more empty pixels but is full of pits because *many laser pulses manage to deeply penetrate the canopy before producing the first return*. In this context Khosravipour et al. developed a "pit-free" algorithm for lastools. This algorithm is implemented in `lidR` too. It consists basically in several layers of triangulation at different elevations. In the following example at z = 0 (classical triangulation, this is why there was a 0 in previous example) and at 2, 5, 10 and 15 meters.
 
 ```r
 chm5 = grid_tincanopy(las, thresholds = c(0,2,5,10,15), max_edge = 1)
