@@ -88,6 +88,6 @@ plot(chm6)
 
 `lidR` **is not** lastools. It is not as powerful, fast and efficient as lastools. I implemented some algorithms according to the publications found and some key pieces of code are written in C++ to ensure the package to be efficient but `lidR` remains relatively slow and use a lot of memory (RAM). 
 
-Indeed the ability to manipulate LiDAR data with ease into R has a cost because of R itself. This cost is computation times and RAM memory usage. Solving this problem at the C++ level is not so hard but doing so, we would loose all the interest of working with R. 
+Indeed the ability to manipulate LiDAR data with ease into R has a cost. This cost is computation times and RAM memory usage because of R itself. Solving this problem at the C++ level is not so hard but doing so, we would loose all the interest of working within R. 
 
 Therefore if you plan to triangulate first returns + subcircled them (8 times more points) on large area with a hight point density your are likely to kill your computer! `lidR` is designed for research purposes mainly. Try, explore, create this is how this package is designed!
