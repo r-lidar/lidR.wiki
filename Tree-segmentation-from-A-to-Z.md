@@ -47,7 +47,7 @@ plot(lasnorm)
 
 In the next steps we will use an algorithm that requires an image of the canopy. This step can be skipped if you chose an algorithm that performed the segmentation at the point cloud level. So, let's compute a digital surface model with `grid_canopy`.
 
-Here I use all the features provided by the function (subcircle + interpolation), then smooth the image for better performance. For mode detail about canopies features see also [[Rasterizing perfect canopy height models]].
+Here I use all the features provided by the function (subcircle + interpolation), then smooth the image for better performance. For more details about canopies features see also [[Rasterizing perfect canopy height models]].
 
 ```r
 chm = grid_canopy(lasnorm, res = 0.5, subcircle = 0.2, na.fill = "knnidw", k = 4)
