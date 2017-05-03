@@ -65,7 +65,7 @@ plot(chm4)
 As explain by Martin Isenburg the result has no more empty pixels but is full of pits because *many laser pulses manage to deeply penetrate the canopy before producing the first return*. In this context Khosravipour et al. developed a "pit-free" algorithm for lastools. This algorithm is implemented in `lidR` too. It consists basically in several layers of triangulation at different elevations. In the following example at z = 0 (classical triangulation, this is why there was a 0 in previous example) and at 2, 5, 10 and 15 meters.
 
 ```r
-chm5 = grid_tincanopy(las, thresholds = c(0,2,5,10,15), max_edge = 1)
+chm5 = grid_tincanopy(las, 0.25, thresholds = c(0,2,5,10,15), max_edge = c(0,1))
 plot(chm5)
 ``` 
 
@@ -78,16 +78,8 @@ This CHM look nice. No empty pixels and all the pits are gone. However it is sti
 In his article Martin Isenburg ended his demonstration with the pitfree algorithm combined with the subcircling tweak. Let do the same with `lidR` and we get a really nice CHM without empty pixels or pits!
 
 ```r
-chm6 = grid_tincanopy(las, c(0,2,5,10,15), 1, subcircle = 0.2)
+chm6 = grid_tincanopy(las, 0.25, c(0,2,5,10,15), c(0,1) , subcircle = 0.2)
 plot(chm6)
 ```
 
 ![](https://github.com/Jean-Romain/lidR/blob/gh-pages/images/drawno-chm-pitfree0.25-subcirc0.2.png?raw=true)
-
-## Warning
-
-`lidR` **is not** lastools. It is not as powerful, fast and efficient as lastools. I implemented some algorithms according to the publications found and some key pieces of code are written in C++ to ensure the package to be efficient but `lidR` remains relatively slow and use a lot of memory (RAM). 
-
-Indeed the ability to manipulate LiDAR data with ease into R has a cost. This cost is computation times and RAM memory usage because of R itself. Solving this problem at the C++ level is not so hard but doing so, we would loose all the interest of working within R. 
-
-Therefore if you plan to triangulate first returns + subcircled them (8 times more points) on large area with a hight point density your are likely to kill your computer! `lidR` is designed for research purposes mainly. Try, explore, create this is how this package is designed!
