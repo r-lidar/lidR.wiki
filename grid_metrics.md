@@ -45,7 +45,7 @@ myMetrics = function(z, i)
 }
 ```
     
-The about page [common miss usage of grid_metrics](gridmetrics-error.html) provides further details on how to write a proper function. An internal system check the output of the user's function before to run the `grid_metrics` funtion.
+The about page [common miss usage of grid_metrics](https://github.com/Jean-Romain/lidR/wiki/grid_metrics-errors) provides further details on how to write a proper function. An internal system check the output of the user's function before to run the `grid_metrics` function.
 
 ### Use your own function in grid_metrics
 
@@ -66,5 +66,5 @@ metrics = grid_metrics(lidar, myMetrics(Z, Intensity), res = 20, splitlines = TR
 
 The previous sections showed how to efficiently process a dataset. It returns a list of pixels with the associated metrics. But some pixels can be dummy pixels. Indeed a pixels can be partly or entirely in a lake for example or partly in a missing data area (edge of a file for example) and the algorithm cannot guess that. The algorithm makes cells but it does not control what was in the cells. You can control the quality of cells in two ways:
 
-- [Using quality metrics](grid_metrics control)
+- [Using quality metrics](https://github.com/Jean-Romain/lidR/wiki/grid_metrics-control)
 - [Filtering data based on shapefiles](lasclassify)
