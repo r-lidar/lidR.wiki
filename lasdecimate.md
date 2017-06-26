@@ -11,7 +11,7 @@ The function [[grid_density]] enable to map the pulse density. In the example da
 The `lasdecimate` function by default rasterize the space. For each cell (raster), the proportion of pulses that will be retained is computed using the calculated pulse density and the desired pulse density. Then, pulses are randomly removed in each cells. The input cell size must be large enough to compute a coherent local pulse density. 
 
 ```r
-thinned = lidar %>% lasdecimate(density = 1, resolution = 5)
+thinned = lidar %>% lasdecimate(density = 1, res = 5)
 thinned %>% grid_density %>% plot
 ```
     
