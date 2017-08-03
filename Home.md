@@ -1,5 +1,7 @@
 ![CRAN](https://img.shields.io/badge/CRAN-1.2.0-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.2.1-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
 
+The wiki pages are... a wiki. Feel free to modify, correct, add or update the content :wink: 
+
 ## How to quickly learn lidR
 
 1. [LAS object structure](readLAS)
