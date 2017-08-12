@@ -1,42 +1,82 @@
-# Process all the file of a Catalog
+# Process all the files of a catalog
 
-The function `catalog_apply` enable to analyze all the tiles of a [[catalog]] in a parallelized loop. When parallelized, the behaviors of the function is different on Unix (GNU/Linux and Mac) and Windows platform. Read the documentation for technical details.
+The function `catalog_apply` enable to analyze all the tiles of a [[catalog]] in a parallelized loop and a continuous way (no edge effects between tiles).
 
-## Create your own process function
+## Concept
 
-The input of the `catalog_apply` function is a function. This function must be defined by the user and must have a single parameter which is the name of a las or laz file. Then, the user can do whatever he want in this function. Typically, open the las files and process it. The following example is very basic (see also [[grid_metrics]]).
+The inputs of the `catalog_apply` function are a `Catalog`  (obviously)  and a user defined function. This function must respect a simple template: its first argument must expect a `LAS` object. The internal routine take care of feeding the user's function with parts of the catalog (called clusters). Then, the user can do whatever he want in this function with the `LAS` objects provided sequentially by the internal routine. 
 
-````r
-analyse_tile = function(LASFile)
+The internal routine is a natively parallelized loop on multi-cores. The user do not need to take care of that.
+
+Here a pseudo code:
+
+```r
+mycatalog = catalog("path/to/a/folder")
+
+myfunction = function(las)
 {
-   # Load the data
-  lidar = readLAS(LASFile)
-    
-  # compute my metrics
-  metrics = grid_metrics(lidar, myMetrics(X,Y,Z,Intensity,ScanAngle,pulseID))
-    
-  return(metrics)
+  # do something with the las object
+  return(something)
 }
-````
-    
-Obviously the function can be more complicated. For example it can filter lakes from shapefile (see also [[lasclassify]]).
-The function `myMetrics` must be written by the user too (see also [[grid_metrics]]).
 
-## Apply this function on the catalog
+output = catalog_apply(mycatalog, myfunction)
+```
 
-By default it detects how many core you have. But you can add an optional parameter `mc.core = 3`. For technical reasons explained in the documentation, the code for Unix (GNU/Linux and Mac) users differ from those for Windows users. Note that code for Windows works for both platform but not the opposite. Read the documentation carefully.
+## Settings
 
-#### Unix
+As any other function which can be applied over an entire catalog, the function virtually split the catalog in sub-parts (clusters). To manage the size of these clusters the lidR package provides global options with `catalog_options()`. This function enable to choose also the number of cores or a size of the buffer around each clusters
 
-````r
-output = project %>% catalog_apply(analyse_tile)
+```r
+# Here I set the setting to on core, with cluster of 500 m and a buffer around these cluster of 15 m
+catalog_options(buffer = 15, multicore = 1, tiling_size = 500)
 ````
 
-#### Windows
+## Buffer
 
-In windows mode, the child process cannot access to a shared memory. So, users must export their object themselves. Read the documentation carefully.
 
-````r
-export = c("readLAS", "grid_metrics", "myMetrics")
-output = project %>% catalog_apply(analyse_tile, varlist = export)
-````
+The clusters can be buffered. When the clusters are buffered, the point cloud (LAS object) provided to the user defined function has an extra column which state, for each point, if the point is a point of the buffered area or a point of the cluster area. The cluster area is the region of interest but depending on the process, adding a buffer enable to apply algorithms without edge effect.
+
+However, because the user can do whatever he want in his function, there is no predefined internal routine to remove the buffer at the end of the process and the user must consider this point himself.
+
+## Illustrated example from the documentation
+
+The example in the documentation is relatively complex. I looked for an example which was both interesting (it solves a real problem) but not to hard to program. Here the example will be explained more carefully with illustrations. This way it will be easier to understand it. The entire code is available in the documentation of the function and at the end of the page. Here we look at it step by step.
+
+This example aims to segment each tree over an entire catalog and return their positioning (the position of the highest point) and their crown area (convex hull area). Because the package cannot contains dozen of file here we use a single low density file as a catalog. The trees will be poorly segmented because of the low density dataset but this is a proof of concept not a true analyses.
+
+### Build a project
+
+```r
+folder <- system.file("extdata", "", package="lidR")
+project = catalog(folder)
+project = project[1,]
+plot(project)
+```
+
+### Set up the setting
+
+For the need of this dummy example the clustering size is 80 m because the catalog is tiny and the buffer is 15 m. A single core is used.
+
+```r
+catalog_options(buffer = 15, multicore = 1, tiling_size = 80)
+```
+
+Then the function we will apply needs a shapefile to filter the point cloud. We load this files in the global environment only once. We could read it in the function apply to each clusters but it is not clever to read several times the same files.
+
+```r
+lake_shp = rgdal::readOGR(folder, "lake_polygons_UTM17")
+```
+### The function to be applied to each cluster
+
+This function will receive sequentially a point cloud (LAS). It also expect the `SpatialPolygonDataFrame` representing the shapefile.
+
+```r
+tree_area = function(las, lake)
+{
+ # do something with the las object and the shapefile
+}
+```
+
+### What to do in the function ?
+
+Work in progress
