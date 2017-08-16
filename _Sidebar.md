@@ -6,7 +6,6 @@ Catalog functions
 * [[catalog_select]]
 * [[catalog_queries]]
 * [[catalog_index]]
-* [[catalog_apply]]
 * [[catalog_reshape]]
 
 las functions
