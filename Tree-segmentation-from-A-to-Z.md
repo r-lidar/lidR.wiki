@@ -68,7 +68,7 @@ raster::plot(chm, col = height.colors(50)) # check the image
 The segmentation can be achieved with `lastrees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. I also chose to return an extra raster image of the segmentation (`extra = TRUE`). The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that not trees are assigned the id value `NA`.
 
 ```r
-crowns = lastrees(lasnorm, "watershed", chm, th = 4, extra = TRUE)
+lastrees(lasnorm, "watershed", chm, th = 4)
 
 # remove points that are not assigned to a tree
 tree = lasfilter(lasnorm, !is.na(treeID))
@@ -80,7 +80,11 @@ plot(tree, color = "treeID", colorPalette = pastel.colors(100))
 
 # Optionally
 
+Optionally you can return extra output from `lastrees`
+
 ```r
+crown = lastrees(lasnorm, "watershed", chm, th = 4, extra = TRUE)
+
 library(raster)
 
 # get contours as a SpatialPolygonsDataFrame
