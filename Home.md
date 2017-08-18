@@ -13,7 +13,7 @@ The wiki pages are... a wiki. Feel free to modify, correct, add or update the co
 7. [Tree segmentation from A to Z](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
 8. [Manage a catalog of .las tiles](catalog)
 
-## Frequently asked question
+## Frequently asked questions
 
 * Can I use lidR with a point cloud sampled from another source than ALS?
 
