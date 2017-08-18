@@ -12,3 +12,13 @@ The wiki pages are... a wiki. Feel free to modify, correct, add or update the co
 6. [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
 7. [Tree segmentation from A to Z](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
 8. [Manage a catalog of .las tiles](catalog)
+
+## Frequently asked question
+
+* Can I use lidR with a point cloud sampled from another source than ALS?
+
+As long as you can provide a table with, at least, three columns called `X`, `Y`, `Z`, you can convert it in `LAS` object with the function `LAS()`. However some algorithm may be unsuitable for your dataset. An obvious example is the tree segmentation: the algorithms are designed for ALS and they don't make sense on TLS data for example.
+
+* Does lidR used lastools under the hood?
+
+No. `lastools` is a closed-source and licensed software suite. `lidR` cannot relies on it, it would violate `lastools` copyright and being illegal. Moreover the CRAN would not accept a package making external call to close-source binaries. You may be confused because the functions naming sometime intersect with `lastools`'s executables. You may also be confused because `lidR` relies on the package `rlas` to read and write las and laz file which itself relies on `LASlib` the library developed by Martin Isenburg the creator of `lastools`. But `LASlib` is not `lastools` and is a Free Libre and Open-Source (FLOSS) project.
