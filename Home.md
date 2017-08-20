@@ -17,6 +17,7 @@ The wiki pages are... a wiki. Feel free to modify, correct, add or update the co
 
 1. Process an entire catalog using built in functions (soon)
 2. Process a big file using few memory using a single file catalog (soon)
+3. Be clever and save memory (soon)
 
 ## Frequently asked questions
 
