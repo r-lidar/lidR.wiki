@@ -24,5 +24,6 @@ With a `Catalog` you can:
 
 * Select some files interactively with [[catalog_select]]
 * Extract ground inventories with [[catalog_queries]]
-* Apply [[grid_metrics]] and other `grid_*` over the entire dataset (from v1.3.0)
+* Apply [[grid_metrics]] and other `grid_*` over the entire catalog (since v1.3.0)
 * Process all the files in parallel computing with [[catalog_apply]]
+* Reshape your file with [[catalog_reshape]] (since v1.3.0)
