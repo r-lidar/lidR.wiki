@@ -1,6 +1,11 @@
-# Process all the files of a catalog
 
-This page is currently: work in progress. Nothing is up to date neither with version 1.2.x nor 1.3.0
+***
+
+**Work in progress. Nothing is up to date neither with version 1.2.x nor 1.3.0. I'm updating to 1.3.0**
+
+***
+
+# Process all the files of a catalog
 
 The function `catalog_apply` enable to analyze all the tiles of a [[catalog]] in a parallelized loop and a continuous way (no edge effects between tiles). This page explain, step by step, how to apply a user define routine over an entire catalog.
 
