@@ -27,7 +27,7 @@ As long as you can provide a table with, at least, three columns called `X`, `Y`
 
 #### Does lidR use lastools under the hood?
 
-No. `lastools` is a closed-source and licensed software suite. If so, it might violate `lastools` copyright and might be illegal. Moreover the CRAN would not accept a package making external call to close-source binaries and even if it were the case `lastools` binaries are provided for MS Windows only. So the package would not be workable on Mac OS or GNU/Linux. You may be confused because the functions naming sometime overlap with `lastools`'s executables or because `lidR` relies on the package `rlas` to read and write las and laz file. `rlas` relies on `LASlib` the library developed by Martin Isenburg the creator of `lastools`. But `LASlib` is not `lastools` and is a Free and Open-Source (FOSS) project.
+No. `lastools` is a mainly closed-source and licensed software suite. If so, it might violate `lastools` copyright and might be illegal. The CRAN would not accept a package making external call to close-source binaries and even if it were the case, main `lastools` binaries are provided for MS Windows only. So the package would not be workable on Mac OS or GNU/Linux. You may be confused because the functions naming sometime overlap with `lastools`'s executables or because `lidR` relies on the package `rlas` to read and write las/laz file. `rlas` relies on `LASlib` the library developed by Martin Isenburg the creator of `lastools`. But `LASlib` is not `lastools` and is a Free and Open-Source (FOSS) project.
 
 #### Why two different packages `rlas` and `lidR`. Will you merge them?
 
