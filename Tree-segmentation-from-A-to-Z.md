@@ -120,7 +120,7 @@ chm = raster::focal(chm, w = kernel, fun = mean)
 chm = raster::focal(chm, w = kernel, fun = mean)
 
 # tree segmentation
-lastrees(las, "watershed", chm, th = 4)
+crowns = lastrees(las, "watershed", chm, th = 4, extra = TRUE)
 
 # display
 tree = lasfilter(las, !is.na(treeID))
