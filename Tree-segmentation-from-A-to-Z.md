@@ -65,7 +65,7 @@ raster::plot(chm, col = height.colors(50)) # check the image
 
 ## Tree segmentation
 
-The segmentation can be achieved with `lastrees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. I also chose to return an extra raster image of the segmentation (`extra = TRUE`). The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that not trees are assigned the id value `NA`.
+The segmentation can be achieved with `lastrees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that not trees are assigned the id value `NA`.
 
 ```r
 lastrees(lasnorm, "watershed", chm, th = 4)
