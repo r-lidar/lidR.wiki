@@ -28,8 +28,8 @@ grid functions
 
 * [[grid_metrics]]
 * [[grid_metrics3d]]
-* [[grid_canopy]]
-* [[grid_tincanopy]]
+* [grid_canopy](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
+* [grid_tincanopy]((https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
 * [[grid_density]]
 * [[grid_terrain]]
 * [[grid_hexametrics]]
