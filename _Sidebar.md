@@ -7,6 +7,7 @@ Catalog functions
 * [[catalog_queries]]
 * [[catalog_index]]
 * [[catalog_reshape]]
+* [catalog_apply](https://github.com/Jean-Romain/lidR/wiki/Apply-user-defined-analyse-over-an-entire-catalog)
 
 las functions
 
