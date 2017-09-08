@@ -1,18 +1,16 @@
-# Apply user-defined analyse over an entire catalog
-
 The function `catalog_apply` enable to analyze with a user-defined function all the tiles of a [[catalog]] in a parallelized loop and a continuous way (no edge effects between tiles). This page explain, step by step, how to apply a user define routine over an entire catalog based on the example given in the documentation enhanced by illustrations.
-
-The inputs of `catalog_apply` are a `Catalog` and a user defined function. This function must respect a simple template: its first argument must expect a `LAS` object. Other are free. The internal routine take care of feeding the user's function with sub-parts of the catalog (called clusters). Then, the user can do whatever he want in his function with the `LAS` objects provided sequentially by the internal routine. 
-
-## Illustrated example from the documentation
-
-The example in the documentation is relatively complex. I looked for an example which was both interesting (it solves a real problem) but simple to program.
-
-In this example we will segment each tree over an entire catalog and return their positioning (the position of the highest point) and their crown area (convex hull area).
 
 The following illustration is our guideline:
 
 ![illustration of catalog apply](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog_apply.png)
+
+The inputs of `catalog_apply` are a `Catalog` and a user-defined function. This function must respect a simple template: its first argument must expect a `LAS` object. Other are free. The internal routine take care of feeding the user's function with sub-parts of the catalog (called clusters). Then, the user can do whatever he want in his function with the `LAS` objects provided sequentially by the internal routine. 
+
+## Illustrated example from the documentation
+
+I looked for an example which was both interesting (it solves a real problem) but simple to program. I think, the example in the documentation is both simple but complex enough to be a good example.
+
+In this example we will segment each tree over an entire catalog and return their positioning (the position of the highest point) and their crown area (convex hull area).
 
 ### Build a project
 
@@ -96,7 +94,7 @@ myMetrics <- function(x, y, z, buffer) {
 And in `myAnalyze()` you can filter the trees. The output of `tree_metrics` is a `data.table` so I use the `data.table` syntax (if you don't know `data.table` you can use `data.frame` tools but I really recommend to learn `data.table`):
 
 ```r
-myAnalyze = function(las) 
+myAnalyze <- function(las) 
 {
   lastrees(las, algorithm = "li2012")
   metrics = tree_metrics(las, myMetrics(X, Y, Z, buffer)).
@@ -142,7 +140,7 @@ myAnalyze <- function(las)
 
 project <- catalog("path/to/dataset")
 
-catalog_options(buffer = 30, multicore = 2, tiling_size = 50)
+catalog_options(buffer = 30, multicore = 2, tiling_size = 500)
 
 output <- catalog_apply(project, myAnalyze, select = "xyz")
 output <- data.table::rbindlist(output)
