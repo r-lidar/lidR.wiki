@@ -5,18 +5,25 @@ A catalog is the representation of a set of las files. **A computer cannot load 
 # Create a Catalog
 
 ````r
-ctg = catalog("<Path to a folder containing a set of las or laz files>")
-head(ctg)
+ctg = catalog("<Path to a folder containing las or laz files>")
 ````
 
-A `Catalog` object is a `data.frame` with the data read from the headers of all user's las/laz files. A column  `filename` is also dedicated to the reference of the files paths. 
+A `Catalog` object is a `data.table` with the data read from the headers of all user's las/laz files.
 
-Based on the metadata contained in the las files, the plot function draw the rectangular hull of each file.
+Based on the metadata contained in the las files, the `plot` function draw the rectangular hull of each file.
 
-````r
+```r
 plot(ctg)
-````
+```
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog.png)
+
+Providing the coordinates system with a proj4 string enable to add a google map in the background. It can be either a terrain map, a road-map or a satellite image. **Warning**: This feature is in development and available only in the `maps` branch.
+
+```r
+plot(ctg, "+proj=utm +zone=17" )
+```
+
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog_gmap.png)
 
 # Available manipulations
 
