@@ -52,7 +52,7 @@ myMetrics <- function(x, y, z)
   out = list(
     xcenter = x[i],
     ycenter = y[i],
-    area = lidR:::area(x,y)
+    tarea   = area(x,y)
   )
 
   return(out)
