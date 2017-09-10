@@ -82,7 +82,7 @@ myMetrics <- function(x, y, z, buffer) {
   out = list(
     xcenter = x[i],
     ycenter = y[i],
-    area = lidR:::area(x,y),
+    tarea   =  area(x,y),
     minbuff = min(buffer),
     maxbuff = max(buffer)
   )
@@ -121,7 +121,7 @@ myMetrics <- function(x, y, z, buffer) {
   out = list(
     xcenter = x[i],
     ycenter = y[i],
-    area = lidR:::area(x,y),
+    tarea   = area(x,y),
     minbuff = min(buffer),
     maxbuff = max(buffer)
   )
