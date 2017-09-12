@@ -31,4 +31,4 @@ No. `lastools` is a mainly closed-source and licensed software suite. If so, it 
 
 #### Why two different packages `rlas` and `lidR`. Will you merge them?
 
-Actually I split them. It is easier to maintain and doing so, other developers can read and write `las` and `laz` files in R with a dedicated package and without being forced to rely on the `lidR` package.
+Actually I split them. It is easier to maintain and in doing so, other developers can read and write `las` and `laz` files in R with a dedicated package and without being forced to rely on the `lidR` package.
