@@ -7,7 +7,7 @@ First we need to read the file. For this we only need the spatial coordinates. `
 ```r
 library(lidR)
 
-las = readLAS("Examphttps://grisebouille.net/le.las")
+las = readLAS("Example.las")
 plot(las)
 ```
 
