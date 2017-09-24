@@ -4,7 +4,7 @@ The following example shows how to process your file entirely in the R environme
 
 First we need to read the file. For this we only need the spatial coordinates. `ScanAngle`, `Intensity`and so on are not useful. While `Classification` of the points is important for computing the digital terrain model, this is not already done so we must perform that task ourselves.
 
-```r
+```rhttps://grisebouille.net/le.
 library(lidR)
 
 las = readLAS("Example.las")
@@ -37,8 +37,8 @@ plot3d(dtm)
 Subtract the DTM to obtain ground points at 0. Here I do not use a DTM but I rather interpole each point exactly.
 
 ```r
-lasnorm = lasnormalize(las, method = "knnidw", k = 10L)
-plot(lasnorm)
+lasnormalize(las, method = "knnidw", k = 10L)
+plot(las)
 ```
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-normalized.png)
