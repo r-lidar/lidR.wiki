@@ -7,7 +7,7 @@ First we need to read the file. For this we only need the spatial coordinates. `
 ```r
 library(lidR)
 
-las = readLAS("Example.las")
+las = readLAS("Examphttps://grisebouille.net/le.las")
 plot(las)
 ```
 
@@ -23,10 +23,10 @@ lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 7)
 
 ## Compute a digital terrain model
 
-The points are now classified as ground and non-ground. We can compute a digital terrain model by interpolating ground points with `grid_terrain`. Here I chose the kriging algorithm with 8-nearest neighbors.
+The points are now classified as ground and non-ground. We can compute a digital terrain model by interpolating ground points with `grid_terrain`. Here I chose the knnidw algorithm with 10-nearest neighbors.
 
 ```r
-dtm = grid_terrain(las, method = "kriging", k = 8)
+dtm = grid_terrain(las, method = "knnidw", k = 10L)
 plot3d(dtm)
 ```
 
@@ -34,10 +34,10 @@ plot3d(dtm)
 
 ## Normalize the dataset
 
-Substract the DTM to obtain ground points at 0.
+Subtract the DTM to obtain ground points at 0. Here I do not use a DTM but I rather interpole each point exactly.
 
 ```r
-lasnorm = lasnormalize(las, dtm)
+lasnorm = lasnormalize(las, method = "knnidw", k = 10L)
 plot(lasnorm)
 ```
 
