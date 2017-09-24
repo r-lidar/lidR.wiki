@@ -4,7 +4,7 @@ The following example shows how to process your file entirely in the R environme
 
 First we need to read the file. For this we only need the spatial coordinates. `ScanAngle`, `Intensity`and so on are not useful. While `Classification` of the points is important for computing the digital terrain model, this is not already done so we must perform that task ourselves.
 
-```rhttps://grisebouille.net/le.
+```r
 library(lidR)
 
 las = readLAS("Example.las")
