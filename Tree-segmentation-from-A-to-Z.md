@@ -109,8 +109,7 @@ las = readLAS("Example.las")
 lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 7)
 
 # normalization
-dtm = grid_terrain(las, method = "kriging", k = 8)
-lasnorm = lasnormalize(las, dtm)
+lasnormalize(las, method = "knnidw", k = 10L)
 
 # compute a canopy image
 chm = grid_canopy(lasnorm, res = 0.5, subcircle = 0.2, na.fill = "knnidw", k = 4)
