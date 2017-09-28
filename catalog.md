@@ -17,10 +17,11 @@ plot(ctg)
 ```
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog.png)
 
-Providing the coordinates system with a proj4 string enable to add a google map in the background. It can be either a terrain map, a road-map or a satellite image. **Warning**: This feature is in development and available only in the `maps` branch.
+Providing the coordinates system with a proj4 string enable to display the catalog on an interactive map.
 
 ```r
-plot(ctg, "+proj=utm +zone=17" )
+ctg@crs = sp::CRS("+proj=utm +zone=17")
+plot(ctg)
 ```
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog_gmap.png)
