@@ -145,9 +145,3 @@ catalog_options(buffer = 30, multicore = 2, tiling_size = 500)
 output <- catalog_apply(project, myAnalyze, select = "xyz")
 output <- data.table::rbindlist(output)
 ```
-
-### Extra stuff
-
-It took me a while to be sure it works fine in each case and that no tree will be counted twice or not counted at all. So I took a pen and a sheet of paper and made a strong mathematical demonstration :smile::
-
-![proof](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/proof_buffer.jpg)
