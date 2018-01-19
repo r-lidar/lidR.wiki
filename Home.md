@@ -1,7 +1,6 @@
 ![CRAN](https://img.shields.io/badge/CRAN-1.3.0-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.4.0-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md) ![build](https://travis-ci.org/Jean-Romain/lidR.svg?branch=master) [![coverage](http://codecov.io/github/Jean-Romain/lidR/coverage.svg?branch=devel)](https://codecov.io/gh/Jean-Romain/lidR/branch/devel)
 
-The wiki pages are not always up-to-date. They provide some useful information and I try to keep everything up-to-date
-but if something does not work it is maybe because you are reading an outdated page. Feel free to modify, correct, add or update the content :wink: 
+Wiki pages are not always up-to-date. The official documentation is the unique up-to-date document. Wiki pages provide some useful information and I try to keep everything up-to-date but if something does not work it is maybe because you are reading an outdated page. Feel free to modify, correct, add or update the content :wink: 
 
 ## How to quickly learn lidR
 
