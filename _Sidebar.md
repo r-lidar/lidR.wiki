@@ -22,7 +22,7 @@ las functions
 * [[lasroi]]
 * [[lasscanline]]
 * [lastrees](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
-* [[lassnags]()
+* [[lassnags](https://github.com/Jean-Romain/lidR/wiki/Classification-of-snag-points-using-lassnags)
 * [[readLAS]]
 * [writeLAS](readLAS#writelas)
 
@@ -31,7 +31,7 @@ grid functions
 * [[grid_metrics]]
 * [[grid_metrics3d]]
 * [grid_canopy](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
-* [grid_tincanopy](https://github.com/Jean-Romain/lidR/wiki/Classification-of-snag-points-using-lassnags)
+* [grid_tincanopy](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
 * [[grid_density]]
 * [[grid_terrain]]
 * [[grid_hexametrics]]
