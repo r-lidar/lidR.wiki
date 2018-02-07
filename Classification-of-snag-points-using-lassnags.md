@@ -23,6 +23,7 @@ Which results in the following las data being loaded
 4.	Lastly, Wing et al’s approach takes all overstory points located within a 1m radius cylinder of the snag classified points and classifies them as snag points. As an additional step, they then take all points not receiving a snag classification (i.e., live tree points) and eliminate them by replacing their height values with a zero value to create the final snag-filtered point cloud.
 
 The following is Figure 4 from Wing et al (2014) describing the point neighborhood intensities used in step two of the algorithm.
+
 <img src="https://github.com/bi0m3trics/lidR/blob/gh-pages/images/lasSnags_WingEtAl_Figure4.png" width="500">
 
 ## Preparing and running lassnags
@@ -49,16 +50,18 @@ lassnags(las, algorithm = "wing2015", neigh_radii = c(1.5, 1, 2), low_int_thrsh 
 Which results in the the point being classifies into non-snag and snag points. 
 
 Note: that this algorithm strictly performs a classification based on user input while the original publication's methods also included a segmentation step and some pre- (filtering for first and single returns only) and post-process (filtering for only the snag classified points prior to segmentation) tasks which are now expected to be performed by the user. 
-This algorithm attributes each point in the point cloud (snagCls column) into the following five snag classes: 
-0.	live tree - not a snag
-1.	general snag - the broadest range of snag point situations
-2.	small snag - isolated snags with lower point densities
-3.	live crown edge snag - snags located directly adjacent or intermixing with live trees crowns, #' or
-4.	high canopy cover snag - snags protruding above the live canopy in dense conditions (e.g., canopy cover >= 55%).
+
+This algorithm attributes each point in the point cloud (`snagCls` column) into the following five snag classes: 
+
+0. live tree - not a snag
+1. general snag - the broadest range of snag point situations
+2. small snag - isolated snags with lower point densities
+3. live crown edge snag - snags located directly adjacent or intermixing with live trees crowns
+4. high canopy cover snag - snags protruding above the live canopy in dense conditions (e.g., canopy cover >= 55%).
 
 ## Examining the results
 
-Once we’ve classified the points, we can plot the results using the newly defined snagCls field in the lidar data using our own predefined color palette…
+Once we’ve classified the points, we can plot the results using the newly defined `snagCls` field in the lidar data using our own predefined color palette…
 
 ````r
 colorPal  =  c("white","red","orange","yellow","light green")
