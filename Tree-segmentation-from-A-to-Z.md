@@ -83,7 +83,7 @@ plot(tree, color = "treeID", colorPalette = pastel.colors(100))
 Optionally you can return extra output from `lastrees`
 
 ```r
-crown = lastrees(lasnorm, "watershed", chm, th = 4, extra = TRUE)
+crowns = lastrees(lasnorm, "watershed", chm, th = 4, extra = TRUE)
 
 library(raster)
 
