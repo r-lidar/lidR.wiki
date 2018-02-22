@@ -1,4 +1,4 @@
-The function `catalog_apply` enable to analyze with a user-defined function all the tiles of a [[catalog]] in a parallelized loop and a continuous way (no edge effects between tiles). This page explain, step by step, how to apply a user define routine over an entire catalog based on the example given in the documentation enhanced by illustrations.
+The function `catalog_apply` enables users to analyze with a user-defined function all the tiles of a [[catalog]] in a parallelized loop and in a continuous way (no edge effects between tiles). This page explain, step by step, how to apply a user define routine over an entire catalog based on the example given in the documentation enhanced by illustrations.
 
 The following illustration is our guideline:
 
@@ -21,13 +21,13 @@ project <- catalog("path/to/dataset")
 plot(project)
 ```
 
-With `catalog_options()` we can set some settings to control how the catalog will be processed. This is the `figure a`. Here clustering size is 500 m with a buffer is 30 m. Two cores will be used.
+With `catalog_options()` we can set some settings to control how the catalog will be processed. This is the `figure a`. Here clustering size is 500 m with a 30 m buffer. Two cores will be used.
 
 ```r
 catalog_options(buffer = 30, multicore = 2, tiling_size = 500)
 ```
 
-Then the entire dataset will be virtually and automatically split in sub-parts so called clusters (`figure a`) and each cluster will be process sequentially embedding a buffered area around it.
+Then the entire dataset will be virtually and automatically split in sub-parts--so called clusters (`figure a`)--and each cluster will be processed sequentially embedding a buffered area around it.
 
 ### Basic function to be applied to each cluster
 
@@ -69,9 +69,9 @@ It is very simple. But is it? We stopped at `figure b` and there is still `figur
 
 ### Take care of the buffer
 
-Each cluster was loaded with a buffer. It means that in the buffered area, the trees were counted at least twice due to neighboring clusters. Some of the trees are only "half trees" belonging on the edges. This is a big issue. `catalog_apply` cannot manage the problem for you because it enables to apply any function and therefore the way to deal with this problem is specific to each user. Here an example of how to deal with this problem for this specific example.
+Each cluster was loaded with a buffer. It means that in the buffered area, the trees were counted at least twice due to neighboring clusters. Some of the trees are only "half trees" belonging on the edges. This is a big issue. `catalog_apply` cannot manage the problem for you because it enables users to apply any function and therefore the way to deal with this problem is specific to each user. Here is an example of how to deal with this problem for this specific example.
 
-`Figure c` show you how the buffer is built. Each point have a buffer value and the pattern is plotted on the figure. First we want to remove each tree which do not belong at all in our region of interest (`figure d`). Those trees are easy to identify. None of the point have a buffer value of 0. We also want to remove trees which belong (at least partially) in the buffered region 3 and 4. They are easy to identify the maximum value of the buffer is 3 or 4. To finish we want to keep those which belong in buffer section 1 and 2. They are easy to identify with the same approach.
+`Figure c` show you how the buffer is built. Each point has a buffer value and the pattern is plotted on the figure. First we want to remove each tree which do not belong at all in our region of interest (`figure d`). Those trees are easy to identify. None of the point have a buffer value of 0. We also want to remove trees which belong (at least partially) in the buffered region 3 and 4. They are easy to identify the maximum value of the buffer is 3 or 4. To finish we want to keep those which belong in buffer section 1 and 2. They are easy to identify with the same approach.
 
 This way we ensure that when the function will process neighboring clusters there will be no overlap between the results. To do so we will compute two extra metrics for each tree. The maximum buffer and the minimum buffer:
 
@@ -104,7 +104,7 @@ myAnalyze <- function(las)
 }
 ```
 
-Now the analyses is completed. We can run it trough the catalog:
+Now the analyses is completed. We can run it through the catalog:
 
 ```r
 output <- catalog_apply(project, myAnalyze, select = "xyz")
