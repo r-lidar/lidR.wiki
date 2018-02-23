@@ -24,6 +24,12 @@ A `LAS` object contains a `data.table` in the slot `@data` with the data read fr
 
 To save memory only useful data are loaded. `readLAS` can take optional parameters `select` and `filter` that allow for selection of fields and point to be loaded. Removing useless data for your purposes saves memory.
 
+```r
+las = readLAS("file", select = "xyz")
+las = readLAS("file", select = "xyzi", filter = "-keep_first")
+las = readLAS("file", select = "* -i -u") #remove fields works since rlas (v1.1.10)
+```
+
 ### header
 
 A `LAS` object also contains a slot `@header` containing the header of the las file in a `LASheader` formal class. The `LASheader` contains two slots: `@PHB` contains the public header block and `@VLR` contains the variable length records. The list is labeled according to the las file format specification. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information about las headers.
