@@ -1,4 +1,4 @@
-Read a `.las` or `.laz` file to build a `LAS` object.
+Read a `.las` or `.laz` file to build a `LAS` formal class.
 
 ```r
 library(lidR)
@@ -22,15 +22,17 @@ A `LAS` object contains a `data.table` in the slot `@data` with the data read fr
 - `PointSourceID`
 - `R` `G` and `B`
 
-To save memory only useful data are loaded. `readLAS` can take optional parameters which allows selection of fields to be loaded. Removing useless fields for your purposes saves memory.  Default loads all the fields minus `UserData`, `EdgeOfFlighline` and `PointSourceID`.
+To save memory only useful data are loaded. `readLAS` can take optional parameters `select` and `filter` that allow for selection of fields and point to be loaded. Removing useless data for your purposes saves memory.
 
 ### header
 
-A `LAS` object also contains a slot `@header` containing a the header of the las file in a `LASheader` object. The `LASheader` contains a`list` in the slot `@data`. The list is labeled according to the las file format specification. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information.
+A `LAS` object also contains a slot `@header` containing the header of the las file in a `LASheader` formal class. The `LASheader` contains two slots: `@PHB` contains the public header block and `@VLR` contains the variable length records. The list is labeled according to the las file format specification. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information about las headers.
 
 ```r
-data   = las@data            # a data.table
-header = las@LASheader@data  # a list
+data   = las@data     # a data.table
+header = las@header   # a formal class LASheader
+phb    = header@PHB   # a list
+vlr    = header@VLR   # a list
 ```
 
 ## Dynamically computed fields
@@ -52,16 +54,35 @@ If the file contains the fields `R` `G` and `B`
 ```r
 summary(lidar)
 
-class        : LAS
+class        : LAS (LASF v1.2)
 memory       : 4.4 Mb 
 extent       : 684766.4 , 684993.3 , 5017773 , 5018007 (xmin, xmax, ymin, ymax)
-area         : 53112.7 m^2
-points       : 81590 points
-pulses       : 56979 pulses
-point density: 1.54 points/m^2
-pulse density: 1.07 pulses/m^2
-fields       : 10 
-field names  : X Y Z gpstime Intensity ReturnNumber NumberOfReturns Classification ScanAngle pulseID
+area         : 53112.7 m² (convex hull)
+points       : 81590 points,  56979 pulses
+density      : 1.54 points/m²,  1.07 pulses/m²
+field names  : X Y Z gpstime Intensity ReturnNumber NumberOfReturns Classification ScanAngle pulseID 
+coord. ref.  : NA 
+
+File signature:           LASF 
+File source ID:           0 
+Global encoding:          0 
+Project ID - GUID:        0 
+Version:                  1.2
+System identifier:         
+Generating software:      lidR R package 
+File creation d/y:        54/2018
+header size:              227 
+Offset to point data:     227 
+Num. var. length record:  0 
+Point data format:        1 
+Point data record length: 28 
+Num. of point records:    81590 
+Num. of points by return: 55756 21493 3999 342 0 
+Scale factor X Y Z:       0.01 0.01 0.01 
+Offset X Y Z:             0 0 0 
+min X Y Z:                684766.4 5017773 0 
+max X Y Z:                684993.3 5018007 29.97 
+Variable length records:  void
 ```
 
 - `area`: is computed with a convex hull. It is only an approximation if the shape of the data is not convex.
