@@ -109,7 +109,7 @@ las = readLAS("Example.las")
 lasground(las, MaxWinSize = 10, InitDist = 0.05, CellSize = 7)
 
 # normalization
-lasnorm = lasnormalize(las, method = "knnidw", k = 10L)
+lasnormalize(las, method = "knnidw", k = 10L)
 
 # compute a canopy image
 chm = grid_canopy(lasnorm, res = 0.5, subcircle = 0.2, na.fill = "knnidw", k = 4)
