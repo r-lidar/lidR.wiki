@@ -1,4 +1,6 @@
-The function `lasclassify` enable the classification of each point from geographic data contained in a shapefile or a raster file. So many applications can derive from this function. The following examples show how to remove lakes from the data using this tool and how to colorize the point cloud from RGB image.
+> Document updated on April 12th and up-to-date with `lidR v1.5.0`
+
+The function `lasclassify` enable the user to add to each point an extra attribute find from geographic data contained in a shapefile (`SpatialPolygonsDataFrame`) or a raster file (`RasterLayer`). Many applications can derive from this function. The following examples show how to remove lakes from the data using this tool and how to colorize the point cloud from RGB image.
 
 ## Use `lasclassify` with shapefiles to filter lakes
 
@@ -8,24 +10,26 @@ The function `lasclassify` enable the classification of each point from geograph
 LASfile <- system.file("extdata", "Megaplot.laz", package="lidR")
 shapefile_dir <- system.file("extdata", package = "lidR")
     
-lidar = readLAS(LASfile)
+las = readLAS(LASfile)
 lake  = rgdal::readOGR(shapefile_dir, "lake_polygons_UTM17")
 ```
     
 ### Classify the points
 
-The function checks, for each polygon contained in the shapefile, if the points are in or out of the polygons. If a point is in a polygon the function attributes to this point the value of the shapefile's field passed in the parameter `field`. If the field does not exist it attributes a boolean value to the point. In the following example the field `lake` does not exist in the shapefile. The function creates a new field in the `lidar` object named `lake` with the binary information: `TRUE` (the point is in a lake), or `FALSE` (the point is not in a lake).
+The function checks, for each polygon contained in the shapefile, if the points are in or out of the polygons. If a point is in a polygon the function attributes to this point a value from the table of attributes of the shapefile. This name of the data used is passed in the parameter `field`. If the field does not exist it attributes a boolean value to the point. In the following example the field `lake` does not exist in the shapefile. The function creates a new field in the `LAS` object named `lake` with the binary information: `TRUE` (the point is in a lake), or `FALSE` (the point is not in a lake).
 
 ```r
-lasclassify(lidar, lake, field="lake")
+lasclassify(las, lake, field="lake")
 ```
     
 ### Filter the lakes to retain only forest
 
-```r
-forest = lidar %>% lasfilter(lake == FALSE)
+The `las` variable have a new column named `lake`. We can used it to filter the point cloud with `lasfilter`.
 
-plot(lidar)
+```r
+forest = lasfilter(las, lake == FALSE)
+
+plot(las)
 plot(forest)
 ```
     
@@ -35,6 +39,8 @@ plot(forest)
 
 ### Load the data and read a geoTIFF image
 
+If you have a geo-referenced RGB image you can used it with `lasclassify` to merge the color and an uncolorized point cloud.
+
 ```r
 lidar = readLAS(LASfile, XYZonly = T)
 RGB   = raster::stack("<color.tif>") # create RasterStack object
@@ -42,26 +48,27 @@ RGB   = raster::stack("<color.tif>") # create RasterStack object
 ### Classify the points
 
 ```r
-# Get each channel in a RasterLayer
+# Get each channel in a `RasterLayer`
 R = RGB@layers[[1]]
 G = RGB@layers[[2]]
 B = RGB@layers[[3]]
 
 # Attribute the channels in fields R,G and B
-lasclassify(lidar, R, "R")
-lasclassify(lidar, G, "G")
-lasclassify(lidar, B, "B")
+lasclassify(las, R, "R")
+lasclassify(las, G, "G")
+lasclassify(las, B, "B")
 ```
 ### Compute the color and plot
 
 ```r
 # Compute the color from each channel
-lascolor(lidar, nbits = 8)
+lascolor(las, nbits = 8)
 
-plot(lidar)
-plot(lidar, color = "color")
+plot(las)
+plot(las, color = "color")
 ```
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/colorize.png)
 
-I used a google map screenshoot not accurately georeferenced to make this figure. Not the best at all. It's a proof of concept.
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gmap.png)
+## Other applications
+
+This is a generic tool and applications that can be derived are not limited. For example this function drives internally the function [[lasclip]] when used with a `SpatialPolygonsDataFrame`.
