@@ -16,4 +16,4 @@ R = 25                          # Radius of the plots
 ground_inventory = catalog_queries(ctg, X, Y, R)
 ```
 
-Notice that it does not mater if a ROI fall between two or more files. The circular ROI is not the only available shape. Rectangular ROIs are also possible. Check out the doc. Also [[lasclip]] functions support extraction from `LAScatalog` too with a wider range of possible geometries such as polygon or shapefile.
+Notice that it does not mater if a ROI fall between two or more files if is extracted anyway. The circular ROI is not the only available shape. Rectangular ROIs are also possible. Check out the doc. Also, [[lasclip]] functions support extraction from `LAScatalog` too with a wider range of possible geometries such as polygon or shapefile.
