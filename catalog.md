@@ -65,6 +65,23 @@ buffer(ctg) <- 50 # 50 m buffer around the loaded data
 
 `LAScatalog` have other options you can discover in the documentation.
 
+# Point indexation with lax files
+
+If you get a good understanding of catalogs you may have understood that, whatever the function used, a spatial query is implied. Extract a ROI from a catalog? It implies to read and load a spatial subset of files. Processing a catalog by clusters? It implies to read and load spatial subsets of files.
+
+To read a subset of files we must read the full content of the files and filter (while reading) the points of interest that fall within the region of interest that must be loaded. It might takes time when there are several file implied and especially if these files are big. Thus, an important computation time is dedicated to read some part of the files.
+
+This can be drastically improved by indexing the file. `rlas` the package that drives the I/O of las/laz file support the lax files. Using lax files along with your las/laz file will **significantly** improve the reading time and thus the computation time. Indeed the reading time is often an non negligible percentage of the total computation time.
+
+To learn more about lax files:
+
+* https://rapidlasso.com/2012/12/03/lasindex-spatial-indexing-of-lidar-data/
+* http://www.cs.unc.edu/~isenburg/laszip/download/lasindex_README.txt
+* ?rlas::writelax
+
+Also `lidR` has a function `catalog_laxindex` (not currently documented and no exported at the time I'm writing but that can be access with `lidR:::`)
+
+
 
 
 
