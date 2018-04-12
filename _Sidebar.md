@@ -13,7 +13,7 @@ las functions
 * **[[las family]]**
 * [[lasclassify]]
 * [[lasclip]]
-* [[lasdecimate]]
+* [[lasfilterdecimate]]
 * [[lasground]]
 * [[lasfilter]]
 * [[lasflightline]]
