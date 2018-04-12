@@ -1,11 +1,11 @@
-Extract a ground inventory
+> Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-Ground inventory are usually done on circular areas. To make the link between lidar data an ground inventory data users need to extract the lidar data associated with the ground inventory. The function `catalog_queries` enable to extract regions of interest (ROI) from a lidar dataset splitted into several files.
+It might be useful to extract a small set of data from a wider region. For example extract plots from a ground inventory. The function `catalog_queries` enable to extract regions of interest (ROI) from a dataset split into several files.
 
-The function `catalog_queries` expect a `Catalog` object as input as well as the `x` and `y` coordinates of the center of the ROIs and the associated dimensions of the ROIs. The field `roinames` can contain a unique name for each ROI enabling to label the output list.
+The function `catalog_queries` expect a `LAScatalog` object (see [[catalog]]) as input as well as the `x` and `y` coordinates of the center of the ROIs and the associated dimensions of the ROIs. The field `roinames` can contain a unique name for each ROI enabling to label the output list.
 
 ```r
-catalog = Catalog("<Path to a folder containing a set of las or laz files>")
+ctg = catalog("<Path to a folder containing a set of las or laz files>")
 
 # Get coordinates from an external file
 X = runif(30, 690000, 800000)   # X coordinates
@@ -13,11 +13,7 @@ Y = runif(30, 5010000, 5020000) # Y coordinates
 R = 25                          # Radius of the plots
 
 # Return a List of 30 circular LAS objects of 25 m radius
-ground_inventory = catalog %>% catalog_queries(X, Y, R)
+ground_inventory = catalog_queries(ctg, X, Y, R)
 ```
 
-An internal algorithm will determine which files must be loaded. For those ROI falling between two or more tiles the algorithm is able to detect that and will load the appropriate files to extract automatically every plot.
-
-The circular ROI is not the only available shape. Rectangular ROIs are also possible. Check out the doc.
-
-The function return a list of `LAS` objects.
+Notice that it does mater if a ROI fall between two or more files. The circular ROI is not the only available shape. Rectangular ROIs are also possible. Check out the doc. Also [[lasclip]] functions support extraction from `LAScatalog` too with a wider range of possible geometries such as polygon or shapefile.
