@@ -1,6 +1,6 @@
 > Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-The `lasclip` family functions enable to filter (they are therefore from the [[lasfilter]] family) the `LAS` objects and extract some spatial part of LiDAR data based on coordinates and shapes.
+The `lasclip` family functions enable the user to filter (they are therefore from the [[lasfilter]] family) the `LAS` objects and extract some spatial part of LiDAR data based on coordinates and shapes.
 
 ## Clip a `LAS` object
 
