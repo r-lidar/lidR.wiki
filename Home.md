@@ -4,9 +4,12 @@ Wiki pages are not always up-to-date. The official documentation is the unique u
 
 ## How to quickly learn lidR
 
+These are some reading that, read in order, might provide a good quick overview of the package.
+
 1. [LAS object structure](readLAS)
 2. [plot a LAS object](lasplot)
 3. [Filter a point cloud](lasfilter)
+4. [Filters vs. Updaters](las%20family)
 4. [Compute a set of metrics using an area based approach](grid_metrics)
 5. [Classify and clip data from shapefiles](lasclassify)
 6. [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
@@ -18,17 +21,3 @@ Wiki pages are not always up-to-date. The official documentation is the unique u
 1. Process an entire catalog using built in functions (soon)
 2. Process a big file using few memory using a single file catalog (soon)
 3. Be clever, save memory and computation time (soon)
-
-## Frequently asked questions
-
-#### Can I use lidR with a point cloud sampled from another source than ALS?
-
-As long as you can provide a table with, at least, three columns called `X`, `Y`, `Z`, you can convert it in `LAS` object with the function `LAS()`. However some algorithm may be unsuitable for your dataset. An obvious example is the tree segmentation: the algorithms are designed for ALS and they don't make sense on TLS data for example.
-
-#### Does lidR use lastools under the hood?
-
-No. `lastools` is a mainly closed-source and licensed software suite. If so, it might violate `lastools` copyright and might be illegal. The CRAN would not accept a package making external call to close-source binaries and even if it were the case, main `lastools` binaries are provided for MS Windows only. So the package would not be workable on Mac OS or GNU/Linux. You may be confused because the functions naming sometime overlap with `lastools`'s executables or because `lidR` relies on the package `rlas` to read and write las/laz file. `rlas` relies on `LASlib` the library developed by Martin Isenburg the creator of `lastools`. But `LASlib` is not `lastools` and is a Free and Open-Source (FOSS) project.
-
-#### Why two different packages `rlas` and `lidR`. Will you merge them?
-
-Actually I split them. It is easier to maintain and in doing so, other developers can read and write `las` and `laz` files in R with a dedicated package and without being forced to rely on the `lidR` package.
