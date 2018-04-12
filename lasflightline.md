@@ -6,9 +6,8 @@ Retrieve each individual flightline by attributing a number to each point. The f
 las = readLAS("<file.las>")
 plot(las)
 
-lasflightline(lidar)
-
-plot(lidar, color = "flightlineID")
+lasflightline(las)
+plot(las, color = "flightlineID")
 ```
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/flightlines.png)
