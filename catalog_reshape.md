@@ -1,6 +1,8 @@
-Splits the file(s) of a catalog into several output files larger or smaller than original ones. 
+> Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-First we build a catalog from the original folder.
+> **Warning**: this function exists, works and can be used. However there are very few cases for which it is useful. `LAScatalog` (see [[catalog]]) and internal `lidR` tools are expected to perform computations on a catalog in a way that *almost never* implies to reshape the existing dataset. So please think twice about it when using this function. You maybe missed interesting features from the package.
+
+Splits the file(s) of a catalog into several output files larger or smaller than original ones. First we build a catalog from the original folder.
 
 ```r
 ctg = catalog("/path/to/lidar/dataset")
@@ -27,9 +29,7 @@ This is how the catalog will be reshaped. Do you want to continue?
 Selection:
 ```
 
-Then the reshaping begin using multicore process. Multicore process parameters as well as other catalog parameters can be set using `catalog_options()`. 
-
-The function `catalog_reshape` returns a new `Catalog`.
+Then the reshaping begin using multicore process. Multicore process parameters as well as other catalog parameters can be set using catalog processing options (see [[catalog]]). The function `catalog_reshape` returns a new `LAScatalog`.
 
 ```
 plot(new_ctg)
