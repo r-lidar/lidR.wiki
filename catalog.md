@@ -1,23 +1,23 @@
-A `Catalog` is a `data.frame` enabling the user to deal with several las files (tiles) contained in a folder loading only the file headers. The official package documentation in R does not provide runnable example because it requires to provide several las files.  The lidR package provides only one files as an example dataset.
+> Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-A catalog is the representation of a set of las files. **A computer cannot load all the data at the same time**. A catalog is a simple way to manage all the files sequentially reading only the headers. See the [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information.
+A `LASCatalog` is an object built upon a `data.frame` enabling the user to deal with several las files (tiles) contained in a folder loading only the file headers of each las/laz file (see also the [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information). A `LAScatalog` is the representation of a set of las/laz files. Because a computer cannot load all the data at the same time the processing of wide areas must be done using `LAScatalog` objects.
 
-# Create a Catalog
+`lidR` has several tools that enable the user to apply `lidR` functions and even user-defined function over wide areas using a `LAScatalog` and optionally multi-core process options.
+
+# Create a `LAScatalog`
 
 ````r
 ctg = catalog("<Path to a folder containing las or laz files>")
 ````
 
-A `Catalog` object is a `data.table` with the data read from the headers of all user's las/laz files.
-
-Based on the metadata contained in the las files, the `plot` function draw the rectangular hull of each file.
+A `LAScatalog` object contains a table with the data read from the headers of all user's las/laz files. Based on these metadata contained in the las files, the `plot` function draw the rectangular hull of each file.
 
 ```r
 plot(ctg)
 ```
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog.png)
 
-Providing the coordinates system with a proj4 string enable to display the catalog on an interactive map.
+Providing the coordinates reference system with a `proj4` string enable R to display the catalog on an interactive map with pan and zoom. Notice that the coordinated reference system is expected to be read from the files but is often missing or incorrectly stored or in a format not yet supported by the `rlas` package.
 
 ```r
 ctg@crs = sp::CRS("+proj=utm +zone=17")
@@ -28,10 +28,45 @@ plot(ctg)
 
 # Available manipulations
 
-With a `Catalog` you can:
+With a `LAScatalog` you can:
 
-* Select some files interactively with [[catalog_select]]
-* Extract ground inventories with [[catalog_queries]]
-* Apply [[grid_metrics]] and other `grid_*` over the entire catalog (since v1.3.0)
-* Process all the files in parallel computing with [catalog_apply](https://github.com/Jean-Romain/lidR/wiki/Apply-user-defined-analyse-over-an-entire-catalog)
-* Reshape your file with [[catalog_reshape]] (since v1.3.0)
+* **Select** some files interactively with [[catalog_select]]
+* **Extract** ground inventories with [[catalog_queries]] or more generally extract any region of interest with [[lasclip]]
+* **Apply** seamlessly `grid_*` functions over an entire catalog or some custom user-defined `grid` functions with [[grid_catalog]] and more generally apply any user-defined functions with [catalog_apply](https://github.com/Jean-Romain/lidR/wiki/Apply-user-defined-analyse-over-an-entire-catalog)
+* **Reshape** your file with [[catalog_reshape]] (since v1.3.0)
+
+# Processing options
+
+To process an entire catalog `lidR` split the catalog in many pieces called `cluster`. Clusters are square areas loaded sequentially. Each cluster is processed and the output of each cluster are merges at the end to return an R object equivalent to the one the user would have get if the entire dataset were loaded and processed into the computer memory. The user have some control on how the clusters are made and processed. Let `ctg` be a `LAScatalog` then:
+
+You can chose to process this catalog using 4 cores. In that case all the `lidR` functions that support a `LAScatalog` as input will take advantage of multi-threaded process if that make sense.
+
+```r
+cores(ctg) <- 4L
+```
+
+You can set the size of the cluster to process more or less wide clusters. Depending on the point density of your dataset or the complexity of the processing task it might be smart to reduce or increase the size of the processed cluster either to save computer processing memory or to increase the computation speed.
+
+```r
+tiling_size(ctg) <- 1000 # a 1 km² clusters
+```
+
+Optionally you can override `tiling_size` and impose to process your dataset by file
+
+```r
+by_file(ctg) <- TRUE
+```
+
+Also each cluster (no mater if you used `by_file`or not) can be loaded with a buffer around it. This is very important for some algorithms. If you want to compute continuous results i.e. without discontinuities of side effect at the edges of the clusters or at the edges of the files you may need to add a buffer around each processed area.
+
+```r
+buffer(ctg) <- 50 # 50 m buffer around the loaded data
+```
+
+`LAScatalog` have other options you can discover in the documentation.
+
+
+
+
+
+
