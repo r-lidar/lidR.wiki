@@ -8,7 +8,7 @@ The function `lasclip` is a generic function that accept different objects such 
 
 Some convenient versions of `lasclip` exist for simple shapes
 
-```r
+```r 
 lasclipCircle(las, xcenter, ycenter, radius)
 lasclipRectangle(las, xleft, ybottom, xright, ytop)
 lasclipPolygon(las, x, y)
@@ -20,9 +20,15 @@ The option parameter `inside` allows for retention of data inside or outside the
 
 ## Clip a `LAScatalog` object
 
-The `lasclip` functions are compatible with `LAScatalog` ([[catalog]]). Thus the user can extract a region of interest from a catalog of many las/laz files. This feature override a bit the use of the older [[catalog_queries]] functions. However the argument `inside` is disabled in that case. This to protect the user against a bad usage that implies to load dozen of gigabyte of data.
+The `lasclip` functions are compatible with `LAScatalog` (see [[catalog]]). Thus, the user can extract a region of interest from a catalog of many las/laz files. This feature override a bit the use of the older [[catalog_queries]] functions. The argument `inside` is disabled in that case. This to protect the user against a bad usage that implies to load dozen of gigabytes of data.
 
 ```r
 ctg = catalog("path/to/folder")
 las = lasclipCircle(ctg, xcenter, ycenter, radius)
+```
+
+The `select` and `filter` arguments are propagated to `readLAS` when used with a `LAScatalog`.
+
+```r
+las = lasclipCircle(ctg, xcenter, ycenter, radius, select = "xyz", filter = "-keep_first")
 ```
