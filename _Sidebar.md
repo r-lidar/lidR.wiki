@@ -10,6 +10,7 @@ Catalog functions
 
 las functions
 
+* **[[las family]]**
 * [[lasclassify]]
 * [[lasclip]]
 * [[lasdecimate]]
