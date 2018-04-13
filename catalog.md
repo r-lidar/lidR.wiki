@@ -6,9 +6,9 @@ A `LASCatalog` is an object built upon a `data.frame` enabling the user to deal 
 
 # Create a `LAScatalog`
 
-````r
+```r
 ctg = catalog("<Path to a folder containing las or laz files>")
-````
+```
 
 A `LAScatalog` object contains a table with the data read from the headers of all user's las/laz files. Based on these metadata contained in the las files, the `plot` function draw the rectangular hull of each file.
 
