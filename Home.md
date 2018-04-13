@@ -7,9 +7,8 @@ Wiki pages are not always up-to-date. The official documentation is the unique u
 These are some reading that, read in order, might provide a good quick overview of the package.
 
 1. [LAS object structure](readLAS)
-2. [plot a LAS object](lasplot)
-3. [Filter a point cloud](lasfilter)
-4. [Filters vs. Updaters](las%20family)
+2. [Plot a LAS object](lasplot)
+3. [Filters vs. Updaters](las%20family)
 4. [Compute a set of metrics using an area based approach](grid_metrics)
 5. [Classify and clip data from shapefiles](lasclassify)
 6. [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
