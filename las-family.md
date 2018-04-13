@@ -35,6 +35,6 @@ lakes = rgdal::readOGR(shapefile_dir, "lake_polygons_UTM17")
 lasclassify(las, lakes, "inlakes")
 ```
 
-We do not need to write `las2 = lasclassify(las, ...)`. The `las` variable *is* updated without re-affectation and have a new column called `inlake`. And `las2` contains `NULL`.
+We do not need to write `las2 = lasclassify(las, ...)`. The `las` variable is updated `in place` without re-affectation and have a new column called `inlake`. And `las2` contains `NULL`.
 
 As a conclusion, las updaters return nothing. They correspond to function which, if their behavior was to return something, they would return a point cloud with the same number of point than the original one. `lidR` efficiently manage this kind of behavior to be memory optimized considering that lidar datasets may be big and that `R` is inefficient at memory management.  You can use them safely but you must be careful because of the side effect that is not common for regular `R` users.
