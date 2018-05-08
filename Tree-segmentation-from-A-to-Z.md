@@ -1,3 +1,5 @@
+> You may also be interested by: [[lastrees]]
+
 The following example shows how to process your file entirely in the R environment using the `lidR` package. The file used in this work can be downloaded [here](http://quantitativeecology.org/wp-content/uploads/2015/07/Example.las). This work is the "lidR version" of the blog article published on [quantitative ecology.org](http://quantitativeecology.org/using-rlidar-and-fusion-to-delineate-individual-trees-through-canopy-height-model-segmentation/). We will use the same file to do (almost) the same things but using fewer lines of code.
 
 ## Read the file
