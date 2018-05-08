@@ -18,7 +18,7 @@ las functions
 * [[lasfilter]]
 * [[lasflightline]]
 * [[lasnormalize]]
-* [lastrees](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
+* [[lastrees]]
 * [lassnags](https://github.com/Jean-Romain/lidR/wiki/Classification-of-snag-points-using-lassnags)
 * [[readLAS]]
 * [writeLAS](readLAS#writelas)
