@@ -1,8 +1,8 @@
 > Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-It might be useful to extract a small set of data from a wider region. For example extract plots from a ground inventory. The function `catalog_queries` enable to extract regions of interest (ROI) from a dataset split into several files.
+It might sometimes be useful to extract a small set of data from a wider region. For example extract plots from a ground inventory. The function `catalog_queries` enables the extraction of regions of interest (ROI) from a dataset split into several files.
 
-The function `catalog_queries` expect a `LAScatalog` object (see [[catalog]]) as input as well as the `x` and `y` coordinates of the center of the ROIs and the associated dimensions of the ROIs. The field `roinames` can contain a unique name for each ROI enabling to label the output list.
+The function `catalog_queries` expects a `LAScatalog` object (see [[catalog]]) as input as well as the `x` and `y` coordinates of the center of the ROIs and the associated dimensions of the ROIs. The field `roinames` can contain a unique name for each ROI enabling labeling of the output list.
 
 ```r
 ctg = catalog("<Path to a folder containing a set of las or laz files>")
@@ -16,4 +16,4 @@ R = 25                          # Radius of the plots
 ground_inventory = catalog_queries(ctg, X, Y, R)
 ```
 
-Notice that it does not mater if a ROI fall between two or more files if is extracted anyway. The circular ROI is not the only available shape. Rectangular ROIs are also possible. Check out the doc. Also, [[lasclip]] functions support extraction from `LAScatalog` too with a wider range of possible geometries such as polygon or shapefile.
+Notice that it does not matter if a ROI falls between two or more files if is extracted anyway. The circular ROI is not the only available shape. Rectangular ROIs are also possible. Check out the docs. Also, [[lasclip]] functions support extraction from `LAScatalog` too with a wider range of possible geometries such as polygon or shapefile.
