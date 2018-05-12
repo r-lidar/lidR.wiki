@@ -4,13 +4,13 @@
 
 ## Pulse density map
 
-The function [[grid_density]] enable the user to map the density. In the example dataset we can observe that the pulse density is not homogeneous due to overlaps and aircraft pitch.
+The function [[grid_density]] enables the user to map the density. In the example dataset we can observe that the pulse density is not homogeneous due to overlaps and aircraft pitch.
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/pulse.png)
 
 ## Thin homogeneously
 
-The `lasfilterdecimate` function by default rasterize the space. For each cell, the proportion of pulses that will be retained is computed from the actual density and the desired density. Then, points are randomly removed in each cells. The input cell size must be large enough to compute a coherent local density but small enough to get something homogeneous. 
+The `lasfilterdecimate` function by default will rasterize the space. For each cell, the proportion of pulses that will be retained is computed from the actual density and the desired density. Then, points are randomly removed in each cell. The input cell size must be large enough to compute a coherent local density but small enough to achieve something homogeneous. 
 
 ```r
 thinned = lasfilterdecimate(las, density = 1, res = 5)
@@ -19,7 +19,7 @@ plot(grid_density(thinned))
     
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/pulse-homogeise-true.png)
 
-In this figure we can observe that the new thinned lidar dataset has now an homogeneous density. In areas where the expected density is greater than the actual density it returns an unchanged set of points (it cannot increase the density).
+In this figure we can observe that the new thinned lidar dataset now has an homogeneous density. In areas where the expected density is greater than the actual density it returns an unchanged set of points (it cannot increase the density).
 
 ## Thin non-homogeneously
 
