@@ -1,6 +1,6 @@
 > Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-The function `lasfilter` allows for filtering of the cloud of points based on a set of conditions. This function is inspired by `dplyr::filter` and works in the same way. In addition the header of the LAS object is recomputed to remain in accordance with the data and ensure to always return a valid `LAS` object. If you are interested by `lasfilter` you may also be interested by [[las family]] page.
+The function `lasfilter` allows for filtering of point clouds based on a set of conditions. This function is inspired by `dplyr::filter` and works in the same way. In addition, the header of the LAS object is recomputed to remain in accordance with the data to ensure it always returns a valid `LAS` object. If you are interested in `lasfilter` you may also be interested in the [[las family]] page.
 
 ```r
 las = readLAS(...)
