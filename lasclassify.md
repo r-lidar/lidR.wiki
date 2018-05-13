@@ -1,6 +1,6 @@
 > Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-The function `lasclassify` enables the user to add an extra attribute to each point from geographic data contained in a shapefile (`SpatialPolygonsDataFrame`) or a raster file (`RasterLayer`). Many applications utilize this function. The following examples show how to remove lakes from the data using this tool and how to colorize the point cloud from an RGB image.
+The function `lasclassify` allows users to add an extra attribute to each point from geographic data contained in a shapefile (`SpatialPolygonsDataFrame`) or a raster file (`RasterLayer`). Many applications utilize this function. The following examples show how to remove lakes from the data using this tool and how to colorize the point cloud from an RGB image.
 
 ## Use `lasclassify` with shapefiles to filter lakes
 
