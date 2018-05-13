@@ -3,15 +3,15 @@
 > You may also be interested in: [Tree segmentation from A to Z](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
 
 
-`lastrees` is a wrapper around several `lastrees_*` functions that each implement an algorithm from the peer-reviewed literature. Too often published paper describes a 'novel' algorithm but there is no source code to accompany the paper or not even a computer program enabling users and research teams to take advantage of, or criticize these methods. In `lidR` we are trying to make these methods available in an easy and ready to use way.
+`lastrees` is a wrapper around several `lastrees_*` functions that each implement an algorithm from the peer-reviewed literature. Too often, published papers describes a 'novel' algorithm but no source code is made available, or not even a computer program, so users and research teams cannot take advantage of, or criticize these methods. In `lidR` we are trying to make these methods available in an easy and ready-to-use way.
 
-All the algorithms in `lidR` that reference a published paper are built from scratch from the text that described the method, if possible without any modifications. *if possible* means that sometimes the papers do not describe all the steps properly so we have been forced to make some guesses. It can also mean that some very obvious issues were found and we added a small amount of 'sugar' to fix it. In the latter case this is explained in the official documentation. Lastly, sometimes we just cannot implement the exact method described and we have to make some adaptations. Again, this is documented in the package.
+All the algorithms in `lidR` that reference a published paper are built from scratch from the text that described the method, if possible with no modifications. *if possible* means that sometimes the papers do not describe all the steps properly so we had make some guesses. It can also mean that some very obvious issues were found and we added a small amount of 'sugar' to fix it. In the latter case this is explained in the official documentation. Lastly, sometimes we just cannot implement the exact method described and we have to make some adaptations. Again, this is documented in the package.
 
-There are two types of algorithms in `lidR`: (i) algorithms that process images of the canopy i.e. digital models of canopy and (ii) algorithms that process point clouds. We start with the last one.
+There are two types of algorithms in `lidR`: (i) algorithms that process images of the canopy i.e. digital canopy models, and (ii) algorithms that process point clouds. We start with the latter.
 
 # Point cloud-based algorithms
 
-`lastrees` is always a [las updater](https://github.com/Jean-Romain/lidR/wiki/las-family) function that returns nothing but adds a new column in the original point cloud with the ID of each tree. Indeed with point cloud-based algorithms there is usually nothing special to return since no intermediate data were used, such as a canopy height model for example.
+`lastrees` is always a [las updater](https://github.com/Jean-Romain/lidR/wiki/las-family) function that returns nothing, but adds a new column in the original point cloud with the ID of each tree. Indeed, with point cloud-based algorithms there is usually nothing special to return since no intermediate data were used, such as a canopy height model for example.
 
 ```r
 # Load the data
@@ -28,7 +28,7 @@ plot(las, color = "treeID", colorPalette = col)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/master/readme.img/rotating-treeseg.gif)
 
-Then the user is free to process this new information with other `lidR` tools, such as `tree_metrics, `lasfilter`, and so on. `lidR` never tells you what to do it only enables the users to apply some algorithms and treatments.
+Then the user is free to process this new information with other `lidR` tools, such as `tree_metrics, `lasfilter`, and so on. `lidR` never tells you what to do it only enables the user to apply some algorithms and treatments.
 
 At the time of writing this Wiki page the Li et al. (2012) algorithm is the only available point cloud-based method, but we currently have other methods in the pipeline that will be released later. Maybe by the time you are reading this page `lidR` already has more methods.
 
@@ -58,7 +58,7 @@ col = pastel.colors(200)
 plot(las, color = "treeID", colorPalette = col)
 ```
 
-This is usually confusing for users because in the following line `lastrees_dalponte(las, chm, ttops)` we don't actually needs to provide the point cloud (`las`). The truth is that `lidR`is designed like that for reasons of consistency. Both point cloud- and CHM-based methods return the same kind of output.
+This is usually confusing for users because in the following line `lastrees_dalponte(las, chm, ttops)` we don't actually need to provide the point cloud (`las`). The truth is that `lidR`is designed like that for reasons of consistency. Both point cloud- and CHM-based methods return the same kind of output.
 
 But one can have a CHM but no associated point cloud. Or one may want to get the image of the segmentation. People who want to work with `RasterLayer` objects can omit the `las` parameter and write
 
@@ -74,4 +74,4 @@ raster::plot(crown, col = pastel.colors(150))
 ```
 ![crown](https://user-images.githubusercontent.com/3872279/39778311-f2423152-52d3-11e8-947f-b24e0a64eb5e.png)
 
-In cases where users would prefer to deal with `RasterLayer`, then `lidR` cannot do anything for you at this stage. As said previously, `lidR` mainly focuses on point cloud computations. There are already many methods and tools to deal with rasters that are much better than what we could create in `lidR`.
+In cases where users would prefer to deal with `RasterLayer`, then `lidR` cannot do anything for you at this stage. As stated previously, `lidR` mainly focuses on point cloud computations. There are already many methods and tools to deal with rasters that are much better than what we could create in `lidR`.
