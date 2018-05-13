@@ -37,7 +37,7 @@ With a `LAScatalog` you can:
 
 # Processing options
 
-To process an entire catalog `lidR` splits the catalog into many pieces called `clusters`. Clusters are square areas that are loaded sequentially. Each cluster is processed then outputs of each cluster are merged to return an R object equivalent to the one the user would get if the entire dataset were loaded and processed into the computer memory. The user has some control on how the clusters are made and processed. Let `ctg` be a `LAScatalog` then:
+To process an entire catalog `lidR` splits the catalog into many pieces called `clusters`. Clusters are square areas that are loaded sequentially. Each cluster is processed and then the outputs of each cluster are merged to return an R object equivalent to the one the user would get if the entire dataset were loaded and processed into the computer memory. The user has some control on how the clusters are made and processed. Let `ctg` be a `LAScatalog` then:
 
 You can chose to process this catalog using 4 cores. In that case all the `lidR` functions that support a `LAScatalog` as input will take advantage of multi-threaded processes if it makes sense to do so.
 
