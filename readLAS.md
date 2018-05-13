@@ -1,35 +1,34 @@
-Read a `.las` or `.laz` file to build a `LAS` formal class.
+This function reads one or several `.las` or `.laz` file(s) to build a `LAS` formal class.
 
 ```r
 library(lidR)
 las = readLAS("myfile.las")
 ```
 
-##  Basic structure
+##  Basic structure of a `LAS` formal class
+
+A `LAS` formal class is composed of three slots: `@data`, `@header` and `@crs`
 
 ### data
 
-A `LAS` object contains a `data.table` in the slot `@data` with the data read from the `.las` or `.laz` file. The following names enable access to the data and correspond to the [LAS specification](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) version 1.4.
+A `LAS` object contains a `data.table` in the slot `@data` with the data read from the `.las` or `.laz` file(s). The following fixed names enable access to the data and correspond to the [LAS specification](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) version 1.4.
 
-- `X` `Y` `Z` `Intensity` and `gpstime`
+- `X` `Y` `Z` 
+- `Intensity`
+- `gpstime`
 - `ReturnNumber`
 - `NumberOfReturns`
 - `ScanDirectionFlag`
 - `EdgeOfFlightline`
 - `Classification`
+- `Synthetic_flag`
+- `Withheld_flag`
+- `Keypoint_flag`
 - `ScanAngle`
 - `UserData`
 - `PointSourceID`
 - `R` `G` and `B`
-
-To save memory only useful data are loaded. `readLAS` can take optional parameters `select` and `filter` that allow for selection of fields and point to be loaded. Removing useless data for your purposes saves memory.
-
-```r
-las = readLAS("file", select = "xyz")
-las = readLAS("file", select = "xyzi", filter = "-keep_first")
-las = readLAS("file", select = "* -i -u") #remove fields works since rlas (v1.1.10)
-```
-
+- `NIR`
 ### header
 
 A `LAS` object also contains a slot `@header` containing the header of the las file in a `LASheader` formal class. The `LASheader` contains two slots: `@PHB` contains the public header block and `@VLR` contains the variable length records. The list is labeled according to the las file format specification. See [public documentation of las file format](http://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf) for more information about las headers.
@@ -41,24 +40,41 @@ phb    = header@PHB   # a list
 vlr    = header@VLR   # a list
 ```
 
-## Dynamically computed fields
+## crs
 
-When a `LAS`  object is built, other information can be computed:
+This slot stores the coordinate reference system if properly read in the file. This slot is a `CRS` formal class from the `sp` package.
 
-If the file contains a field `gpstime`
+# Memory considerations
 
-- `pulseID`: a number which identifies each pulse allowing the source beam for each point to be known (see [[laspulse]])
-- `flightlineID`: a number which identifies the flightline allowing the flightline for each point to be known (see [[lasflightline]])
+This section is of **major importance**. R is weak at memory management. One important point is that it enables to manipulated only 32 bits integers and 64 bits decimal numbers. But the las specification states, for example, that the intensity is stored on 16 bits. When read in R it must be converted to 32 bits and uses therefore twice more memory than actually required. Worst the return numbers are stored on 3 bits in a last files and 32 bits in R. We use 11 times more memory than actually required. The last but not the least, flags are store on 1 bits, we use 32, 32 times more memory than required.
 
-If the file contains the fields `R` `G` and `B`
+Because of the R design, the las data use a large amount of memory when loaded into R. There are many other thing to say about R memory management. [[las family]] address another face of the problem. To deal with this limitation `readLAS` propose two optimizations:
 
-- `color`:  a string containing the hexadecimal names of the RGB colors of each point. Useful to plot a point cloud containing RGB data. (see [[lascolor]])
+## Parameter `select`
 
+To save memory only useful data can be loaded. `readLAS` can take an optional parameter `select` which enable the user to selectively load only the data of interest (DOI). For example one can load only the `X Y Z` fields. This selection is done at the C++ while reading and is memory optimized.
+
+```r
+las = readLAS("file", select = "xyz")
+las = readLAS("file", select = "xyzi")
+las = readLAS("file", select = "* -i -u") # Negation works since rlas (v1.1.10)
+```
+
+## Parameter `filter`
+
+If `select` enables the user to select "columns" while reading, `filter` enables the user to filter rows while reading. Again the selection is done at the C++ level while reading and is memory optimized. Not a single bit is lost at the R level. Removing useless data for your purposes saves memory.
+
+
+```r
+las = readLAS("file", filter = "-keep_first")
+las = readLAS("file", select = "xyzi", filter = "-drop_z_below 5")
+```
 
 ## summary function
 
 ```r
-summary(lidar)
+las = readLAS("file.las")
+summary(las)
 
 class        : LAS (LASF v1.2)
 memory       : 4.4 Mb 
