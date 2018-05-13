@@ -10,7 +10,7 @@ The function [[grid_density]] enables the user to map the density. In the exampl
 
 ## Thin homogeneously
 
-The `lasfilterdecimate` function by default will rasterize the space. For each cell, the proportion of pulses that will be retained is computed from the actual density and the desired density. Then, points are randomly removed in each cell. The input cell size must be large enough to compute a coherent local density but small enough to achieve homogeneity. 
+By default the `lasfilterdecimate` function will rasterize the space. For each cell, the proportion of pulses that will be retained is computed from the actual density and the desired density. Then, points are randomly removed in each cell. The input cell size must be large enough to compute a coherent local density but small enough to achieve homogeneity. 
 
 ```r
 thinned = lasfilterdecimate(las, density = 1, res = 5)
