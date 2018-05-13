@@ -8,7 +8,7 @@ selected_tiles = catalog_select(ctg)
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog-selected.png)
 
-The variable `selected_tiles` is a `LAScatalog`. It can, for example, be used to read the las/las files if the remaining dataset is not too big. This a feature kept 'under the radar' but `readLAS` can read and load a `LAScatalog`.
+The variable `selected_tiles` is a `LAScatalog`. It can, for example, be used to read the las/las files if the remaining dataset is not too big. This is a feature kept 'under the radar' but `readLAS` can read and load a `LAScatalog`.
 
 ````r
 lidar = readLAS(selected_tiles)
