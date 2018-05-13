@@ -46,7 +46,7 @@ This slot stores the coordinate reference system if properly read in the file. T
 
 # Memory considerations
 
-This section is of **major importance**. R is weak at memory management. One important point is that it enables to manipulated only 32 bits integers and 64 bits decimal numbers. But the las specification states, for example, that the intensity is stored on 16 bits. When read in R it must be converted to 32 bits and uses therefore twice more memory than actually required. Worst the return numbers are stored on 3 bits in a last files and 32 bits in R. We use 11 times more memory than actually required. The last but not the least, flags are store on 1 bits, we use 32, 32 times more memory than required.
+This section is of **major importance**. R is weak at memory management. One important point is that it enables to manipulate only 32 bits integers and 64 bits decimal numbers. But the las specification states, for example, that the intensity is stored on 16 bits. When read in R it must be converted to 32 bits and uses therefore twice more memory than actually required. Worst the return numbers are stored on 3 bits in a last files and 32 bits in R. We use 11 times more memory than actually required. The last but not the least, flags are store on 1 bits, we use 32, 32 times more memory than required.
 
 Because of the R design, the las data use a large amount of memory when loaded into R. There are many other thing to say about R memory management. [[las family]] address another face of the problem. To deal with this limitation `readLAS` propose two optimizations:
 
@@ -72,4 +72,4 @@ las = readLAS("file", select = "xyzi", filter = "-drop_z_below 5")
 
 ## Conclusion
 
-If you know in advance that you don't want to use the return below 5 meters and you don't want to use the flags and the intensities just don't read them!
+If you know in advance that you don't want to use the return below 5 meters and you don't want to use the flags and the intensities just don't read them! But don't drive crazy. If you are working with 400 m² plots it does not matter. However loading 800 Mb of data on a regular laptop may lead to memory troubles.
