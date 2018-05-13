@@ -1,4 +1,4 @@
-There are several families of functions in `lidR`. One of them is the `las` family that requires a few words about it. The las family contains all the functions called, `las*` such as `lasclip`, `lasfilter`, `lasclassify`, and so on. They share in common one important thing: they all return or update `LAS` objects i.e. point clouds. However, we can distinguish two sub-families: las filters and las updaters.
+There are several families of functions in `lidR`. One of them is the `las` family that requires some comments. The las family contains all the functions called, `las*` such as `lasclip`, `lasfilter`, `lasclassify`, and so on. They share in common one important thing: they all return or update `LAS` objects i.e. point clouds. However, we can distinguish two sub-families: las filters and las updaters.
 
 ## las filters
 
@@ -9,7 +9,7 @@ las1 = readLAS(...)
 las2 = lasfilter(las1, Z > 5)
 ```
 
-You have one point cloud loaded into the RAM (`las1`) and also a second one, which is a subset of the first one, that is loaded **in addition** of the first one. If your dataset is big and/or your computer has a small RAM memory this may lead to problems. The obvious solution is the following:
+You have one point cloud loaded into the RAM (`las1`) and also a second one, which is a subset of the first one, that is loaded **in addition** to the first one. If your dataset is big and/or your computer has small RAM memory this may lead to problems. The obvious solution is the following:
 
 
 ```r
@@ -17,13 +17,13 @@ las = readLAS(...)
 las = lasfilter(las, Z > 5)
 ```
 
-This way you do not load two datasets, since the old one is erased. But is it? It is probably not as true as you may believe. Memory management in R is a big topic. In short you are right, but not entirely and doing this recurrently for big datasets may lead to memory issues.
+This way you do not load two datasets, since the old one is erased. But is it? It is probably not as true as you may believe. Memory management in R is a big topic. In short you are right, but not entirely, and doing this recurrently for big datasets may lead to memory issues.
 
-As a conclusion, las filters return a subset of the original data. The output has fewer points than the original dataset passed in input. They are not memory optimized due to R internal behaviors regarding memory management. You can use them safely but if you manipulate large amounts of data you must consider your computer's memory usage.
+In conclusion, las filters return a subset of the original data. The output has fewer points than the original dataset passed in input. They are not memory optimized due to R internal behavior regarding memory management. You can use them safely but if you manipulate large quantities of data you must consider your computer's memory usage.
 
 ## las updaters
 
-las updaters are functions that start with `las`, but not `lasfilter` or `lasclip`. They share in common that they return nothing (`NULL`). They update the original point cloud in place without creating a copy. They are therefore memory optimized even for big datasets. This is a very common practice in many low-level languages, such as `C`or `C++`, but not in `R` because this kind of thing does not exist in pure `R` so is not common practice. This is why some `lidR` users are sometimes confused. The [[lasclassify]] function, for example, is a las updater.
+las updaters are functions that start with `las`, excluding `lasfilter` or `lasclip`. They share in common that they return nothing (`NULL`). They update the original point cloud in place without creating a copy. They are therefore memory optimized even for big datasets. This is a very common practice in many low-level languages, such as `C`or `C++`, but not in `R` because this kind of thing does not exist in pure `R`. This is why some `lidR` users are sometimes confused. The [[lasclassify]] function, for example, is a las updater.
 
 ```r
 LASfile <- system.file("extdata", "Megaplot.laz", package="lidR")
