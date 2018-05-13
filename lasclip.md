@@ -1,6 +1,6 @@
 > Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-The `lasclip` family functions enable the user to filter `LAS` objects and extract some spatial part of LiDAR data based on coordinates and shapes. `lasclip` functions are las filters (see [[las family]]).
+The `lasclip` family functions allows users to filter `LAS` objects and extract some spatial part of LiDAR data based on coordinates and shapes. `lasclip` functions are las filters (see [[las family]]).
 
 ## Clip a `LAS` object
 
@@ -20,7 +20,7 @@ The option parameter `inside` allows for retention of data inside or outside the
 
 ## Clip a `LAScatalog` object
 
-The `lasclip` functions are compatible with `LAScatalog` (see [[catalog]]). Thus, the user can extract a region of interest from a catalog of many las/laz files. This feature partially overrides the use of the older [[catalog_queries]] functions. The argument `inside` is disabled in that case. This is to protect the user against loading dozen of gigabytes of data.
+The `lasclip` functions are compatible with `LAScatalog` (see [[catalog]]). Thus, the user can extract a region of interest from a catalog of many las/laz files. This feature partially overrides the use of the older [[catalog_queries]] functions. The argument `inside` is disabled in that case. This is to protect the user against loading dozens of gigabytes of data.
 
 ```r
 ctg = catalog("path/to/folder")
