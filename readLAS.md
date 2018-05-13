@@ -70,46 +70,6 @@ las = readLAS("file", filter = "-keep_first")
 las = readLAS("file", select = "xyzi", filter = "-drop_z_below 5")
 ```
 
-## summary function
+## Conclusion
 
-```r
-las = readLAS("file.las")
-summary(las)
-
-class        : LAS (LASF v1.2)
-memory       : 4.4 Mb 
-extent       : 684766.4 , 684993.3 , 5017773 , 5018007 (xmin, xmax, ymin, ymax)
-area         : 53112.7 m² (convex hull)
-points       : 81590 points,  56979 pulses
-density      : 1.54 points/m²,  1.07 pulses/m²
-field names  : X Y Z gpstime Intensity ReturnNumber NumberOfReturns Classification ScanAngle pulseID 
-coord. ref.  : NA 
-
-File signature:           LASF 
-File source ID:           0 
-Global encoding:          0 
-Project ID - GUID:        0 
-Version:                  1.2
-System identifier:         
-Generating software:      lidR R package 
-File creation d/y:        54/2018
-header size:              227 
-Offset to point data:     227 
-Num. var. length record:  0 
-Point data format:        1 
-Point data record length: 28 
-Num. of point records:    81590 
-Num. of points by return: 55756 21493 3999 342 0 
-Scale factor X Y Z:       0.01 0.01 0.01 
-Offset X Y Z:             0 0 0 
-min X Y Z:                684766.4 5017773 0 
-max X Y Z:                684993.3 5018007 29.97 
-Variable length records:  void
-```
-
-- `area`: is computed with a convex hull. It is only an approximation if the shape of the data is not convex.
-- `points` and `pulse density` are computed with the computed area. Therefore it suffers from the same approximation issue as `area`.
-
-## WriteLAS
-
-The function `writeLAS` enable to write las or laz file from `LAS` objects.
+If you know in advance that you don't want to use the return below 5 meters and you don't want to use the flags and the intensities just don't read them!
