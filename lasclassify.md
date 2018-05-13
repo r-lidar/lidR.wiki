@@ -1,6 +1,6 @@
 > Document updated on April 12th and up-to-date with `lidR v1.5.0`
 
-The function `lasclassify` enables the user to add to each point an extra attribute from geographic data contained in a shapefile (`SpatialPolygonsDataFrame`) or a raster file (`RasterLayer`). Many applications utilize this function. The following examples show how to remove lakes from the data using this tool and how to colorize the point cloud from an RGB image.
+The function `lasclassify` enables the user to add an extra attribute to each point from geographic data contained in a shapefile (`SpatialPolygonsDataFrame`) or a raster file (`RasterLayer`). Many applications utilize this function. The following examples show how to remove lakes from the data using this tool and how to colorize the point cloud from an RGB image.
 
 ## Use `lasclassify` with shapefiles to filter lakes
 
@@ -16,7 +16,7 @@ lake  = rgdal::readOGR(shapefile_dir, "lake_polygons_UTM17")
     
 ### Classify the points
 
-The function checks, for each polygon contained in the shapefile, if the points are in or out of the polygons. If a point is in a polygon the function attributes to this point a value from the table of attributes of the shapefile. The name of the data used is passed in the parameter `field`. If the field does not exist it attributes a Boolean value to the point. In the following example the field `lake` does not exist in the shapefile. The function creates a new field in the `LAS` object named `lake` with the binary information: `TRUE` (the point is in a lake), or `FALSE` (the point is not in a lake).
+The function checks, for each polygon contained in the shapefile, whether the points are in or out of the polygons. If a point is in a polygon the function attributes to this point a value from the table of attributes in the shapefile. The name of the data used is passed to the parameter `field`. If the field does not exist it attributes a Boolean value to the point. In the following example the field `lake` does not exist in the shapefile. The function creates a new field in the `LAS` object named `lake` with the binary information: `TRUE` (the point is in a lake), or `FALSE` (the point is not in a lake).
 
 ```r
 lasclassify(las, lake, field="lake")
