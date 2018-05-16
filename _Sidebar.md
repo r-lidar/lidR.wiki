@@ -21,7 +21,7 @@ las functions
 * [[lastrees]]
 * [lassnags](https://github.com/Jean-Romain/lidR/wiki/Classification-of-snag-points-using-lassnags)
 * [[readLAS]]
-* [writeLAS](readLAS#writelas)
+* [[writeLAS]]
 
 grid functions
 
