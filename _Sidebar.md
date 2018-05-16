@@ -25,6 +25,7 @@ las functions
 
 tree functions
 
+* [[tree_detection]]
 * [[tree_metrics]]
 * [[tree_hulls]]
 
