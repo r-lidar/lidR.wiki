@@ -23,9 +23,9 @@ A `LAS` object contains a `data.table` in the slot `@data` with the data read fr
 - `ScanDirectionFlag`
 - `EdgeOfFlightline`
 - `Classification`
-- `Synthetic_flag`
-- `Withheld_flag`
-- `Keypoint_flag`
+- `Synthetic_flag` (requieres `rlas >= 1.2.1`)
+- `Withheld_flag` (requieres `rlas >= 1.2.1`)
+- `Keypoint_flag` (requieres `rlas >= 1.2.1`)
 - `ScanAngle`
 - `UserData`
 - `PointSourceID`
