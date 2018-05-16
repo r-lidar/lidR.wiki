@@ -23,6 +23,11 @@ las functions
 * [[readLAS]]
 * [[writeLAS]]
 
+tree functions
+
+* [[tree_metrics]]
+* [[tree_hulls]]
+
 grid functions
 
 * [[grid_metrics]]
