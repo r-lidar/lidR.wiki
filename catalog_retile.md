@@ -83,3 +83,16 @@ buffer(ctg) = -50
 new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
 ```
 
+## Retile and bufferize
+
+```r
+ctg = catalog("/path/to/als/dataset")
+plot(ctg)
+
+by_file(ctg) = FALSE
+tiling_size(ctg) = 500
+buffer(ctg) = 50
+
+new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
+```
+
