@@ -65,9 +65,12 @@ by_file(ctg) = TRUE
 buffer(ctg) = 50
 
 new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
+plot(new_ctg)
 ```
 
-Be careful in that case, `lidR` don't like buffered tiles. This might be useful to process data in other software but `lidR` manage the buffer internally and never needs buffered tiles.
+<img src="https://imgur.com/2LLsMrM.png" width="500">
+
+Be careful in that case, `lidR` don't like buffered tiles. This might be useful to process data in other softwares but `lidR` manage the buffer internally and never needs buffered tiles.
 
 ## Remove a buffer around existing tiles
 
@@ -95,4 +98,3 @@ buffer(ctg) = 50
 
 new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
 ```
-
