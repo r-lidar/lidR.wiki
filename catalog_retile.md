@@ -25,7 +25,7 @@ Considering that the retile process in entirely streamed and has an almost null 
 cores(ctg) = 4
 ```
 
-However, one must also consider that the retile process consists exclusively in reading and writing files. This is a task that is hardly parallelized on an hard drive disk for example. On a solid states drive that makes more sense but the gains of a multi-core process is probably not as significant as you may expect.
+However, one must also consider that the retile process consists exclusively in reading and writing files. This is a task that is hardly parallelized on an hard drive disk (HDD). On a solid states drive (SSD) that makes more sense but the gains of a multi-core processing is probably not as significant as you may expect.
 
 Once all the option were set, we can process the catalog. Here the output folder is `/path/to/als/new_dataset` and the output files will be named using the `prefix` string with a number automatically added. Here the new files will be named `tile_1.las`, `tiles_2.las`, `tiles_3.las`, and so on.
 
@@ -98,3 +98,9 @@ buffer(ctg) = 50
 
 new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
 ```
+
+## Limitations
+
+This function works only if the original tiles are aligned and entirely buffered. For example with a catalog that contains non constant overlaps, partial buffer and shifts between tiles there is no way to properly retiles the catalog.
+
+<img src="https://imgur.com/rACTjUW.png" width="600">
