@@ -101,8 +101,16 @@ new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
 
 ## Limitations
 
-This function works only if the original tiles are aligned and entirely buffered. For example with a catalog that contains non constant overlaps, partial buffer and shifts between tiles there is no way to properly retiles the catalog.
+### Removing buffer on non aligned tiles
+
+Removing a buffer around existing tiles works only if the original tiles are aligned and entirely buffered. For example, with a catalog that contains non constant overlaps, partial buffer and shifts between tiles, there is no way to properly retiles the catalog.
 
 <img src="https://imgur.com/rACTjUW.png" width="600">
 
-Also one may understand that a tile is never exactly the size it is expected to be. For example 1 km tiles are likely to be actually 1 km wide minus 1 or 2 cm because the extent of the files is based on the content (discrete points). This, in addition to the discrete nature of the representation of a number in a computer lead to the fact that few inaccuracies may appear. For example a buffering followed by an unbuffering of a catalog do not necessarily allows to recreate the original dataset. Few points may be lost on the very edge of the tiles (from my tests the order of magnitude is 0.005%). I can't see any trivial solution to this (minor) issue.
+`catalog_retile` used with a negative buffer is actually simply like a "crop" on the tiles.
+
+### Reversibility of add and remove buffer
+
+One must understand that a tile is never exactly the size it is expected to be. For example 1 km tiles are likely to be actually 1 km wide minus 1 or 2 cm because the extent of the files is based on the content: discrete points that do not have the courtesy to fall at exact coordinates. This lead to the fact that few inaccuracies may appear. For example a 20 m tile buffering followed by a 20 m tile un-buffering of a catalog do not necessarily allows to recreate the original dataset. Few points may have been lost on the very edge of the tiles. This is because the actual buffer added around each tile may or may not be 20 m. It is actually likely to be something like 19.99 m depending on the point density. Then, removing back 20 m, we started with a 9999.99 m file, and we get at the end a 9999.98 m files. And we have lost the 100 points (for example) that belong in the tiny 1 cm lost.
+
+From my test using 700 x 700 m² files with 4 pts/m² the loss was approximately 0.005%. I can't see any trivial solution to this (minor) issue without writing invalid files.
