@@ -4,7 +4,7 @@ The function `catalog_retile` supersede the function [[catalog_reshape]] being m
 
 ## A simple retile case
 
-Splits the file(s) of a catalog into several output files larger or smaller than original ones. First we build a catalog from the original folder.
+In this example we will splits the files of a catalog into several output files smaller (or large) than the original ones. First we build a `LAScatalog` from the original folder.
 
 ```r
 ctg = catalog("/path/to/als/dataset")
@@ -12,14 +12,14 @@ plot(ctg)
 ```
 <img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalogretile.png" width="500">
 
-Then we set the catalog generic processing options. To split the catalog into smaller tiles (e.g. 500 by 500 meters) we set the tile size to 500. We don't want any buffer so we set the buffer to 0.
+Then we set the catalog generic processing options. To split the catalog into smaller tiles (e.g. 500 by 500 meters) we set the processing tile size to 500. We don't want any buffer so we set the buffer to 0.
 
 ```r
 tilling_size(ctg) = 500
 buffer(ctg) = 0
 ```
 
-Considering that the retile process in entirely streamed and has an almost null memory footprint we case easily and safely process it using multiple cores.
+Considering that the retile process in entirely streamed and has an almost a null memory footprint we case easily and safely process it using multiple cores.
 
 ```r
 cores(ctg) = 4
@@ -27,13 +27,13 @@ cores(ctg) = 4
 
 However, one must also consider that the retile process consists exclusively in reading and writing files. This is a task that is hardly parallelized on an hard drive disk (HDD). On a solid states drive (SSD) that makes more sense but the gains of a multi-core processing is probably not as significant as you may expect.
 
-Once all the option were set, we can process the catalog. Here the output folder is `/path/to/als/new_dataset` and the output files will be named using the `prefix` string with a number automatically added. Here the new files will be named `tile_1.las`, `tiles_2.las`, `tiles_3.las`, and so on.
+Once all the option were set, we can process the catalog. Here the output folder is `/path/to/als/new_dataset` and the output files will be named using the `prefix` string with a number automatically added. The new files will be named `tile_001.las`, `tiles_002.las`, `tiles_003.las`, and so on.
 
 ```r
 new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
 ```
 
-Before running the process, the function displays how the catalog will be re-tiled and asks the user if the new pattern is OK.
+Before running the process, the function displays how the catalog will be retiled and asks the user if the new pattern is OK.
 
 <img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catlogretiledproposal.png" width="500">
 
@@ -45,7 +45,7 @@ This is how the catalog will be reshaped. Do you want to continue?
 Selection:
 ```
 
-Then the retiling begins. This may takes time. The function `catalog_reshape` returns a new `LAScatalog`.
+Then the retiling process begins. This may takes time depending on the I/O formats (las/laz), the file size (point density) and the point indexation (presence of lax files). The function `catalog_retile` returns a new `LAScatalog`.
 
 ```
 plot(new_ctg)
@@ -55,7 +55,7 @@ plot(new_ctg)
 
 ## Add a buffer around existing tiles
 
-This is almost the same than for the previous example. The only difference is the processing options. We want to extend each existing file so we need to process the catalog by file and this time we do want a buffer.
+`catalog_retile` relies on the generic `lidR` internal catalog processing tool. Changing few processing options enable to bufferized our tiles. We want to extend each existing file so we need to process the catalog by file and this time we do want a buffer.
 
 ```r
 ctg = catalog("/path/to/als/dataset")
@@ -63,14 +63,15 @@ plot(ctg)
 
 by_file(ctg) = TRUE
 buffer(ctg) = 50
+cores(ctg) = 4
 
-new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
+new_ctg = catalog_retile(ctg, "/path/to/als/new_dataset", "tile_")
 plot(new_ctg)
 ```
 
 <img src="https://imgur.com/2LLsMrM.png" width="500">
 
-Be careful in that case, `lidR` don't like buffered tiles. This might be useful to process data in other softwares but `lidR` manage the buffer internally and never needs buffered tiles.
+Be careful in that case, `lidR` do not like buffered tiles. This might be useful to process data in other softwares but `lidR` manage the buffer internally and never needs buffered tiles.
 
 ## Remove a buffer around existing tiles
 
@@ -82,8 +83,9 @@ plot(ctg)
 
 by_file(ctg) = TRUE
 buffer(ctg) = -50
+cores(ctg) = 4
 
-new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
+new_ctg = catalog_retile(ctg, "/path/to/als/new_dataset", "tile_")
 ```
 
 ## Retile and bufferize
@@ -101,7 +103,7 @@ new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
 
 ## Limitations
 
-### Removing buffer on non aligned tiles
+### Removing the buffer on non aligned tiles
 
 Removing a buffer around existing tiles works only if the original tiles are aligned and entirely buffered. For example, with a catalog that contains non constant overlaps, partial buffer and shifts between tiles, there is no way to properly retiles the catalog.
 
@@ -111,6 +113,6 @@ Removing a buffer around existing tiles works only if the original tiles are ali
 
 ### Reversibility of add and remove buffer
 
-One must understand that a tile is never exactly the size it is expected to be. For example 1 km tiles are likely to be actually 1 km wide minus 1 or 2 cm because the extent of the files is based on the content: discrete points that do not have the courtesy to fall at exact coordinates. This lead to the fact that few inaccuracies may appear. For example a 20 m tile buffering followed by a 20 m tile un-buffering of a catalog do not necessarily allows to recreate the original dataset. Few points may have been lost on the very edge of the tiles. This is because the actual buffer added around each tile may or may not be 20 m. It is actually likely to be something like 19.99 m depending on the point density. Then, removing back 20 m, we started with a 9999.99 m file, and we get at the end a 9999.98 m files. And we have lost the 100 points (for example) that belong in the tiny 1 cm lost.
+One must understand that a tile is never exactly the size it is expected to be. For example, 1 km tiles are likely to be actually 1 km wide minus 1 or 2 cm because the extent of the files is based on the content i.e. discrete points that do not have the courtesy to fall at exact coordinates. This lead to the fact that few inaccuracies may appear. For example a 20 m tile buffering followed by a 20 m tile un-buffering of a catalog do not necessarily allows to recreate the original dataset. Few points may have been lost on the very edge of the tiles. This is because the actual buffer added around each tile may or may not be 20 m. It is actually likely to be something like 19.99 m depending on the point density. Then, removing back 20 m of data, we started with a 9999.99 m file, and we get at the end a 9999.98 m files. And we have lost the 100 points (for example) that belong in the tiny 1 cm lost.
 
-From my test using 700 x 700 m² files with 4 pts/m² the loss was approximately 0.005%. I can't see any trivial solution to this (minor) issue without writing invalid files.
+From my tests using 700 x 700 m² files with 4 pts/m² the loss was approximately 0.005%. I can't see any trivial solution to this (minor) issue without writing invalid files.
