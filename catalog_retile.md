@@ -104,3 +104,5 @@ new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
 This function works only if the original tiles are aligned and entirely buffered. For example with a catalog that contains non constant overlaps, partial buffer and shifts between tiles there is no way to properly retiles the catalog.
 
 <img src="https://imgur.com/rACTjUW.png" width="600">
+
+Also one may understand that a tile is never exactly the size it is expected to be. For example 1 km tiles are likely to be actually 1 km wide minus 1 or 2 cm because the extent of the files is based on the content (discrete points). This, in addition to the discrete nature of the representation of a number in a computer lead to the fact that few inaccuracies may appear. For example a buffering followed by an unbuffering of a catalog do not necessarily allows to recreate the original dataset. Few points may be lost on the very edge of the tiles (from my tests the order of magnitude is 0.005%). I can't see any trivial solution to this (minor) issue.
