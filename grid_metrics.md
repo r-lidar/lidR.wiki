@@ -1,30 +1,31 @@
 > Document updated on June 10th and up-to-date with `lidR v1.5.0`
 
-The `grid_metrics` *the* area based approach function. It makes grid of cells and sequentially applies a user-defined expression on the points that belong in each cells. The internals ensure to apply the user-defined expression in a fast and memory efficient way. The strength of this function is its flexibility. Indeed `grid_metrics` does not compute metrics, `grid_metrics` it maps the user-defined expression.
+The `grid_metrics` *the* area based approach function. It makes a grid and sequentially applies a user-defined expression on the points that belong in each cell. The internals ensure to apply the user-defined expression in a fast and memory efficient way. The strength of this function is its flexibility. Indeed `grid_metrics` does not compute metrics, `grid_metrics` **maps** a user-defined expression.
 
 ## Grid one metric
 
-The following code enable to compute the mean height of the returns in each automatically computed 400 square meters cells.
+The following code enable to compute the mean height of the returns in each automatically computed 400 square meters cells. `mean(Z)`is not a pre-recorded code but a user-defined expression. One could have written a longer expression such as `2.5*mean(Z) + 0.25* quantile(Z, probs = 0.95) + log(mean(Intensity))` to map the resource based on a statistical model and that would have worked too.
 
 ```r
 hmean = grid_metrics(las, mean(Z))
 plot(hmean)
 ```
-    
- ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-mean.jpg)
+  
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-mean.jpg" width="700px" />
  
+## Grid several metrics
 
-Some functions are already available in the package, for example `entropy` or `vci` or [[stdmetrics]]
+The user-defined expression is expected to return a labeled `list` of scalars. Thus one can map several metric at once. For example the maximum height and the mean height.
 
 ```r
-entropy = grid_metrics(las, entropy(Z))
-vci     = grid_metrics(las, vci(Z, zmax = 40))
-metrics = grid_metrics(las .stdmetrics)
+metrics = grid_metrics(las, list(hmean = mean(Z), hmax = max(Z)))
+plot(metrics)
 ```
+![](https://imgur.com/nhRcx83.png)
 
-### Define your own metric function
+## Define your own metric function
 
-`grid_metrics` is firstly designed to enable the users to map their own metrics. `lidR` aims to help people to create their own tools. For convenience and performance, predefined metrics are available but are not our first concern. The actual role of `grid_metrics` is to rasterize a point cloud applying any user defined function in each cell.
+`grid_metrics` is firstly designed to enable the users to map their own metrics. `lidR` aims to help the community to create their own tools. For convenience and performance, predefined metrics are available (see [[stdmetrics]]) but are not our first concern. The actual role of `grid_metrics` is to rasterize a point cloud applying any user defined function in each cell.
 
 The following example shows how to build a "grid_metric compatible" function.
 
