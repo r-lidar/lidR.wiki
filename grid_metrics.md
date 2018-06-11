@@ -1,4 +1,4 @@
-> Document updated on June 10th and up-to-date with `lidR v1.5.0`
+> Document updated on June 10th 2018 and up-to-date with `lidR v1.5.0`
 
 `grid_metrics` is *the* area-based approach function. It makes a grid and sequentially applies a user-defined expression on the points that belong in each cell. The internals ensure application of the user-defined expression in a fast and memory efficient way. The strength of this function is its flexibility. Indeed `grid_metrics` does not compute metrics, `grid_metrics` **maps** a user-defined expression.
 
