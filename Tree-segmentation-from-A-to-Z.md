@@ -50,7 +50,7 @@ There are several methods to segment the tree in `lidR` the following will use a
 
 ###  Compute a canopy height model
 
-In the next steps we will use an algorithm that requires an image of the canopy. This step can be skipped if you chose an algorithm that performed the segmentation at the point cloud level. So, let's compute a digital surface model with the pit-free algorithm (see also [canopy height models in lidR](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models).
+In the next steps we will use an algorithm that requires an image of the canopy. This step can be skipped if you chose an algorithm that performed the segmentation at the point cloud level. So, let's compute a digital surface model with the pit-free algorithm (see also [canopy height models in lidR](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)).
 
 ```r
 chm = grid_tincanopy(las, thresholds = c(0, 10,20,30,40,50), subcircle = 0.2)
