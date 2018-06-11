@@ -1,3 +1,5 @@
+> Document updated on  June 10th and up-to-date with `lidR v1.5.0`
+
 The same as [[grid_metrics]] but with hexagonal cells.
 
 ```r
