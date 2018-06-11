@@ -17,7 +17,7 @@ las = readLAS("Example.las")
 plot(las)
 ```
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-lasoriginal.png)
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-lasoriginal.png" width="700px" />
 
 ### Classify ground points
 
@@ -42,7 +42,7 @@ lasnormalize(las, method = "delaunay")
 plot(las)
 ```
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-normalized.png)
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-normalized.png" width="700px" />
 
 ## Tree segmentation
 
@@ -70,7 +70,7 @@ chm = raster::focal(chm, w = kernel, fun = median)
 raster::plot(chm, col = height.colors(50)) # check the image
 ```
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-dsm.png)
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-dsm.png" width="700px" />
 
 ### Segment the trees
 
@@ -85,7 +85,7 @@ tree = lasfilter(las, !is.na(treeID))
 plot(tree, color = "treeID", colorPalette = pastel.colors(100))
 ```
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-trees.png)
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treeseg-trees.png" width="700px" />
 
 ### Deal with a raster
 
@@ -106,7 +106,7 @@ plot(chm, col = height.colors(50))
 plot(contour, add = T)
 ```
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treesegcontour.png)
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/treesegcontour.png" width="700px" />
 
 # Code
 
