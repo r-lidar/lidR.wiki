@@ -2,7 +2,7 @@
 
 Map the point or pulse density
 
-The function `grid_density` enables the user to map the point or pulse density. `grid_density` is actually a convenient shortcut for a user's code that could look like:
+The function `grid_density` enables users to map the point or pulse density. `grid_density` is actually a convenient shortcut for a user's code that could look like:
 
 ```r
 las = readLAS("file.las")
