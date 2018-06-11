@@ -1,6 +1,6 @@
-> Document updated on June 8th and up-to-date with `lidR v1.6.0`
+> Document updated on June 8th 2018 and up-to-date with `lidR v1.6.0`
 
-The function `catalog_retile` supersedes the function [[catalog_reshape]], being more flexible. As its name indicates, this tools allows the user to reshape a set of files.
+The function `catalog_retile` supersedes the function [[catalog_reshape]], and is more flexible. As the name indicates, this tools allows the user to reshape a set of files.
 
 ## A simple retile case
 
