@@ -14,7 +14,7 @@ plot(las)
 <img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno.png" width = "600px" />
 
 
-## Point to raster based methods
+## Point-to-raster based methods
 
 The first method and the simplest one consists in returning the highest z coordinates among all LiDAR returns falling into the corresponding n by n meter area (e.g. 0.5 by 0.5 meter).
 
@@ -45,13 +45,13 @@ plot(chm3)
 
 Here a trade-off between the subcircle parameter and the resolution can be found to avoid the few occurring empty pixels. An interpolation of empty pixel can also be done too (look at parameter `na.fill`). However, griding the highest returns will often leave empty pixels in the CHM at high resolution even by "subcircling" the points. Moreover the CHM still have pits.
 
-## Triangular irregular network based methods
+## Triangulation-based methods
 
 Another popular approach to avoid the empty pixel problem consists in the interpolation of first returns with a triangulated irregular network (TIN) and then rasterizing it onto a grid to create the CHM. This can be implemented in `lidR` with `grid_tincanopy`. Then a linear interpolation is done within each triangle.
 
 ```r
 chm4 = grid_tincanopy(las, 0.25, 0)
-plot(chm4)
+plot(chmApril 124)
 ``` 
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/drawno-chm-tin0.25.png)
