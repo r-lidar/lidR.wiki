@@ -8,21 +8,21 @@ grid_metrics(las, quantile(Z))
 ``` 
 
 1. `LAD` returns a `data.frame`.
-2. `head`returns a  `vector`
-3. `range`returns a `vector`
-4. `quantile`returns a `vector`
+2. `head` returns a  `vector`
+3. `range` returns a `vector`
+4. `quantile` returns a `vector`
 
-Surprisingly, because of the internals features of the `data.table` package these 3 examples actually works (they did not when the package was built). However they do not provide the expected output. This examples may be re-runned using the debug option. 
+Surprisingly, because of the internal features of the `data.table` package these 3 examples actually work (but they did not when the package was built). However they do not provide the expected output. These examples may be re-run using the debug option. 
 
 ```r
 lidr_options(debug = TRUE)
 ```
 
-In this case they will fail with an informative message. Indeed the expression provided to `grid_metrics` must return a single number or a `list` of single numbers. If it is not the case, the function will crash.
+In this case they will fail with an informative message. Indeed, the expression provided to `grid_metrics` must return a single number or a `list` of single numbers. If this is not the case, the function will crash.
 
 ## Example of quantiles
 
-By defining a new quantile function which calls the original you can change the output type. And you can choose the names of the outputs renaming the list.
+By defining a new quantile function which calls the original you can change the output type. And you can choose the names of the outputs by renaming the list.
 
 ```r
 myQuantile = function(x, probs = seq(0, 1, 0.25))
@@ -70,13 +70,13 @@ head(metrics)
 grid_metrics(lidar, LAD(Z))
 ```
 
-> \> Erreur : The expression 'LAD(Z)' returned a data.frame. A single number or a list of single number is expected.
+> \> Error : The expression 'LAD(Z)' returned a data.frame. A single number or a list of single numbers is expected.
 
 ```r
 grid_metrics(lidar, quantile(Z))
 ```
 
-> \> Erreur : The expression 'quantile(Z)' returned a vector of length 5. A single number or a list of single number is expected.
+> \> Error : The expression 'quantile(Z)' returned a vector of length 5. A single number or a list of single numbers is expected.
 
 ```r
 myMetrics = function(z, i, angle, pulseID)
@@ -93,7 +93,7 @@ myMetrics = function(z, i, angle, pulseID)
 
 metrics = grid_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID))
 ```
-> \> Erreur : The expression 'myMetrics(Z, Intensity, ScanAngle, pulseID)' returned a list in which all elements are not a single numeric or logical value. The metric 'lad' is a data.frame.
+> \> Error : The expression 'myMetrics(Z, Intensity, ScanAngle, pulseID)' returned a list in which all elements are not a single numeric or logical value. The metric 'lad' is a data.frame.
 
 ```r
 myMetrics = function(z, i, angle, pulseID)
@@ -110,4 +110,4 @@ myMetrics = function(z, i, angle, pulseID)
 metrics = grid_metrics(lidar, myMetrics(Z, Intensity, ScanAngle, pulseID))
 ```
 
-> \>  Erreur : The expression 'myMetrics(Z, Intensity, ScanAngle, pulseID)' returned a list in which all elements are not a single value. The metric 'iq' has a length of 5.
+> \>  Error : The expression 'myMetrics(Z, Intensity, ScanAngle, pulseID)' returned a list in which all elements are not a single value. The metric 'iq' has a length of 5.
