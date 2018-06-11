@@ -1,6 +1,6 @@
 > Document updated on June 10th and up-to-date with `lidR v1.5.0`
 
-`lidR` provides a simple `plot` function to plot a 3D a LAS object. It is based on the `rgl` package. For more information see `?rgl::plot3d`.
+`lidR` provides a simple `plot` function to plot a 3D a LAS object. It is based on the `rgl` package. The `rgl` package is amazing but has some difficulties to hold large point clouds. We are also developing [our own viewer](https://github.com/Jean-Romain/PointCloudViewer) to overcome this issue. This viewer is fully compatible with `lidR` but still in heavy development.
 
 ## Default plotting
 
