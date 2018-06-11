@@ -25,7 +25,7 @@ Considering that the retile process is entirely streamed and has an almost null 
 cores(ctg) = 4
 ```
 
-However, one must also consider that the retile process consists exclusively of reading and writing files. This is a task that is rarely parallelized on a hard drive disk (HDD). On a solid state drive (SSD) this makes more sense but the gains of multi-core processing are probably not as significant as you may expect.
+However, one must also consider that the retile process consists exclusively of reading and writing files. This is a task that is difficult to parallelize on a hard drive disk (HDD). On a solid state drive (SSD) this makes more sense but the gains of multi-core processing are probably not as significant as you may expect.
 
 Once all the options are set, we can process the catalog. Here the output folder is `/path/to/als/new_dataset` and the output files will be named using the `prefix` string with a number automatically added. The new files will be named `tile_001.las`, `tiles_002.las`, `tiles_003.las`, and so on.
 
