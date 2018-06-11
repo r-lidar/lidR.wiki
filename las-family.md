@@ -1,3 +1,5 @@
+> Document created on April 12th and up-to-date with `lidR v1.5.0`
+
 There are several families of functions in `lidR`. One of them is the `las` family that requires some comments. The las family contains all the functions called, `las*` such as `lasclip`, `lasfilter`, `lasclassify`, and so on. They share in common one important thing: they all return or update `LAS` objects i.e. point clouds. However, we can distinguish two sub-families: las filters and las updaters.
 
 ## las filters
