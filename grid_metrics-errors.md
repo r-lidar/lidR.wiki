@@ -1,18 +1,24 @@
 The user can misuse the `grid_metrics` function by using a function which is not appropriate. For example, the following are not allowed: 
 
 ```r
-grid_metrics(lidar, 20, LAD(Z))
-grid_metrics(lidar, 20, head(Z))
-grid_metrics(lidar, 20, range(Intensity))
-grid_metrics(lidar, 20, quantile(Z))
-```
+grid_metrics(las, LAD(Z))
+grid_metrics(las, head(Z))
+grid_metrics(las, range(Intensity))
+grid_metrics(las, quantile(Z))
+``` 
 
 1. `LAD` returns a `data.frame`.
 2. `head`returns a  `vector`
 3. `range`returns a `vector`
 4. `quantile`returns a `vector`
 
-The expression provided to `grid_metrics` must return a single number or a `list` of single numbers. If it is not the case, the function will crash. An internal system enable to prevent crash checking the validity of the input expression before to run the `grid_metrics` function. The returned error might be helpful for the user.
+Surprisingly, because of the internals features of the `data.table` package these 3 examples actually works (they did not when the package was built). However they do not provide the expected output. This examples may be re-runned using the debug option. 
+
+```r
+lidr_options(debug = TRUE)
+```
+
+In this case they will fail with an informative message. Indeed the expression provided to `grid_metrics` must return a single number or a `list` of single numbers. If it is not the case, the function will crash.
 
 ## Example of quantiles
 
@@ -57,6 +63,7 @@ head(metrics)
 5: 685350 5017790 0.00 0.120 1.590 3.600 5.540 6.560 8.390  9.800 11.420
 6: 685350 5017810 0.11 0.512 4.202 5.830 6.980 7.870 9.210 10.490 11.652
 ``` 
+
 ## Common errors
 
 ```r
