@@ -1,3 +1,5 @@
+> Document created on Feburary 6th thanks to @bi0m3trics contribution and up-to-date with lidR v1.5.0
+
 The following example shows how to classify points in a lidar dataset (using `lassnags`) based on their intensity (e.g., 8-bit, 0-255 values) using the algorithm developed by [Wing et al. (2014)](https://www.fs.fed.us/psw/publications/wing/psw_2015_wing001.pdf). 
 
 ## Read in and filter the file 
