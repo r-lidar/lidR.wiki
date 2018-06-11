@@ -1,8 +1,10 @@
-`grid_terrain` enable to compute a digital terrain model (DTM). Three algorithms are available. The function rasterize the area with a given resolution. Then foreach pixel/raster it interpolates the ground elevation based on the points classified as "ground" according to LAS specifications (i.e. Classification = 2). The function does not classify the point. The function [[lasground]] is dedicated for this task.
+> Document updated on June 10th and up-to-date with `lidR v1.5.0`
+
+`grid_terrain` enables the user to compute a digital terrain model (DTM). Three algorithms are available. The function rasterize the area with a given resolution: foreach pixel/cell location it interpolates the ground elevation based on the points classified as "ground" according to LAS specifications (i.e. Classification = 2). The function does not classify the point. The function [[lasground]] is dedicated for this task.
 
 # knnidw
 
-K-nearest neighbor (KNN) inverse distance weighning (IDW). For each raster the function looks for the k nearest ground points. The elevation is the inverse distance weighted mean elevation of these points. This is a fast and simple method but also a basic method.
+K-nearest neighbor (KNN) inverse distance weighning (IDW). For each cell center the function looks for the k-nearest ground points. The elevation is the inverse distance weighted mean elevation of these points. This is a fast and simple method but also a basic method.
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/knnidw.png)
 
@@ -12,7 +14,7 @@ dtm = grid_terrain(lidar, res = 1, method = "knnidw", k = 6L, p = 1)
 
 # Delaunay
 
-This method is a Delaunay triangulation of the ground point with a linear interpolation within each facet. The method is fast and parameter free.
+This method is a Delaunay triangulation of the ground point with a linear interpolation within each facet. The method is fast, efficient and parameter free.
 
 ```r
 dtm = grid_terrain(lidar, res = 1, method = "delaunay")
