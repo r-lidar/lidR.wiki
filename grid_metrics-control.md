@@ -1,4 +1,6 @@
-`grid_metrics` returns a list of plots with the associated metrics. But some plots fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a flightline, or at the edge of a void area (providers remove some data), or for other reasons. The algorithm makes cells but it does not control what is in the cells. The user must be able to filter the bad cells. Several possibilities are available.
+> Document updated on June 10h and up-to-date with `lidR v1.5.0`
+
+`grid_metrics` returns a list of cells with the associated metrics. But some cells may fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a swath, or at the edge of a void area (providers may remove some data), or for other reasons. The algorithm makes cells but it does not control what is in the cells. The user must be able to filter the unproper cells. Several possibilities are available.
 
 ## Using a basic controller: area
 
@@ -23,7 +25,7 @@ myMetrics = function(x, y, z, i)
 metrics = gridmetrics(lidar, myMetrics(X, Y, Z, Intensity), 10)
 ```
 
-You can see that some plots have an area which is not 100 m^2 (10 x 10). That means that these plots are probably on the edge of the file or on the edge of the lake. Verification:
+You can see that some plots have an area which is not 100 m² (10 x 10). That means that these plots are probably on the edge of the file or on the edge of the lake. Verification:
 
 ```r
 plot(metrics, "A")
@@ -37,7 +39,7 @@ So the metrics must be cleaned:
 metricsCleaned = metrics[A > 100*0.90]
 ```
     
-The real area cannot be exactly 100 m^2 because the returns are discrete. Here we chose 90% of 100 m^2.
+The real area cannot be exactly 100 m² because the returns are discrete. Here we chose 90% of 100 m².
 
 ## Advanced controller: filter from shapefiles
 
@@ -51,14 +53,14 @@ lake = rgdal::readOGR(shapefile_dir, "lac_ontario_UTM17")
 We can check if the LiDAR points are in polygons given in the shapefile (here, polygons are lakes) with the function [[lasclassify]].
 
 ```r
-lasclassify(lidar, lake, field = "lake")
+lasclassify(las, lake, field = "lake")
 ```
 
 There is a now a new column named `lake`. Each point is classified. `TRUE`: the point is in a lake, `FALSE`: the point is not in a lake. You can filter the points with `lasfilter`.
 
 ```r
-forest = lidar %>% lasfilter(lake == FALSE)
-forest %>% plot
+forest = lasfilter(las, lake == FALSE)
+plot(forest)
 ```
 
 You can also compute the number of points classified as lake in the `grid_metrics` function:
@@ -95,3 +97,7 @@ plot(metricsCleaned, "hmean")
 ```
     
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-hmeanclean.jpg)
+
+## Conclusion
+
+You are in control of the process. `lidR` do not think for you but allows (I hope) to make almost everything you can imagine. This page aims to provide some hints to help the users with the `lidR` internal logic.
