@@ -1,6 +1,6 @@
-> Document updated on June 10h and up-to-date with `lidR v1.5.0`
+> Document updated on June 10th 2018 and up-to-date with `lidR v1.5.0`
 
-`grid_metrics` returns a list of cells with the associated metrics. But some cells may fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a swath, or at the edge of a void area (providers may remove some data), or for other reasons. The algorithm makes cells but it does not control what is in the cells. The user must be able to filter the unproper cells. Several possibilities are available.
+`grid_metrics` returns a list of cells with the associated metrics. But some cells may fall in water and the algorithm cannot guess that. Some plots are incomplete because they fall at the edge of the file or the edge of a swath, or at the edge of a void area (providers may remove some data), or for other reasons. The algorithm makes cells but it does not control what is in the cells. The user must be able to filter the cells that are not useful. Several possibilities are available.
 
 ## Using a basic controller: area
 
@@ -25,7 +25,7 @@ myMetrics = function(x, y, z, i)
 metrics = gridmetrics(lidar, myMetrics(X, Y, Z, Intensity), 10)
 ```
 
-You can see that some plots have an area which is not 100 m² (10 x 10). That means that these plots are probably on the edge of the file or on the edge of the lake. Verification:
+You can see that some plots have an area which is not 100 m² (10 x 10 m). That means that these plots are probably on the edge of the file or on the edge of the lake. Verification:
 
 ```r
 plot(metrics, "A")
@@ -89,7 +89,7 @@ plot(metrics, "nlake")
     
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/gridMetrics-nlake.jpg)
 
-And filter the resulting pixels which have no points into a lake and which have a large enough area.
+And filter the resulting pixels that have no points into a lake and that have a large enough area.
 
 ```r
 metricsCleaned = metrics[A > 380 & nlake == 0]
@@ -100,4 +100,4 @@ plot(metricsCleaned, "hmean")
 
 ## Conclusion
 
-Two options were presented. They are not the sole, and not necessarily the best. You are in control of the your process. `lidR` do not think for you but allows (I hope) to make almost everything you can imagine. This page aims to provide some hints to help the users with the `lidR` internal logic.
+Two options were presented. They are not the only options, and not necessarily the best. You are in control of the your process. `lidR` does not think for you but allows (I hope) to do almost everything you can imagine. This page aims to provide some hints to help the users with the `lidR` internal logic.
