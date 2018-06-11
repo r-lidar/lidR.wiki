@@ -1,11 +1,13 @@
-lidR provides a simple `plot` function to plot a 3D a LAS object. It is based on the `rgl` package. For more information see `?rgl::plot3d`.
+> Document updated on June 10th and up-to-date with `lidR v1.5.0`
+
+`lidR` provides a simple `plot` function to plot a 3D a LAS object. It is based on the `rgl` package. For more information see `?rgl::plot3d`.
 
 ## Default plotting
 
 Without parameters it plots `X`,`Y`,`Z` in 3D with a classic color palette.
 
 ```r
-plot(lidar)
+plot(las)
 ```
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/plot3d_1.jpg)
@@ -13,7 +15,7 @@ plot(lidar)
 ## Change the color palette
 
 ```r
-plot(lidar, colorPalette = terrain.colors(50))
+plot(las, colorPalette = terrain.colors(50))
 ```
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/plot3d_2.jpg)
@@ -23,13 +25,14 @@ plot(lidar, colorPalette = terrain.colors(50))
 The parameter `color` expects the name of the field you want to use to colorize the points. Default is `Z`
 
 ```r
-plot(lidar, color="Intensity", colorPalette = heat.colors(50))
+plot(las, color = "Intensity", colorPalette = heat.colors(50))
 ```
 
-If your file contains RGB data, a field `color` is automatically added.
+If your file contains RGB data, a field `color` can be automatically added with [[lascolor]].
 
 ```r
-plot(lidar, color="color")
+lascolor(las)
+plot(las, color ="color" )
 ```
 
 ## Outliers
