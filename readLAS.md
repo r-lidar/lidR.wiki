@@ -1,4 +1,4 @@
-> Document updated on April 12th and up-to-date with `lidR v1.5.0`
+> Document updated on April 12th 2018 and up-to-date with `lidR v1.5.0`
 
 This function reads one or several `.las` or `.laz` file(s) to build a `LAS` formal class.
 
