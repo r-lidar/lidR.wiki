@@ -100,4 +100,4 @@ plot(metricsCleaned, "hmean")
 
 ## Conclusion
 
-You are in control of the process. `lidR` do not think for you but allows (I hope) to make almost everything you can imagine. This page aims to provide some hints to help the users with the `lidR` internal logic.
+Two options were presented. They are not the sole, and not necessarily the best. You are in control of the your process. `lidR` do not think for you but allows (I hope) to make almost everything you can imagine. This page aims to provide some hints to help the users with the `lidR` internal logic.
