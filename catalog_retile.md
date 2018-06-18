@@ -15,7 +15,7 @@ plot(ctg)
 Then we set the catalog generic processing options. To split the catalog into smaller tiles (e.g. 500 by 500 meters) we set the processing tile size to 500. We don't want a buffer so we set the buffer to 0.
 
 ```r
-tilling_size(ctg) = 500
+tiling_size(ctg) = 500
 buffer(ctg) = 0
 ```
 
@@ -30,7 +30,7 @@ However, one must also consider that the retile process consists exclusively of 
 Once all the options are set, we can process the catalog. Here the output folder is `/path/to/als/new_dataset` and the output files will be named using the `prefix` string with a number automatically added. The new files will be named `tile_001.las`, `tiles_002.las`, `tiles_003.las`, and so on.
 
 ```r
-new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
+new_ctg = catalog_retile(ctg, "/path/to/als/new_dataset", "tile_")
 ```
 
 Before running the process, the function displays how the catalog will be retiled and asks the user if the new pattern is OK.
