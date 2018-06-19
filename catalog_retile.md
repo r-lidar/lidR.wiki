@@ -98,7 +98,7 @@ by_file(ctg) = FALSE
 tiling_size(ctg) = 500
 buffer(ctg) = 50
 
-new_ctg = catalog(ctg, "/path/to/als/new_dataset", "tile_")
+new_ctg = catalog_retile(ctg, "/path/to/als/new_dataset", "tile_")
 ```
 
 ## Limitations
