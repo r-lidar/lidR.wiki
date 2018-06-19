@@ -10,7 +10,7 @@ In this example we will split the files of a catalog into several output files s
 ctg = catalog("/path/to/als/dataset")
 plot(ctg)
 ```
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalogretile.png" width="500">
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CATALOG/catalog_retile_reference.png" width="500">
 
 Then we set the catalog generic processing options. To split the catalog into smaller tiles (e.g. 500 by 500 meters) we set the processing tile size to 500. We don't want a buffer so we set the buffer to 0.
 
@@ -51,7 +51,7 @@ Then the retiling process begins. This may takes time depending on the I/O forma
 plot(new_ctg)
 ```
 
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalogretiled.png" width="500">
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CATALOG/catalog_retile_retiled.png" width="500">
 
 ## Add a buffer around existing tiles
 
@@ -69,7 +69,7 @@ new_ctg = catalog_retile(ctg, "/path/to/als/new_dataset", "tile_")
 plot(new_ctg)
 ```
 
-<img src="https://imgur.com/2LLsMrM.png" width="500">
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CATALOG/catalog_retiled_with_buffer.png" width="500">
 
 Be careful in this case, `lidR` does not like buffered tiles. This might be useful for processing data in other software but `lidR` manages the buffer internally and never needs buffered tiles.
 
@@ -107,7 +107,7 @@ new_ctg = catalog_retile(ctg, "/path/to/als/new_dataset", "tile_")
 
 Removing a buffer around existing tiles works only if the original tiles are aligned and entirely buffered. For example, with a catalog that contains non-constant overlaps, a partial buffer and shifts between tiles, there is no way to properly retile the catalog.
 
-<img src="https://imgur.com/rACTjUW.png" width="600">
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CATALOG/catalog_retile_werror.png" width="600">
 
 `catalog_retile` used with a negative buffer is actually simply like a "crop" on the tiles.
 
