@@ -1,1 +1,0 @@
-Hi, if i need to create multiple plots within the AOI, how would I do that using lasclip?? I have inventory plot center coordinates.
