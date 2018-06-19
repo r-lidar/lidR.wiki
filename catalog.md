@@ -15,7 +15,7 @@ A `LAScatalog` object contains a table with the data read from the headers of al
 ```r
 plot(ctg)
 ```
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog.png)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CATALOG/catalog-base-plot.png)
 
 Providing the coordinates reference system with a `proj4` string enables R to display the catalog on an interactive map with pan and zoom. Notice that the coordinated reference system is expected to be read from the files but is often missing or incorrectly stored, or in a format not yet supported by the `rlas` package.
 
@@ -24,7 +24,7 @@ ctg@crs = sp::CRS("+proj=utm +zone=17")
 plot(ctg)
 ```
 
-![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/catalog_gmap.png)
+![](https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CATALOG/catalog_plot_demo.png)
 
 # Available manipulations
 
