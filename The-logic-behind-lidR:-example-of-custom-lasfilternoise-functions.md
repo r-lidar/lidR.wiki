@@ -13,7 +13,7 @@ writeLAS(las, "denoised-file.las")
 
 ## Extremely basic denoise function
 
-The most basic way to denoise your point-cloud is to remove points above a given threshold. While this method only allows to remove very big outliers it is also extremely simple. If your dataset is normalized, we can just use `lasfilter` to remove point above a threshold
+The most basic way to denoise your point-cloud is to remove points above a given threshold. While this method only allows to remove very big outliers it is also extremely simple. If your dataset is normalized, we can just use `lasfilter` to remove points above a threshold
 
 ```r
 lasfilternoise = function(las, threshold)
