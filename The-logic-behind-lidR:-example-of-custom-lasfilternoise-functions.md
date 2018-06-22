@@ -2,7 +2,7 @@ The `lidR` package has never been designed as an operational tool such as `LASto
 
 Recently somebody asked me where were the functions for removing noise from a point cloud, i.e. outliers points. I found that it was a great example to describe what I mean by "tools maker" and "designed to try/test/explore". Indeed `lidR` does not have (currently) any tool to filter noise. The main reason is that I did not found yet any peer-reviewed publication that describes a noise filter method. However one may write its own simple methods based on the existing `lidR` tools and it generally does not take more than 10 lines of code.
 
-The following shows how to write your own functions `lasfilternoise` based on the available `lidR` tools. These example should not be considered as reference method for filtering the noise but as example to understand the logic behind the `lidR` design. We will denoise a given `las` file build different `lasfilternoise` function like that:
+The following shows how to write your own functions `lasfilternoise` based on the available `lidR` tools. These example should not be considered as reference method for filtering the noise but as example to understand the logic behind the `lidR` design. We will denoise a given `las` file building different `lasfilternoise` functions like that:
 
 ```r
 las = readLAS("file.las")
@@ -22,7 +22,7 @@ lasfilternoise = function(las, threshold)
 }
 ```
 
-When your dataset is not normalized, and you do not whant to normalize it for any good reason, one can take advantage of `lasunormalize`.
+When your dataset is not normalized, and you do not want to normalize it for any good reason, one can take advantage of `lasunormalize`.
 
 ```r
 lasfilternoise = function(las, threshold)
@@ -117,4 +117,4 @@ catalog_apply(ctg, denoise)
 
 # Conclusion
 
-As you can see the user can build its own simple functions and denoise the whole dataset. Obviously it is not as straightforward as a function `catalog_denoise(ctg)` and it is not the goal of `lidR` by the way. For EUR 2000 /year one can use LAStools `lasnoise` than it is made for extremely efficient country wide data processing. For free you can develop your own ideas and apply them :smile:. This last point is fundamental for the understanding of `lidR`. `lidR` is not an operational tools but a development tool.
+As you can see the user can build its own simple functions and denoise the whole dataset. Obviously it is not as straightforward as a function `catalog_denoise(ctg)` and it is not the goal of `lidR` by the way. For EUR 2000 /year one can use LAStools `lasnoise` than it is made for extremely efficient country wide data processing. For free you can develop your own ideas and apply them :wink:. This last point is fundamental for the understanding of `lidR`. `lidR` is not an operational tools but a development tool and this idea does not apply only to `lasfilternoise` which was only a pretext to write this page.
