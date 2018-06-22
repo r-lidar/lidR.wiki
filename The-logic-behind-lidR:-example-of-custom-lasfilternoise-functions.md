@@ -53,7 +53,7 @@ lasfilternoise = function(las, sensitivity, res)
 }
 ```
 
-Again the question relative to the side effect if a little bit technical and relative to memory optimization in `lidR`. If you are not comfortable with that you can read the `data.table` access by reference documentation and [[las family]]. If it is still unclear, just copy paste it or skip it.
+Again the question relative to the side effect is a little bit technical and relative to memory optimization in `lidR`. If you are not comfortable with that you can read the `data.table` access by reference documentation and [[las family]]. If it is still unclear, just copy paste it or skip it is these specific cases.
 
 ## Fit a smooth digital surface model
 
