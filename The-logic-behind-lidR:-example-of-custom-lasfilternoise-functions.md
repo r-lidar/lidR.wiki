@@ -53,7 +53,7 @@ lasfilternoise = function(las, sensitivity, res)
 }
 ```
 
-Again the question relative to the side effect is a little bit technical and relative to memory optimization in `lidR`. If you are not comfortable with that you can read the `data.table` access by reference documentation and [[las family]]. If it is still unclear, just copy paste it or skip it is these specific cases.
+Again the question relative to the side effect is a little bit technical and relative to memory optimization in `lidR`. If you are not comfortable with that you can read the `data.table` access by reference documentation and [[las family]]. If it is still unclear, just copy paste it or skip it in these specific cases.
 
 ## Fit a smooth digital surface model
 
@@ -62,16 +62,16 @@ In the same fashion, one may compute a digital surface model, smooth it using th
 ```r
 lasfilternoise = function(las, tolerance, res)
 {
-   dsn = grid_canopy(las, res)
+   dsm = grid_canopy(las, res)
 
    # smooth DSM
-   chm = as.raster(chm)
+   dsm = as.raster(dsm)
    kernel = matrix(1,3,3)
-   chm = raster::focal(chm, w = kernel, fun = median, na.rm = TRUE)
+   dsm = raster::focal(dsm, w = kernel, fun = median, na.rm = TRUE)
 
-   lasclassify(las, chm, "Zchm")
-   las2 = lasfilter(las, Z < Zchm + tolerance)
-   las@data[, Zchm := NULL] # remove side effect again
+   lasclassify(las, dsm, "Zdsm")
+   las2 = lasfilter(las, Z < Zdsm + tolerance)
+   las@data[, Zdsm := NULL] # remove side effect
 
    return(las2)
 }
