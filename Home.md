@@ -14,6 +14,7 @@ These are some reading that, read in order, might provide a good quick overview 
 6. [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
 7. [Tree segmentation from A to Z](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
 8. [Manage a catalog of .las tiles](catalog)
+9. [Understanding the logic behind `lidR` as a development tool](https://github.com/Jean-Romain/lidR/wiki/The-logic-behind-lidR:-example-of-custom-lasfilternoise-functions)
 
 ## Advanced usages
 
