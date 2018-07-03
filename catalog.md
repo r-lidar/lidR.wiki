@@ -32,7 +32,7 @@ With a `LAScatalog` you can:
 
 * **Select** some files interactively with [[catalog_select]]
 * **Extract** ground inventories with [[catalog_queries]] or more generally extract any region of interest (ROI) with [[lasclip]]
-* **Apply** seamlessly `grid_*` functions over an entire catalog or some custom user-defined `grid` functions with [[grid_catalog]], and more generally apply any user-defined functions with [catalog_apply](https://github.com/Jean-Romain/lidR/wiki/Apply-user-defined-analyse-over-an-entire-catalog)
+* **Apply** seamlessly `grid_*` functions over an entire catalog or some custom user-defined `grid` functions with [[grid_catalog]], and more generally apply any user-defined functions with [catalog_apply](https://github.com/Jean-Romain/lidR/wiki/Apply-user-defined-analyses-over-an-entire-catalog)
 * **Reshape** your file with [[catalog_reshape]]
 
 # Processing options
