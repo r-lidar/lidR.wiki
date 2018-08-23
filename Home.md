@@ -1,4 +1,4 @@
-![CRAN](https://img.shields.io/badge/CRAN-1.4.2-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.5.0-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
+![CRAN](https://img.shields.io/badge/CRAN-1.6.1-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-1.6.1-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
 
 Wiki pages are not always up-to-date. The official documentation is the unique up-to-date document. Wiki pages provide some useful information and I try to keep everything up-to-date but if something does not work it is maybe because you are reading an outdated page. Feel free to modify, correct, add or update the content... it's a wiki :wink: 
 
