@@ -18,6 +18,25 @@ The option parameter `inside` allows for retention of data inside or outside the
 
 ![](https://raw.githubusercontent.com/Jean-Romain/lidR/gh-pages/images/clipCircle.png)
 
+### Example: Simple extraction by polygon
+This example show a situation where we would like to extract a point cloud from LAS to many smaller point clouds according to polygons in SHP file.
+
+First we specify LAS catalog, output folder, import shapefiles and load names for output point clouds.
+```r
+LASfile = ‘path/to/lasfiles’
+ctg = catalog(LASfile)
+shapefile = rgdal::readOGR("path/to/shapefile") #this shapefile contain many polygons
+filenames = shapefile@data[,1] #we load filenames that are present in dbf of shapefile
+export_path = ‘path/to/exported/folder’
+```
+Then we clip LAS file according to polygons.
+```r
+for(polygon in shapefile@polygons) {
+  name = paste(filenames[i], "las", sep=".") #produce filename with ‘.las’ extension
+  polygon = polygon@Polygons[[1]] #get Polygon geometry
+  lasclip(ctg,polygon,ofile=paste(export_path, name, sep="\\"))
+}
+```
 ## Clip a `LAScatalog` object
 
 The `lasclip` functions are compatible with `LAScatalog` (see [[catalog]]). Thus, the user can extract a region of interest from a catalog of many las/laz files. This feature partially overrides the use of the older [[catalog_queries]] functions. The argument `inside` is disabled in that case. This is to protect the user against loading dozens of gigabytes of data.
