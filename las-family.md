@@ -25,7 +25,7 @@ In conclusion, las filters return a subset of the original data. The output has 
 
 ## las updaters
 
-las updaters are functions that start with `las`, excluding `lasfilter` or `lasclip`. They share in common that they return nothing (`NULL`). They update the original point cloud in place without creating a copy. They are therefore memory optimized even for big datasets. This is a very common practice in many low-level languages, such as `C`or `C++`, but not in `R` because this kind of thing does not exist in pure `R`. This is why some `lidR` users are sometimes confused. The [[lasclassify]] function, for example, is a las updater.
+las updaters are functions that start with `las`, excluding `lasfilter` or `lasclip`. They share in common that they return nothing. They update the original point cloud in place without creating a copy. They are therefore memory optimized even for big datasets. This is a very common practice in many low-level languages, such as `C`or `C++`, but not in `R` because this kind of thing does not exist in pure `R`. This is why some `lidR` users are sometimes confused. The [[lasclassify]] function, for example, is a las updater.
 
 ```r
 LASfile <- system.file("extdata", "Megaplot.laz", package="lidR")
@@ -37,6 +37,6 @@ lakes = rgdal::readOGR(shapefile_dir, "lake_polygons_UTM17")
 lasclassify(las, lakes, "inlakes")
 ```
 
-We do not need to write `las2 = lasclassify(las, ...)`. The `las` variable is updated `in place` and has a new column called `inlake`. Now `las2` contains `NULL`.
+We do not need to write `las2 = lasclassify(las, ...)`. The `las` variable is updated `in place` and has a new column called `inlake`.
 
-In conclusion, las updaters return nothing. They correspond to functions which, if their behavior was to return something, they would return a point cloud with the same number of points as the original one. `lidR` efficiently manages this kind of behavior to be memory optimized, considering that LiDAR datasets may be big and that memory management in `R` is inefficient. You can use them safely but you must be careful because of the 'side-effect' that is not common for regular `R` users.
+In conclusion, las updaters return nothing. They correspond to functions which, if their behavior was to return something, they would return a point cloud with the same number of points as the original one. `lidR` efficiently manages this kind of behavior to be memory optimized, considering that LiDAR datasets may be big. You can use them safely but you must be careful because of the 'side-effect' that is not common for regular `R` users.
