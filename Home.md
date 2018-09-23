@@ -8,13 +8,12 @@ These are some reading that, read in order, might provide a good quick overview 
 
 1. [LAS object structure](readLAS)
 2. [Plot a LAS object](lasplot)
-3. [Filters vs. Updaters](las%20family)
-4. [Compute a set of metrics using an area based approach](grid_metrics)
-5. [Classify and clip data from shapefiles](lasclassify)
-6. [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
-7. [Tree segmentation from A to Z](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
-8. [Manage a catalog of .las tiles](catalog)
-9. [Understanding the logic behind `lidR` as a development tool](https://github.com/Jean-Romain/lidR/wiki/The-logic-behind-lidR:-example-of-custom-lasfilternoise-functions)
+3. [Compute a set of metrics using an area based approach](grid_metrics)
+4. [Classify and clip data from shapefiles](lasclassify)
+5. [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
+6. [Tree segmentation from A to Z](https://github.com/Jean-Romain/lidR/wiki/Tree-segmentation-from-A-to-Z)
+7. [Manage a catalog of .las tiles](catalog)
+8. [Understanding the logic behind `lidR` as a development tool](https://github.com/Jean-Romain/lidR/wiki/The-logic-behind-lidR:-example-of-custom-lasfilternoise-functions)
 
 ## Advanced usages
 
