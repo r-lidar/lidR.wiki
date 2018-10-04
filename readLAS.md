@@ -65,7 +65,7 @@ las = readLAS("file", select = "* -i -u") # Negation works too
 
 ## Parameter `filter`
 
-If `select` enables the user to select "columns" while reading, `filter` enables selection of rows while reading. Again the selection is done at the C++ level while reading and is memory-optimized. Not a single bit is lost at the R level. Removing useless data for your purposes at reading time saves memory and increases computation time.
+If `select` enables the user to select "columns" while reading, `filter` enables selection of rows while reading. Again the selection is done at the C++ level while reading and is memory-optimized. Not a single bit is lost at the R level. Removing useless data for your purposes at reading time saves memory and decreases computation time.
 
 ```r
 las = readLAS("file", filter = "-keep_first")
