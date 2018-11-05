@@ -25,4 +25,4 @@ lasnormalize(lidar,  method = "kriging", k = 10L)
 
 ## Un-normalization
 
-Notice that `lasnormalize` is a [las updater](https://github.com/Jean-Romain/lidR/wiki/las-family) function and returns nothing. The point cloud has been updated in place and the column `Z` now contains normalized values. Also, a new column `Zref` that contains the old `Z` values has been added to store the original elevations. This enables users to un-normalize with the function `lasunormalize`
+Notice that `lasnormalize` is a [las updater](https://github.com/Jean-Romain/lidR/wiki/las-family) function and returns nothing. The point cloud has been updated in place and the column `Z` now contains normalized values. Also, a new column `Zref` that contains the old `Z` values has been added to store the original elevations. This enables users to un-normalize with the function `lasunnormalize`
