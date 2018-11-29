@@ -1,5 +1,0 @@
-The function `lasmetrics` works exactly like [[grid_metrics]] but it has neither `resolution` nor `start` parameters because it does not make cells. It only computes one or several metrics on a cloud of points based on the function given in the parameter. It is useful for computing metrics on a single plot inventory.
-
-```r
-metrics = lasmetrics(lidar, myMetrics(Z, Intensity, ScanAngle))
-```

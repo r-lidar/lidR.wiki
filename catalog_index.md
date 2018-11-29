@@ -1,2 +1,0 @@
-When the user has a set of (x, y) coordinates corresponding to a region of interest (ROI) (a ground inventory, for example), they can automatically find the tiles containing the lidar data associated with the ROIs from a [[catalog]]. The algorithm will do this even for ROIs falling on the edges of one or more tiles.
-It only works for tiles that are arranged in gridlines. This function is used by [[catalog_queries]]. Users do not really need it.

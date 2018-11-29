@@ -1,1 +1,0 @@
-Remember that the wiki pages **are not** the official documentation. They only contain some hints, advices and examples that sometime may not be up-to-date.

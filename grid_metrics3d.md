@@ -1,3 +1,0 @@
-As the name suggests, `grid_metrics3d` is an extension of [[grid_metrics]] to 3 dimensions. This means it is a voxelization function.
-
-The `grid_metrics3d` function makes voxels (3D pixels) and enables computation of one or more metrics for each voxel as [[grid_metrics]] does for pixels. The size of the voxels is given by the parameter `res` (for resolution). The `voxels` volume is the cube of the resolution. The desired metrics are given by an expression in the parameter `func`. The `grid_metrics3d` function returns a `voxels` object. It is a `data.table` like `grid_metrics` objects but with a third spatial coordinate.
