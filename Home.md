@@ -1,5 +1,19 @@
 ![CRAN](https://img.shields.io/badge/CRAN-1.6.1-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-2.0.0-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
 
-**The wiki pages were temporarily removed in prevision of the release of the [version 2.0.0](https://github.com/Jean-Romain/lidR/blob/devel/NEWS.md) of the lidR package. Work in progress...**
+> **The wiki pages were temporarily removed in prevision of the release of the [version 2.0.0](https://github.com/Jean-Romain/lidR/blob/devel/NEWS.md) of the lidR package.**
 
-* [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
+Wiki pages provide some useful information and I try to keep everything up-to-date. Feel free to modify, correct, add or update the content. **It's a wiki** :wink: 
+
+## How to quickly learn lidR
+
+These are some reading that, read in order, might provide a good quick overview of the package. Some links point to lidR vignettes (official documentation). Other links point to wiki pages that may be written by me or by contributors. Some pages are not written yet but anyone can contribute.
+
+- LAS objects: read, plot, process a point cloud from a .las file
+- [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)
+- Segment individual trees and compute metrics
+- LAScatalog objects: read, plot, process many .las files
+- Extract and normalize ground inventories
+- A simple example of `catalog_apply`
+- How to speed-up computation on a LAScatalog
+- An advanced example of `catalog_apply`
+
