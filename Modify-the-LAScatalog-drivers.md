@@ -102,6 +102,8 @@ ttops <- dbReadTable(con, "trees")
 
 It works! We have all the trees into a SQLite database. One may adapt this example to another database.
 
+:warning: Don't use multicore! SQLite is designed for local and lightweight use. It does **not** support concurrency writing. :warning: 
+
 ## Add a new driver for unsupported types
 
 The drivers allow for writing `Spatial*` objects, `Raster*` objects, `LAS` objects, `data.frame` object and this is enough for all the case in lidR. But a user can use the processing engine with it own function that does not necessarily return one of these types. The engine will fail like in the following:
