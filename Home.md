@@ -13,8 +13,8 @@ These are some reading that, read in order, might provide a good quick overview 
 - Segment individual trees and compute metrics :star:
 - LAScatalog objects: read, plot, process many .las files :star: :star:
 - Extract and normalize ground inventories :star: :star: 
-- A simple example of `catalog_apply` :star: :star:
+- A simple example with `catalog_apply` :star: :star:
 - How to speed-up computation on a LAScatalog :star: :star:
-- An advanced example of `catalog_apply` :star: :star: :star:
+- An advanced example with `catalog_apply` :star: :star: :star:
 - [Modify the LAScatalog drivers to write the output in a SQL database](https://github.com/Jean-Romain/lidR/wiki/Modify-the-LAScatalog-drivers)  :star: :star: :star:
 
