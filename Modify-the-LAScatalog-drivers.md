@@ -12,7 +12,7 @@ ttops = tree_detection(ctg, lmf(3))
 #> class       : SpatialPointsDataFrame 
 #> features    : 294 
 #> extent      : 481260, 481349.9, 3812921, 3813011  (xmin, xmax, ymin, ymax)
-#> coord. ref. : +init=epsg:26912 +proj=utm +zone=12 +datum=NAD83 +units=m +no_defs +ellps=GRS80 +towgs84=0,0,0 
+#> coord. ref. : +proj=utm +zone=12 +datum=NAD83 +units=m +no_defs +ellps=GRS80
 #> variables   : 2
 #> names       : treeID,     Z 
 #> min values  :      1,  2.16 
