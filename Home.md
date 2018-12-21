@@ -11,7 +11,7 @@ These are some reading that, read in order, might provide a good quick overview 
 - LAS objects: read, plot, process a point cloud from a .las file (:star:)
 - [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models) (:star:)
 - Area-based-approach from A to M (:star:)
-- Segment individual trees and compute metrics (:star:)
+- [Segment individual trees and compute metrics](https://github.com/Jean-Romain/lidR/wiki/Segment-individual-trees-and-compute-metrics) (:star:)
 - LAScatalog objects: read, plot, process many .las files (:star: :star:)
 - Area-based-approach from N to Z (:star: :star:)
 - Extract and normalize ground inventories (:star: :star:)
