@@ -102,7 +102,7 @@ ttops <- dbReadTable(con, "trees")
 
 It works! We have all the trees into a SQLite database. One may adapt this example to another database.
 
-:warning: Don't use multicore! SQLite is designed for local and lightweight use. It does **not** support concurrency writing. :warning: 
+:warning: Don't use multicore! SQLite is designed for local and lightweight use. It does **not** support concurrency writing.
 
 ## Add a new driver for unsupported types
 
