@@ -9,6 +9,7 @@ ctg <- catalog(LASfile)
 opt_chunk_size(ctg) <- 80
 
 ttops = tree_detection(ctg, lmf(3))
+ttops
 #> class       : SpatialPointsDataFrame 
 #> features    : 294 
 #> extent      : 481260, 481349.9, 3812921, 3813011  (xmin, xmax, ymin, ymax)
