@@ -55,6 +55,7 @@ Here we wrote four geopackage files. But it is not really convenient. In a 400 t
 ## Write in a SQLite database
 
 The LAScatalog engine enables to use user-defined drivers. So let build our own driver relying on a SQLite database. A driver is made of:
+
 1. A function that write an object into a file using a path plus some options.
 2. An file extension
 3. The name of the argument used to pass the object to write
@@ -74,12 +75,13 @@ dbWrite_SpatialPointsDataFrame = function(x, path, name)
   dbDisconnect(con)
 }
 
-# Change the driver used to write Spatial* objects
-ctg@output_options$drivers$Spatial$write <- dbWrite_SpatialPointsDataFrame
-ctg@output_options$drivers$Spatial$extension <- ".sqlite"
-ctg@output_options$drivers$Spatial$object <- "x"
-ctg@output_options$drivers$Spatial$path <- "path"
-ctg@output_options$drivers$Spatial$param <- list(name = "trees")
+# Change the driver used to write SpatialPointsDataFrame objects
+# User-defined drivers have the precedence
+ctg@output_options$drivers$SpatialPointsDataFrame$write <- dbWrite_SpatialPointsDataFrame
+ctg@output_options$drivers$SpatialPointsDataFrame$extension <- ".sqlite"
+ctg@output_options$drivers$SpatialPointsDataFrame$object <- "x"
+ctg@output_options$drivers$SpatialPointsDataFrame$path <- "path"
+ctg@output_options$drivers$SpatialPointsDataFrame$param <- list(name = "trees")
 
 # Here we want to write everything into a single file. 
 # The path is not templated
@@ -98,4 +100,37 @@ con <- dbConnect(SQLite(), ttops[1])
 ttops <- dbReadTable(con, "trees")
 ```
 
-It works! We have all the trees into a SQLite database.
+It works! We have all the trees into a SQLite database. One may adapt this example to another database.
+
+## Add a new driver for unsupported types
+
+The drivers allow for writing `Spatial*` objects, `Raster*` objects, `LAS` objects, `data.frame` object and this is enough for all the case in lidR. But a user can use the processing engine with it own function that does not necessarily return one of these types. The engine will fail like in the following:
+
+```r
+test = function(cluster) {
+  las = readLAS(cluster)
+  if (is.empty(las)) return(NULL)
+  return(list(0))
+}
+
+opt_output_files(ctg) <- paste0(tempdir(), "/file_{ID}")
+ret = catalog_apply(ctg, test)
+#> Error : Trying to write an object of class list but this type is not supported.
+```
+
+In this case like in the previous one, the user can define its own driver. To write a `list` we can use the function `saveRDS`.
+
+```r
+ctg@output_options$drivers$list = list(
+   write = base::saveRDS,
+   object = "object",
+   path = "file",
+   extension = ".rds",
+   param = list(compress = TRUE))
+
+ret = catalog_apply(ctg, test)
+ret = unlist(ret)
+ret
+#> [1] "/tmp/RtmpM35fhw/file_1.rds" "/tmp/RtmpM35fhw/file_2.rds" 
+#> [3] "/tmp/RtmpM35fhw/file_3.rds" "/tmp/RtmpM35fhw/file_4.rds"
+```
