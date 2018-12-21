@@ -15,7 +15,7 @@ las <- readLAS("Example.las")
 plot(las)
 ```
 
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/3D/plot-arizona-raw.png" width="700px" />
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/3D/plot-arizona-raw.png" width="600px" />
 
 ### Classify ground points
 
@@ -37,7 +37,7 @@ las <- lasnormalize(las, tin())
 plot(las)
 ```
 
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/3D/plot-arizona-normalized.png" width="700px" />
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/3D/plot-arizona-normalized.png" width="600px" />
 
 ## Tree segmentation
 
@@ -64,7 +64,7 @@ chm <- focal(chm, w = ker, fun = median)
 plot(chm, col = height.colors(50)) # check the image
 ```
 
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CHM/chm-arizona-smothed.png" width="700px" />
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/CHM/chm-arizona-smothed.png" width="600px" />
 
 ### Segment the trees
 
@@ -80,7 +80,7 @@ trees <- lasfilter(las, !is.na(treeID))
 plot(trees, color = "treeID", colorPalette = pastel.colors(100))
 ```
 
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/ITS/its-arizona-point-cloud-based.png" width="700px" />
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/ITS/its-arizona-point-cloud-based.png" width="600px" />
 
 ### Compute some metrics and hulls
 
@@ -92,7 +92,7 @@ hulls@data <- dplyr::left_join(hulls@data, metric@data)
 spplot(hulls, "Z")
 ```
 
-<img src="https://i.ibb.co/p3fFRz9/its-arizona-hulls-metrics.png" width="700px" />
+<img src="https://i.ibb.co/p3fFRz9/its-arizona-hulls-metrics.png" width="600px" />
 
 
 ### Deal with a raster
@@ -104,7 +104,7 @@ crowns <- watershed(chm, th = 4)()
 plot(crowns, col = pastel.colors(100))
 ```
 
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/ITS/its-arizona-chm-based.png" width="700px" />
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/ITS/its-arizona-chm-based.png" width="600px" />
 
 Once you are working with rasters the lidR package is not implied anymore. User can rely on the `raster` package for further analysis. For example:
 
@@ -115,4 +115,4 @@ plot(chm, col = height.colors(50))
 plot(contour, add = T)
 ```
 
-<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/NICE/its-arizona-chm-contour.png" width="700px" />
+<img src="https://raw.githubusercontent.com/Jean-Romain/lidR/master/others/NICE/its-arizona-chm-contour.png" width="600px" />
