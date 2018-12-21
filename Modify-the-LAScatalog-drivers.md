@@ -58,8 +58,8 @@ The LAScatalog engine enables to use user-defined drivers. So let build our own 
 1. A function that write an object into a file using a path plus some options.
 2. An file extension
 3. The name of the argument used to pass the object to write
-4. The name of the argument used to pass the path to the file to write
-5. A list of extra parameters
+4. The name of the argument used to pass the path of the file to write
+5. A list of extra parameters to the function used to write the object
 
 ```r
 library(RSQLite)
