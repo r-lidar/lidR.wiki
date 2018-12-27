@@ -1,3 +1,5 @@
+> Document updated on December 19th 2018 and up-to-date with `lidR v2.0.0`
+
 In lidR when processing several files (or a big file) the dataset is split into chunks. Each chunk is processed sequentially and the different outputs are merged into a single object. For example the function `tree_detection` returns a `SpatialPointsDataFrame`.
 
 ```r
