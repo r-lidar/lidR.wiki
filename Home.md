@@ -21,4 +21,5 @@ These are some reading that, read in order, might provide a good quick overview 
 ## Other resources
 
 - [Modify the LAScatalog drivers to write the output in a SQL database](https://github.com/Jean-Romain/lidR/wiki/Modify-the-LAScatalog-drivers)  (:star: :star: :star:)
+- [Classification of snag points using lassnags](https://github.com/Jean-Romain/lidR/wiki/Classification-of-snag-points-using-lassnags) (:star:)
 
