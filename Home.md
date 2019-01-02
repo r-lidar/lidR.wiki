@@ -14,8 +14,7 @@ These are some reading that, read in order, might provide a good quick overview 
 - [LAScatalog objects: read, plot, process many .las files](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-LAScatalog-class.html) (:star: :star:)
 - Area-based-approach from A to Z (:star: :star:)
 - Extract and normalize ground inventories (:star: :star:)
-- [A simple example with `catalog_apply`](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-catalog-apply-examples.html) (:star: :star:)
-- [How to speed-up computation on a LAScatalog](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-computation-speed-LAScatalog.html) (:star: :star:)
+- [A simple example with `catalog_apply`](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-catalog-apply-examples.html) (:star: :star:resources)
 - An advanced example with `catalog_apply` (:star: :star: :star:)
 
 ## Other general topics
