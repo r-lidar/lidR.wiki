@@ -11,7 +11,7 @@ First we need to read the file. For this we only need the spatial coordinates. `
 ```r
 library(lidR)
 
-las <- readLAS("Example.las")
+las = readLAS("Example.las")
 plot(las)
 ```
 
@@ -22,7 +22,7 @@ plot(las)
 `lasground` provides a several algorithm to classify ground points. This function is convenient for small-to-medium plots like the one we are processing but I do not recommend it for large catalog of file files. Here we use the `csf` algorithm because it works well without need to tune the parameters.
 
 ```r
-las <- lasground(las, csf())
+las = lasground(las, csf())
 plot(las, color = "Classification")
 ```
 
@@ -33,7 +33,7 @@ We need to set the ground at 0. We could subtract the DTM to obtain ground point
 It is important to notice here that neither the ground classification nor the DTM interpolation where performed using a buffer around the region of interest. Thus we can expect a poor height normalization at the egdes of the dataset. But we will consider that fair enough for the purpose of this tutorial.
 
 ```r
-las <- lasnormalize(las, tin())
+las = lasnormalize(las, tin())
 plot(las)
 ```
 
@@ -48,8 +48,8 @@ There are several methods to segment the tree in `lidR` the following will use a
 In the next steps we will use an algorithm that requires an canopy height model. This step can be skipped if you chose an algorithm that performed the segmentation at the point cloud level. So, let's compute a digital surface model with the pit-free algorithm (see also [canopy height models in lidR](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models)).
 
 ```r
-algo <- pitfree(thresholds = c(0,10,20,30,40,50), subcircle = 0.2)
-chm  <- grid_canopy(las, 0.5, algo)
+algo = pitfree(thresholds = c(0,10,20,30,40,50), subcircle = 0.2)
+chm  = grid_canopy(las, 0.5, algo)
 plot(chm, col = height.colors(50))
 ```
 
@@ -57,9 +57,9 @@ Optionally we can smooth this CHM using the `raster` package
 
 ```r
 # smoothing post-process (e.g. two pass, 3x3 median convolution)
-ker <- matrix(1,3,3)
-chm <- focal(chm, w = ker, fun = median)
-chm <- focal(chm, w = ker, fun = median)
+ker = matrix(1,3,3)
+chm = focal(chm, w = ker, fun = median)
+chm = focal(chm, w = ker, fun = median)
 
 plot(chm, col = height.colors(50)) # check the image
 ```
@@ -71,11 +71,11 @@ plot(chm, col = height.colors(50)) # check the image
 The segmentation can be achieved with `lastrees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that not trees are assigned the id value `NA`.
 
 ```r
-algo <- watershed(chm, th = 4)
-las  <- lastrees(las, algo)
+algo = watershed(chm, th = 4)
+las  = lastrees(las, algo)
 
 # remove points that are not assigned to a tree
-trees <- lasfilter(las, !is.na(treeID))
+trees = lasfilter(las, !is.na(treeID))
 
 plot(trees, color = "treeID", colorPalette = pastel.colors(100))
 ```
@@ -85,9 +85,9 @@ plot(trees, color = "treeID", colorPalette = pastel.colors(100))
 ### Compute some metrics and hulls
 
 ```r
-metric <- tree_metrics(las, .stdtreemetrics)
-hulls  <- tree_hulls(las)
-hulls@data <- dplyr::left_join(hulls@data, metric@data)
+metric = tree_metrics(las, .stdtreemetrics)
+hulls  = tree_hulls(las)
+hulls@data = dplyr::left_join(hulls@data, metric@data)
 
 spplot(hulls, "Z")
 ```
@@ -100,7 +100,7 @@ spplot(hulls, "Z")
 In the previous example, even if the segmentation is done using a canopy height model, the classification has been made on the point cloud. This is because lidR is a point cloud oriented library. But one may want to get the raster to work with rasters. In that case the function `watershed` can be used standalone:
 
 ```r
-crowns <- watershed(chm, th = 4)()
+crowns = watershed(chm, th = 4)()
 plot(crowns, col = pastel.colors(100))
 ```
 
@@ -109,7 +109,7 @@ plot(crowns, col = pastel.colors(100))
 Once you are working with rasters the lidR package is not implied anymore. User can rely on the `raster` package for further analysis. For example:
 
 ```r
-contour <- rasterToPolygons(crowns, dissolve = TRUE)
+contour = rasterToPolygons(crowns, dissolve = TRUE)
 
 plot(chm, col = height.colors(50))
 plot(contour, add = T)
