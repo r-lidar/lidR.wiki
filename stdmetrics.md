@@ -17,7 +17,7 @@
 * `pzabovezmean`: percentage of returns above `zmean`
 * `pzabovex`: percentage of returns above x.
 * `zqx`: x<sup>th</sup> percentile (quantile) of height distribution
-* `zpcumx`: cumulative percentage of return in the x<sup>th</sup> layer according to [Wood et al. 2008](http://pubs.cif-ifc.org/doi/abs/10.5558/tfc84827-60) (see metrics named d<sub>1</sub>, d<sub>2</sub>, ...) 
+* `zpcumx`: cumulative percentage of return in the x<sup>th</sup> layer according to [Wood et al. 2008](http://pubs.cif-ifc.org/doi/10.5558/tfc84827-6) (see metrics named d<sub>1</sub>, d<sub>2</sub>, ...) 
 
 ![equation](http://mathurl.com/h2dq7jj.png) 
 
