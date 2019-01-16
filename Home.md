@@ -1,4 +1,4 @@
-![CRAN](https://img.shields.io/badge/CRAN-2.0.0-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-2.0.0-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
+![CRAN](https://img.shields.io/badge/CRAN-2.0.0-brightgreen.svg)  ![Github](https://img.shields.io/badge/Github-2.0.1-green.svg) ![licence](https://img.shields.io/badge/Licence-GPL--3-blue.svg) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
 
 Wiki pages provide some useful information and I try to keep everything up-to-date. Some links point to lidR vignettes (official documentation). Other links point to wiki pages that may be written by me or by contributors.  Feel free to modify, correct, add or update the content. **It's a wiki** :wink: 
 
