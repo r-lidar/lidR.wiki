@@ -79,11 +79,12 @@ dbWrite_SpatialPointsDataFrame = function(x, path, name)
 
 # Change the driver used to write SpatialPointsDataFrame objects
 # User-defined drivers have the precedence
-ctg@output_options$drivers$SpatialPointsDataFrame$write <- dbWrite_SpatialPointsDataFrame
-ctg@output_options$drivers$SpatialPointsDataFrame$extension <- ".sqlite"
-ctg@output_options$drivers$SpatialPointsDataFrame$object <- "x"
-ctg@output_options$drivers$SpatialPointsDataFrame$path <- "path"
-ctg@output_options$drivers$SpatialPointsDataFrame$param <- list(name = "trees")
+ctg@output_options$drivers$SpatialPointsDataFrame = list(
+   write = dbWrite_SpatialPointsDataFrame
+   extension = ".sqlite"
+   object = "x"
+   path = "path"
+   param = list(name = "trees"))
 
 # Here we want to write everything into a single file. 
 # The path is not templated
@@ -95,7 +96,7 @@ ttops
 #> [3] "/tmp/RtmpzftOBx/trees.sqlite" "/tmp/RtmpzftOBx/trees.sqlite"
 ```
 
-The output contains four times the same string because there is one output per processed chunk but only the firs one is pertinent.
+The output contains four times the same string because there is one output per processed chunk but only the first one is pertinent.
 
 ```r
 con <- dbConnect(SQLite(), ttops[1])
