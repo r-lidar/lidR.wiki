@@ -80,10 +80,10 @@ dbWrite_SpatialPointsDataFrame = function(x, path, name)
 # Change the driver used to write SpatialPointsDataFrame objects
 # User-defined drivers have the precedence
 ctg@output_options$drivers$SpatialPointsDataFrame = list(
-   write = dbWrite_SpatialPointsDataFrame
-   extension = ".sqlite"
-   object = "x"
-   path = "path"
+   write = dbWrite_SpatialPointsDataFrame,
+   extension = ".sqlite",
+   object = "x",
+   path = "path",
    param = list(name = "trees"))
 
 # Here we want to write everything into a single file. 
