@@ -101,6 +101,7 @@ The output contains four times the same string because there is one output per p
 ```r
 con <- dbConnect(SQLite(), ttops[1])
 ttops <- dbReadTable(con, "trees")
+dbDisconnect(con)
 ```
 
 It works! We have all the trees into a SQLite database. One may adapt this example to another database.
