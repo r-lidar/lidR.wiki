@@ -10,7 +10,7 @@ These are some reading that, read in order, might provide a good quick overview 
 - [Rasterizing perfect canopy height models](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models) (:star:)
 - [Segment individual trees and compute metrics](https://github.com/Jean-Romain/lidR/wiki/Segment-individual-trees-and-compute-metrics) (:star:)
 - [LAScatalog objects: read, plot, process many .las files](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-LAScatalog-class.html) (:star: :star:)
-- Area-based-approach from A to Z (:star: :star:)
+- [Area-based-approach from A to Z](https://github.com/Jean-Romain/lidR/wiki/Area-based-approach-from-A-to-Z (:star: :star:)
 - Extract and normalize ground inventories (:star: :star:)
 - [A simple example with `catalog_apply`](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-catalog-apply-examples.html) (:star: :star:)
 - An advanced example with `catalog_apply` (:star: :star: :star:)
