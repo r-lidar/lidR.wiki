@@ -18,7 +18,7 @@ library(sf)
 The function `catalog` builds a `LAScatalog` object from a folder. `LAScatalog` objects produce regions of interest (ROIs) from each ALS file within the `catalog` directory. Make sure the ALS files have associated index files - for details see: [Speed-up the computations on a LAScatalog](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-computation-speed-LAScatalog.html).
 
 ```r
-ctg <- readLAScatalog("F:\\petawawa\\ALS_Petawawa\\ALS2012\\ALS2012_norm_nobuff_filtered")
+ctg <- readLAScatalog("path/to/ALS/data")
 print(ctg) # See details of the catalog object
 
 #> class       : LAScatalog
