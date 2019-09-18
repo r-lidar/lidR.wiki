@@ -19,6 +19,7 @@ These are some reading that, read in order, might provide a good quick overview 
 
 - [How to speed-up computation on a LAScatalog](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-computation-speed-LAScatalog.html) (:star: :star:)
 - [Modify the LAScatalog drivers to write the output in a SQL database](https://github.com/Jean-Romain/lidR/wiki/Modify-the-LAScatalog-drivers)  (:star: :star: :star:)
+- [Make a cheap High Performance and Parallel Computing](https://github.com/Jean-Romain/lidR/wiki/Make-a-cheap-High-Performance-and-Parallel-Computing) (:star: :star: :star:)
 
 ## Other specific topics
 
