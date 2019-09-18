@@ -77,7 +77,7 @@ In our cheap HPC, each worker reads it own files with a specific path which is u
 
 ```r
 ctg = readLAScatalog("~/folder/LASfiles/")
-ctg@input_options$alt_dir = c("/home/Alice/data/", "/home/Bob/remote/project1/data")
+ctg@input_options$alt_dir = c("/home/Alice/data/", "/home/Bob/remote/project1/data/")
 ```
 
 This is it! With have made a functional cheap HPC!
@@ -87,7 +87,7 @@ library(lidR)
 library(future)
 plan(remote, workers = c("localhost", "jr@132.203.41.25", "bob@132.203.41.152", "alice@132.203.41.125"))
 ctg = readLAScatalog("~/folder/LASfiles/")
-ctg@input_options$alt_dir = c("/home/Alice/data/", "/home/Bob/remote/project1/data")
+ctg@input_options$alt_dir = c("/home/Alice/data/", "/home/Bob/remote/project1/data/")
 metrics = grid_metric(ctg, .stdmetrics, 20)
 ```
 
