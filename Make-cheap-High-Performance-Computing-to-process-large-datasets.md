@@ -1,4 +1,4 @@
-> Document updated on September 19th 2019 and up-to-date with `lidR v2.2.0`
+> Document updated on September 19th 2019 and up-to-date with lidR v2.2.0
 
 When testing long and complex new algorithms that need to be tested and debugged on large datasets (e.g. above 1000 km²) we can face a problem of computation time. When running a function only once, we can wait for the output. But when we have to run the function again and again and again the computation time becomes a problem. We don't want to wait a full night to know if the function does work as expected... and another night to know if our bug fix works...
 
