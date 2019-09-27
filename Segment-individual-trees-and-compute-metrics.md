@@ -85,10 +85,7 @@ plot(trees, color = "treeID", colorPalette = pastel.colors(100))
 ### Compute some metrics and hulls
 
 ```r
-metric = tree_metrics(las, .stdtreemetrics)
-hulls  = tree_hulls(las)
-hulls@data = dplyr::left_join(hulls@data, metric@data)
-
+hulls  = tree_hulls(las, func = .stdmetrics)
 spplot(hulls, "Z")
 ```
 
