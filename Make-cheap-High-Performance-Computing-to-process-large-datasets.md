@@ -52,7 +52,7 @@ library(future)
 plan(remote, workers = c("localhost", "jr@132.203.41.25", "bob@132.203.41.152", "alice@132.203.41.125"))
 
 ctg = readLAScatalog("~/folder/LASfiles/")
-metrics = grid_metric(ctg, .stdmetrics, 20)
+metrics = grid_metrics(ctg, .stdmetrics, 20)
 ```
 
 **And we are done!! We are computing on 4 different machines!**
@@ -88,7 +88,7 @@ library(future)
 plan(remote, workers = c("localhost", "jr@132.203.41.25", "bob@132.203.41.152", "alice@132.203.41.125"))
 ctg = readLAScatalog("~/folder/LASfiles/")
 ctg@input_options$alt_dir = c("/home/Alice/data/", "/home/Bob/remote/project1/data/")
-metrics = grid_metric(ctg, .stdmetrics, 20)
+metrics = grid_metrics(ctg, .stdmetrics, 20)
 ```
 
 For older versions of `lidR` the tweak is more complex to achieve... just update to `v2.2.0`.
