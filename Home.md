@@ -13,7 +13,7 @@ These are some reading that, read in order, might provide a good quick overview 
 - [Area-based-approach from A to Z](https://github.com/Jean-Romain/lidR/wiki/Area-based-approach-from-A-to-Z) (:star: :star:)
 - Extract and normalize ground inventories (:star: :star:)
 - [A simple example with `catalog_apply`](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-catalog-apply-examples.html) (:star: :star:)
-- [Segment individual trees and compute metrics (2/2) (:star: :star: :star:)
+- Segment individual trees and compute metrics (2/2) (:star: :star: :star:)
 
 
 ## Other general topics
