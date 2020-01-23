@@ -1,4 +1,4 @@
-> Document created on July 26th 2019 by [@ptompalski](https://github.com/ptompalski) and Tristan Goodbody and up-to-date with lidR v2.1.1
+> Document created on July 26th 2019 by [@ptompalski](https://github.com/ptompalski) and [@tgoodbody](https://github.com/tgoodbody) and up-to-date with lidR v2.1.1
 
 This page demonstrates how to process ALS point cloud data to create wall-to-wall predictions of selected forest stand attributes using an area-based approach (ABA) to forest inventories. The steps used in this vignette as well as further details about enhanced forest inventories (EFI) are described in depth in [White et al. 2013](https://cfs.nrcan.gc.ca/publications?id=34887) and [White et al. 2017](https://cfs.nrcan.gc.ca/publications?id=38945). 
 
