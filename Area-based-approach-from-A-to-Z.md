@@ -1,4 +1,4 @@
-> Document created on July 26th 2019 by [@ptompalski](https://github.com/ptompalski) and [@tgoodbody](https://github.com/tgoodbody) and up-to-date with lidR v2.1.1
+> Document created on July 26th 2019 by [@ptompalski](https://github.com/ptompalski) and [@tgoodbody](https://github.com/tgoodbody), updated on February 13th 2020 and up-to-date with lidR v3.0.0
 
 This page demonstrates how to process ALS point cloud data to create wall-to-wall predictions of selected forest stand attributes using an area-based approach (ABA) to forest inventories. The steps used in this vignette as well as further details about enhanced forest inventories (EFI) are described in depth in [White et al. 2013](https://cfs.nrcan.gc.ca/publications?id=34887) and [White et al. 2017](https://cfs.nrcan.gc.ca/publications?id=38945). 
 
@@ -90,13 +90,13 @@ opt_output_files(ctg) <- paste0(tempdir(), "/{PlotID}")
 opt_filter(ctg) <- "-drop_z_below 0"
 ```
 
-### Step 2 - Clip ALS point cloud using `lasclip`  
+### Step 2 - Clip ALS point cloud using `clip_roi`  
 
 Note that the `radius` parameter is 14.1 because our plot radius is 14.1 m. This step may take a while but is fast if the point cloud is index with lax files .
 
 ```r
 # Clip catalog object using plots with a circular buffer of 14.1 m
-plots_ALS_clipped <- lasclip(ctg, plots, radius=14.1)
+plots_ALS_clipped <- clip_roi(ctg, plots, radius=14.1)
 ```
 
 The `plots_ALS_clipped` object is now a `LAScatalog` object containing all clipped plots.
@@ -123,10 +123,10 @@ opt_chunk_size(plots_ALS_clipped) <- 0
 opt_output_files(plots_ALS_clipped) <- ""
 ```
 
-To calculate metrics for each plot we use the `catalog_apply` functionality. We specify that we want to process our `plots_ALS_clipped` catalog object using `lasmetrics` to calculate all metrics contained in the `.stdmetrics_z` function. The `func` argument also supports user defined functions. The output of `catalog_apply` is a list of vectors (`plots_metrics`), which we convert into a `data.table`.
+To calculate metrics for each plot we use the `catalog_apply()` functionality. We specify that we want to process our `plots_ALS_clipped` catalog object using `cloud_metrics()` to calculate all metrics contained in the `.stdmetrics_z` function. The `func` argument also supports user defined functions. The output of `catalog_apply()` is a list of vectors (`plots_metrics`), which we convert into a `data.table`.
 
 ```r
-plots_metrics <- catalog_apply(plots_ALS_clipped, lasmetrics, func = .stdmetrics_z)
+plots_metrics <- catalog_apply(plots_ALS_clipped, cloud_metrics, func = .stdmetrics_z)
 plots_metrics <- data.table::rbindlist(plots_metrics)
 ```
 
@@ -198,7 +198,7 @@ We can use two methods for applying our model (`m`) to all of our ALS data. We c
 
 ```r
 HL_pred <- coef(m)[1] + metrics_w2w$zq85 * coef(m)[2]
-# Or
+# or
 HL_pred <- predict(metrics_w2w$zq85, m)
 ```
 

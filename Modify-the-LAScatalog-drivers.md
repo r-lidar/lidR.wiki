@@ -1,6 +1,6 @@
-> Document updated on December 19th 2018 and up-to-date with `lidR v2.0.0`
+> Document updated on February 13th 2020 and up-to-date with `lidR v3.0.0`
 
-In lidR when processing several files (or a big file) the dataset is split into chunks. Each chunk is processed sequentially and the different outputs are merged into a single object. For example the function `tree_detection` returns a `SpatialPointsDataFrame`.
+In lidR when processing several files (or a big file) the dataset is split into chunks. Each chunk is processed sequentially and the different outputs are merged into a single object. For example the function `find_trees` returns a `SpatialPointsDataFrame`.
 
 ```r
 library(lidR)
@@ -10,7 +10,7 @@ ctg <- catalog(LASfile)
 
 opt_chunk_size(ctg) <- 80
 
-ttops = tree_detection(ctg, lmf(3))
+ttops = find_trees(ctg, lmf(3))
 ttops
 #> class       : SpatialPointsDataFrame 
 #> features    : 294 
@@ -22,7 +22,7 @@ ttops
 #> max values  :    294, 32.07 
 ```
 
-But if the dataset is really big, the output is likely to be very big as well. For example with 1500 trees/ha we have 150.000 trees/km² and 6.000.0000 trees of a 400 km² coverage. This is why the LAScatalog processing engine has a mechanism to sequentially write the outputs into files instead of storing everything into R. In the case of `tree_detection` used in this example the output is a `SpatialPointsDataFrame` and the default behavior is to write shapefiles.
+But if the dataset is really big, the output is likely to be very big as well. For example with 1500 trees/ha we have 150.000 trees/km² and 6.000.0000 trees of a 400 km² coverage. This is why the LAScatalog processing engine has a mechanism to sequentially write the outputs into files instead of storing everything into R. In the case of `find_trees` used in this example the output is a `SpatialPointsDataFrame` and the default behavior is to write shapefiles.
 
 ## Write in shapefiles
 
@@ -31,7 +31,7 @@ Using the processing option `opt_output_files` we can tell the engine to sequent
 ```r
 opt_output_files(ctg) <- paste0(tempdir(), "/trees_{ID}")
 
-ttops = tree_detection(ctg, lmf(3))
+ttops = find_trees(ctg, lmf(3))
 ttops
 #> [1] "/tmp/RtmpzftOBx/trees_1.shp" "/tmp/RtmpzftOBx/trees_2.shp" 
 #> [3] "/tmp/RtmpzftOBx/trees_3.shp" "/tmp/RtmpzftOBx/trees_4.shp"
@@ -46,7 +46,7 @@ When the outputs are `Spatial*` objects the driver used to write the outputs is 
 ```r
 ctg@output_options$drivers$Spatial$extension <- ".gpkg"
 
-ttops = tree_detection(ctg, lmf(3))
+ttops = find_trees(ctg, lmf(3))
 ttops
 #> [1] "/tmp/RtmpzftOBx/trees_1.gpkg" "/tmp/RtmpzftOBx/trees_2.gpkg" 
 #> [3] "/tmp/RtmpzftOBx/trees_3.gpkg" "/tmp/RtmpzftOBx/trees_4.gpkg"
@@ -90,7 +90,7 @@ ctg@output_options$drivers$SpatialPointsDataFrame = list(
 # The path is not templated
 opt_output_files(ctg) <- paste0(tempdir(), "/trees")
 
-ttops = tree_detection(ctg, lmf(3))
+ttops = find_trees(ctg, lmf(3))
 ttops
 #> [1] "/tmp/RtmpzftOBx/trees.sqlite" "/tmp/RtmpzftOBx/trees.sqlite" 
 #> [3] "/tmp/RtmpzftOBx/trees.sqlite" "/tmp/RtmpzftOBx/trees.sqlite"

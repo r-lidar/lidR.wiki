@@ -1,4 +1,4 @@
-> Document updated on December 19th 2018 and up-to-date with `lidR v2.0.0`
+> Document updated on February 13th 2020 and up-to-date with `lidR v3.0.0`
 
 The following page shows how to compute a canopy height model in the R environment using the `lidR` package. The file used in this work can be downloaded [here](http://lastools.org/download/drawno.laz). This work is the "lidR version" of the blog article published on [rapidlasso.com](https://rapidlasso.com/2014/11/04/rasterizing-perfect-canopy-height-models-from-lidar/) by Martin Isenburg and is therefore deeply inspired by it. We will use the same file to do (almost) the same things.
 
@@ -7,7 +7,7 @@ As Martin said in his article, in the literature, authors often compute a canopy
 ```r
 library(lidR)
 las = readLAS("drawno.laz")
-las = lasnormalize(las, tin())
+las = normalize_elevation(las, tin())
 plot(las)
 ```
 

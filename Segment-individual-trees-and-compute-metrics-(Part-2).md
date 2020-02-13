@@ -1,10 +1,11 @@
-> Document created on January 26th 2020 by [Aaron P. | aaron@redfoxgis.com | @redfoxgis](https://github.com/redfoxgis) and up-to-date with lidR v2.1.4
+> Document created on January 26th 2020 by [Aaron P. | aaron@redfoxgis.com | @redfoxgis](https://github.com/redfoxgis), updated on February 13th 2020 and up-to-date with lidR v3.0.0
 
 # Processing LiDAR point cloud data
 
 This tutorial builds on the `lidR` tutorial [Segment individual trees and compute metrics](https://github.com/Jean-Romain/lidR/wiki/Segment-individual-trees-and-compute-metrics) by exploring in-depth the process of preparing the raw point cloud and tree segmentation. 
 
 ## Overview
+
 * Downloading data
 * Inspecting the point cloud data
 * Filtering point cloud data
@@ -13,6 +14,7 @@ This tutorial builds on the `lidR` tutorial [Segment individual trees and comput
 * Summary
 
 ### Downloading data
+
 Let's start a las tile from the City of Vancouver with a nice mixture of buildings and trees. The City of Vancouver has a really nice web interface:
 
 ![City of Vancouver LiDAR Web Server](https://github.com/redfoxgis/tree_segmentation/blob/master/media/lidar_server.png)
@@ -36,19 +38,21 @@ Before we even unzip the downloaded file, let's inspect all of the available met
       8. Noise (noise points, blunders, outliners, etc)
       
 ### Inspecting the point cloud data
+
 Now we will begin inspecting the raw point cloud data using the R package `lidR`.
 
 Import packages we will use in this tutorial
 
 ```R
 require(lidR)
-require(rlas) # Necessary for writelax
-require(rgdal) # Writing to shp or raster
+require(rlas)   # Necessary for writelax
+require(rgdal)  # Writing to shp or raster
 require(tictoc) # for tic() toc() function
 
 ```
 
 Let's read in the las file
+
 ```R
 data <- /path/to/your/pointclouddata.las`
 las <- readLAS(data) # Read in all of the data
@@ -57,7 +61,7 @@ las <- readLAS(data) # Read in all of the data
 and inspect the data
 
 ```R
-lascheck(las)
+las_check(las)
 ```
 
 ```R
@@ -93,7 +97,7 @@ lascheck(las)
    ⚠ 137970 points below 0
   - Checking flightline classification... yes
 ```
-You can see that `lascheck()` provides useful quality control information about the LiDAR data.
+You can see that `las_check()` provides useful quality control information about the LiDAR data.
 
 We can also get some basic information about the point cloud using 
 
@@ -146,11 +150,11 @@ Variable length records:
 Of particular interest is the projected coordinate system and point density.
 
 Now let's inspect the classes
+
 ```R
 sort(unique(las@data$Classification))
+#> [1] 1 2 3 5 6 7 9
 ```
-
-`[1] 1 2 3 5 6 7 9`
 
 From this, we can see which classes are missing from this las tile. An inspection of the City of Vancouver LiDAR classification and the ASPRS classification specifications shows that the classes are not aligned:
 
@@ -173,7 +177,7 @@ plot(las, color = "Classification")
 We can select individual classes to inspect them closer
 
 ```r
-las_class <- lasfilter(las, Classification == 5)
+las_class <- filter_poi(las, Classification == 5L)
 plot(las_class)
 ```
 ![Class 5 Trees](https://github.com/redfoxgis/tree_segmentation/blob/master/media/class5_trees.png)
@@ -183,42 +187,47 @@ After inspecting all of the classes, it appears as if the LiDAR tiles are in fac
 ![Outliers](https://github.com/redfoxgis/tree_segmentation/blob/master/media/outliers.png)
 
 ### Filtering point cloud data
+
 Here we are going to filter out all of the classes except for our classes of interest
 
 ```R
 las <- readLAS(data, filter="-keep_class 2 5") # Keep high vegetation and ground point classes`
 ```
+
 Then, normalize the data so that ground points are centered on 0.
 
 ```R
 dtm <- grid_terrain(las, algorithm = knnidw(k = 8, p = 2))
-las_normalized <- lasnormalize(las, dtm)
+las_normalized <- normalize_elevation(las, dtm)
 ```
 There is an excellent example of using a filter to remove points above the 95th percentile of height in the [`lidR` documentation.](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-catalog-apply-examples.html). This is how we implement the filter:
 
 ```R
 # Create a filter to remove points above 95th percentile of height
-lasfilternoise = function(las, sensitivity)
+filter_noise = function(las, sensitivity)
 {
   p95 <- grid_metrics(las, ~quantile(Z, probs = 0.95), 10)
-  las <- lasmergespatial(las, p95, "p95")
-  las <- lasfilter(las, Z < p95*sensitivity)
+  las <- merge_spatial(las, p95, "p95")
+  las <- filter_poi(las, Z < p95*sensitivity)
   las$p95 <- NULL
   return(las)
 }
 
-las_denoised <- lasfilternoise(las_normalized, sensitivity = 1.2)
+las_denoised <- filter_noise(las_normalized, sensitivity = 1.2)
 ```
 
 You can see the filter does a good job removing most outliers
 
 #### Before filtering
+
 ![Noisy Las](https://github.com/redfoxgis/tree_segmentation/blob/master/media/las_noisy.png)
 
 #### After filtering
+
 ![Denoised Las](https://github.com/redfoxgis/tree_segmentation/blob/master/media/las_denoised.png)
 
 ### Generating a canopy height model
+
 Now that we have classes isolated and outliers filtered we can generate a canopy height model (CHM), which will be the basis for segmenting and classifying our trees. It is important to note that we are primarily interested in surface characteristics of the tree canopy. Therefore, it is not necessary to ensure that the points are uniformly distributed as would be the case in analyses where vertical point distribution is important such as grid metrics.
 
 There have been several good tutorials on generating perfect canopy height models, incuding [this](https://github.com/Jean-Romain/lidR/wiki/Rasterizing-perfect-canopy-height-models) from the authors of lidR and [this](https://rapidlasso.com/2014/11/04/rasterizing-perfect-canopy-height-models-from-lidar/) from Martin Isenburg.
@@ -230,6 +239,7 @@ chm <- grid_canopy(las_denoised, 0.5, pitfree(c(0,2,5,10,15), c(3,1.5), subcircl
 ```
 
 `lidR` provides a nice way to visualize raster elevation data in 3D.
+
 ```R
 plot_dtm3d(chm)
 ```
@@ -239,20 +249,22 @@ plot_dtm3d(chm)
 Our objective is to generate polygons of individual tree canopies (hulls). Often times it is helpful to apply a 3x3 or 5x5 median filter to help smooth the canopy height model prior to tree detection. Applying a median filter helps define the boundary of the tree canopy and can lead to better results when delineating individual trees, especially in areas with a closed canopy.
 
 Here a single 5x5 moving window is used to apply a median filter: 
+
 ```R
 ker <- matrix(1,5,5)
 chm_s <- focal(chm, w = ker, fun = median)
 ```
 
 ### Individual tree detection
+
 We are going to use a watershed algorithm for the tree detection with a height threshold of 4m
 
 ```R
 algo <- watershed(chm_s, th = 4)
-las_watershed  <- lastrees(las_denoised, algo)
+las_watershed  <- segment_trees(las_denoised, algo)
 
 # remove points that are not assigned to a tree
-trees <- lasfilter(las_watershed, !is.na(treeID))
+trees <- filter_poi(las_watershed, !is.na(treeID))
 
 # View the results
 plot(trees, color = "treeID", colorPalette = pastel.colors(100))

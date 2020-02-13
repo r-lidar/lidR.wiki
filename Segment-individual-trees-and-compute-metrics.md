@@ -1,4 +1,4 @@
-> Document updated on December 21th 2018 and up-to-date with `lidR v2.0.0`
+> Document updated on February 13th 2020 and up-to-date with `lidR v3.0.0`
 
 The following example shows how to process your file entirely in the R environment using the `lidR` package. The file used in this work can be downloaded [here](http://quantitativeecology.org/wp-content/uploads/2015/07/Example.las). This work is the "`lidR` version" of the blog article published on [quantitative ecology.org](http://quantitativeecology.org/using-rlidar-and-fusion-to-delineate-individual-trees-through-canopy-height-model-segmentation/). We will use the same file to do (almost) the same things but using fewer lines of code.
 
@@ -19,10 +19,10 @@ plot(las)
 
 ### Classify ground points
 
-`lasground` provides a several algorithm to classify ground points. This function is convenient for small-to-medium plots like the one we are processing but I do not recommend it for large catalog of file files. Here we use the `csf` algorithm because it works well without need to tune the parameters.
+`classify_ground` provides a several algorithm to classify ground points. This function is convenient for small-to-medium plots like the one we are processing but I do not recommend it for large catalog of file files. Here we use the `csf` algorithm because it works well without need to tune the parameters.
 
 ```r
-las = lasground(las, csf())
+las = classify_ground(las, csf())
 plot(las, color = "Classification")
 ```
 
@@ -33,7 +33,7 @@ We need to set the ground at 0. We could subtract the DTM to obtain ground point
 It is important to notice here that neither the ground classification nor the DTM interpolation where performed using a buffer around the region of interest. Thus we can expect a poor height normalization at the egdes of the dataset. But we will consider that fair enough for the purpose of this tutorial.
 
 ```r
-las = lasnormalize(las, tin())
+las = normalize_elevation(las, tin())
 plot(las)
 ```
 
@@ -68,14 +68,14 @@ plot(chm, col = height.colors(50)) # check the image
 
 ### Segment the trees
 
-The segmentation can be achieved with `lastrees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that not trees are assigned the id value `NA`.
+The segmentation can be achieved with `segment_trees`. Here I chose the `watershed` algorithm with a threshold of 4 meters. The point cloud has been updated and each point now has a number that refers to an individual tree (`treeID`). Points that not trees are assigned the id value `NA`.
 
 ```r
 algo = watershed(chm, th = 4)
-las  = lastrees(las, algo)
+las  = segment_trees(las, algo)
 
 # remove points that are not assigned to a tree
-trees = lasfilter(las, !is.na(treeID))
+trees = filter_poi(las, !is.na(treeID))
 
 plot(trees, color = "treeID", colorPalette = pastel.colors(100))
 ```
@@ -85,7 +85,7 @@ plot(trees, color = "treeID", colorPalette = pastel.colors(100))
 ### Compute some metrics and hulls
 
 ```r
-hulls  = tree_hulls(las, func = .stdmetrics)
+hulls  = delineate_crowns(las, func = .stdmetrics)
 spplot(hulls, "Z")
 ```
 
