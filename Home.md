@@ -1,5 +1,5 @@
 
-![master state](https://img.shields.io/badge/master-2.2.5-blue.svg) [![Travis build status](https://travis-ci.org/Jean-Romain/lidR.svg?branch=master)](https://travis-ci.com/Jean-Romain/lidR)
+![master state](https://img.shields.io/badge/master-3.0.0-blue.svg) [![Travis build status](https://travis-ci.org/Jean-Romain/lidR.svg?branch=master)](https://travis-ci.com/Jean-Romain/lidR)
 [![Codecov test coverage](https://codecov.io/gh/Jean-Romain/lidR/branch/master/graph/badge.svg)](https://codecov.io/gh/Jean-Romain/lidR?branch=master) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
 
 ![devel state](https://img.shields.io/badge/devel-3.0.0-blue.svg) [![Travis build status](https://travis-ci.org/Jean-Romain/lidR.svg?branch=devel)](https://travis-ci.com/Jean-Romain/lidR)
