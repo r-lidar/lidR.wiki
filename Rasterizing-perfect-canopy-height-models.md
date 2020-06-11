@@ -7,7 +7,7 @@ As Martin said in his article, in the literature, authors often compute a canopy
 ```r
 library(lidR)
 las = readLAS("drawno.laz")
-las = normalize_elevation(las, tin())
+las = normalize_height(las, tin())
 plot(las)
 ```
 
