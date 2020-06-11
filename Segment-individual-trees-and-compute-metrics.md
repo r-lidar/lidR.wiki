@@ -33,7 +33,7 @@ We need to set the ground at 0. We could subtract the DTM to obtain ground point
 It is important to notice here that neither the ground classification nor the DTM interpolation where performed using a buffer around the region of interest. Thus we can expect a poor height normalization at the egdes of the dataset. But we will consider that fair enough for the purpose of this tutorial.
 
 ```r
-las = normalize_elevation(las, tin())
+las = normalize_height(las, tin())
 plot(las)
 ```
 
