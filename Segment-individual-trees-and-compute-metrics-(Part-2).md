@@ -198,7 +198,7 @@ Then, normalize the data so that ground points are centered on 0.
 
 ```R
 dtm <- grid_terrain(las, algorithm = knnidw(k = 8, p = 2))
-las_normalized <- normalize_elevation(las, dtm)
+las_normalized <- normalize_height(las, dtm)
 ```
 There is an excellent example of using a filter to remove points above the 95th percentile of height in the [`lidR` documentation.](https://cran.r-project.org/web/packages/lidR/vignettes/lidR-catalog-apply-examples.html). This is how we implement the filter:
 
