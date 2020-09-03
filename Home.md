@@ -1,9 +1,4 @@
-
-![master state](https://img.shields.io/badge/master-3.0.3-blue.svg) [![Travis build status](https://travis-ci.org/Jean-Romain/lidR.svg?branch=master)](https://travis-ci.com/Jean-Romain/lidR)
-[![Codecov test coverage](https://codecov.io/gh/Jean-Romain/lidR/branch/master/graph/badge.svg)](https://codecov.io/gh/Jean-Romain/lidR?branch=master) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/master/NEWS.md)
-
-![devel state](https://img.shields.io/badge/devel-3.0.3-blue.svg) [![Travis build status](https://travis-ci.org/Jean-Romain/lidR.svg?branch=devel)](https://travis-ci.com/Jean-Romain/lidR)
-[![Codecov test coverage](https://codecov.io/gh/Jean-Romain/lidR/branch/devel/graph/badge.svg)](https://codecov.io/gh/Jean-Romain/lidR?branch=devel) [![NEWS](https://img.shields.io/badge/NEWS-click_here-red.svg)](https://github.com/Jean-Romain/lidR/blob/devel/NEWS.md)
+:warning: **Wiki pages are (mostly) superseded by the [book :book:](https://jean-romain.github.io/lidRbook/) that contains much more tutorials and resources than the wiki pages**
 
 Wiki pages provide some useful information and I try to keep everything up-to-date. Some links point to lidR vignettes. Other links point to wiki pages that may be written by me or by contributors.  Feel free to modify, correct, add or update the content. **It's a wiki** :wink: 
 
